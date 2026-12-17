@@ -48,6 +48,6 @@ This document tracks the progress of each methodology package in the repository.
 - **Shapes only** – `inst/shacl/` shapes, `*_ontology.R` variable registry and semantic `check_applicability_*()` functions exist, but the meta-function has no `validate_applicability` flag.
 - **Integrated** – As above, and the meta-function runs the semantic checks when `validate_applicability = TRUE`.
 
-See `SEMANTIC_EXPANSION.md` for the design.
+"Shapes only" is an accepted end state: the flag is not being rolled out further (decided 2026-12-17). See `SEMANTIC_EXPANSION.md` §11.
 
 Add rows for new methodologies as they are initiated.
