@@ -88,12 +88,20 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          path: source
+      - uses: actions/checkout@v5
+        with:
           ref: gh-pages
+          path: gh-pages
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
       - uses: actions/download-artifact@v4
         with:
           pattern: site-*
           path: ${{ runner.temp }}/sites
       - name: Replace each built site
+        working-directory: gh-pages
         run: |
           shopt -s nullglob
           count=0
@@ -110,10 +118,18 @@ jobs:
             echo "No site was built" >&2
             exit 1
           fi
+      # The landing page lists the packages that have a site on gh-pages, so
+      # it is rebuilt after the sites are in place.
+      - name: Rebuild the landing page
+        run: Rscript source/tools/pkgdown/build_index.R --root source --sites gh-pages/sites --out gh-pages/index.html
+      - name: Stage changes
+        working-directory: gh-pages
+        run: |
           git add -A
           echo "Changed files: $(git diff --cached --name-only | wc -l)"
       - name: Commit and publish
         if: ${{ github.event_name == 'release' || (github.ref == 'refs/heads/main' && github.event_name != 'pull_request') }}
+        working-directory: gh-pages
         run: |
           if git diff --cached --quiet; then
             echo "Sites are unchanged"
