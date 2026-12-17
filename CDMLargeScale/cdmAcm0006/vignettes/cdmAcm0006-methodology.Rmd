@@ -16,7 +16,7 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 registerS3method(
   "knit_print", "data.frame",
   function(x, ...) {
-    x[] <- lapply(x, function(column) if (is.double(column)) signif(column, 6) else column)
+    x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
     table <- if (nrow(x) > 10) {
       DT::datatable(x, rownames = FALSE, options = list(dom = "tp", scrollX = TRUE))
     } else {

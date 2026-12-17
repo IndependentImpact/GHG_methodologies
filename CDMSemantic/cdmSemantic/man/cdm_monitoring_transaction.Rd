@@ -4,17 +4,30 @@
 \alias{cdm_monitoring_transaction}
 \title{Build a Fluree transaction from monitoring data}
 \usage{
-cdm_monitoring_transaction(data, registry, activity_iri, period_col = "period")
+cdm_monitoring_transaction(
+  data,
+  registry,
+  activity_iri,
+  period_col = "period",
+  table = NULL
+)
 }
 \arguments{
 \item{data}{Data frame of monitoring observations, one row per record.}
 
 \item{registry}{Variable registry: a data frame with columns \code{r_name} and
-\code{ontology_iri}, as returned by a package's \verb{variable_registry_*()}.}
+\code{ontology_iri}, and optionally \code{datatype}, as returned by a package's
+\verb{variable_registry_*()}.}
 
 \item{activity_iri}{IRI of the project activity the records belong to.}
 
-\item{period_col}{Name of the column holding the monitoring period label.}
+\item{period_col}{Name of the column holding the monitoring period label,
+written under \code{cdm:monitoringPeriod}, or \code{NULL} when the data has no such
+label or carries its period in registry variables.}
+
+\item{table}{Name of the table the records belong to, for activities whose
+monitoring data comes as several tables (for example \code{"baseline"} and
+\code{"project"}), or \code{NULL} for a single table.}
 }
 \value{
 A list with one element, \verb{@graph}, ready for
@@ -23,9 +36,15 @@ A list with one element, \verb{@graph}, ready for
 \description{
 Turns a tidy monitoring data frame into a JSON-LD transaction. Each row
 becomes one \code{cdm:MonitoringRecord} node attached to the activity by
-\code{cdm:ofActivity}, with its period under \code{cdm:monitoringPeriod} and each
-measured value under the ontology IRI the variable registry gives its
-column. Records are numbered in row order under the activity IRI.
+\code{cdm:ofActivity}, with each value under the ontology IRI the variable
+registry gives its column. Records are numbered in row order under the
+activity IRI.
+}
+\details{
+A registry may carry a \code{datatype} column naming how each variable is
+stored: \code{"double"} (the default when the column is absent), \code{"integer"},
+\code{"string"}, \code{"date"} or \code{"boolean"}. Identifier columns such as a site id
+or a monitoring date are registry variables like any other.
 }
 \examples{
 registry <- data.frame(

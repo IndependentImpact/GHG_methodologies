@@ -69,10 +69,11 @@ jobs:
             semanticModelR=?ignore
       - id: name
         run: echo "name=$(basename "${{ matrix.package }}")" >> "$GITHUB_OUTPUT"
-      # The Fluree vignette of cdmAcm0002 only shows results when it can reach
-      # a server, so that package's site is built next to a throwaway one.
+      # Each methodology package has a Fluree vignette that only shows results
+      # when it can reach a server, so every site is built next to a throwaway
+      # one. cdmSemantic has no such vignette.
       - name: Start a Fluree server for the Fluree vignette
-        if: ${{ steps.name.outputs.name == 'cdmAcm0002' }}
+        if: ${{ steps.name.outputs.name != 'cdmSemantic' }}
         run: |
           tools/fluree_demo.sh start
           echo "CDM_FLUREE_URL=http://127.0.0.1:8095" >> "$GITHUB_ENV"

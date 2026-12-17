@@ -7,7 +7,7 @@
 read_ams_iiig_technology_shapes()
 }
 \value{
-A \code{sh_shape_graph} as returned by \code{\link[shapeR:read_shacl]{shapeR::read_shacl()}}.
+A \code{sh_shape_graph} as returned by \code{\link[shaclR:read_shacl]{shaclR::read_shacl()}}.
 }
 \description{
 Load AMS-III.G technology applicability shape

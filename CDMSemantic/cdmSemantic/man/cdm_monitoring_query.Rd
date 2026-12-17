@@ -4,13 +4,18 @@
 \alias{cdm_monitoring_query}
 \title{SPARQL query that extracts an activity's monitoring data}
 \usage{
-cdm_monitoring_query(registry, activity_iri)
+cdm_monitoring_query(registry, activity_iri, table = NULL)
 }
 \arguments{
 \item{registry}{Variable registry: a data frame with columns \code{r_name} and
-\code{ontology_iri}, as returned by a package's \verb{variable_registry_*()}.}
+\code{ontology_iri}, and optionally \code{datatype}, as returned by a package's
+\verb{variable_registry_*()}.}
 
 \item{activity_iri}{IRI of the project activity the records belong to.}
+
+\item{table}{Name of the table the records belong to, for activities whose
+monitoring data comes as several tables (for example \code{"baseline"} and
+\code{"project"}), or \code{NULL} for a single table.}
 }
 \value{
 A single SPARQL string. Registry row \code{i} is bound to \verb{?v<i>}.

@@ -118,3 +118,69 @@ test_that("project triples are fetched from Fluree", {
   expect_equal(as.numeric(value$object), 10.5)
   expect_match(value$datatype, "double")
 })
+
+typed_registry <- data.frame(
+  r_name = c("site_id", "monitoring_date", "year", "verified", "generation_mwh"),
+  ontology_iri = paste0(
+    "http://independentimpact.org/methodology/Demo/",
+    c("SiteId", "MonitoringDate", "Year", "Verified", "GenerationMwh")
+  ),
+  datatype = c("string", "date", "integer", "boolean", "double")
+)
+typed_data <- data.frame(
+  site_id = c("A", "B"),
+  monitoring_date = as.Date(c("2025-01-31", "2025-02-28")),
+  year = c(2025L, 2025L),
+  verified = c(TRUE, FALSE),
+  generation_mwh = c(1 / 3, 12)
+)
+
+test_that("typed columns are written with their XSD datatype", {
+  tx <- cdm_monitoring_transaction(typed_data, typed_registry, demo_activity,
+                                   period_col = NULL, table = "baseline")
+  node <- tx[["@graph"]][[2]]
+  expect_equal(node[["@id"]], paste0(demo_activity, "/monitoring/baseline/000000002"))
+  expect_equal(node[["http://independentimpact.org/cdm/monitoringTable"]], "baseline")
+  expect_null(node[["http://independentimpact.org/cdm/monitoringPeriod"]])
+  base <- "http://independentimpact.org/methodology/Demo/"
+  xsd <- "http://www.w3.org/2001/XMLSchema#"
+  expect_equal(node[[paste0(base, "MonitoringDate")]],
+               list(`@value` = "2025-02-28", `@type` = paste0(xsd, "date")))
+  expect_equal(node[[paste0(base, "Year")]][["@value"]], "2025")
+  expect_equal(node[[paste0(base, "Verified")]],
+               list(`@value` = "false", `@type` = paste0(xsd, "boolean")))
+  expect_equal(node[[paste0(base, "SiteId")]][["@type"]], paste0(xsd, "string"))
+})
+
+test_that("a column that does not fit its registry datatype is refused", {
+  wrong <- transform(typed_data, year = c(2025.5, 2025))
+  expect_error(
+    cdm_monitoring_transaction(wrong, typed_registry, demo_activity, period_col = NULL),
+    "year.*integer"
+  )
+  unknown <- transform(typed_registry, datatype = "complex")
+  expect_error(
+    cdm_monitoring_transaction(typed_data, unknown, demo_activity, period_col = NULL),
+    "datatype"
+  )
+  expect_error(cdm_monitoring_query(typed_registry, demo_activity, table = "a b"), "table")
+})
+
+test_that("typed tables of one activity round-trip through a live Fluree", {
+  fluree <- local_demo_fluree()
+  project <- transform(typed_data, generation_mwh = c(2 / 3, 5))
+  cdm_write_monitoring_data(typed_data, typed_registry, demo_activity, fluree,
+                            period_col = NULL, table = "baseline")
+  cdm_write_monitoring_data(project, typed_registry, demo_activity, fluree,
+                            period_col = NULL, table = "project")
+  baseline_back <- cdm_read_monitoring_data(demo_activity, typed_registry, fluree,
+                                            table = "baseline")
+  project_back <- cdm_read_monitoring_data(demo_activity, typed_registry, fluree,
+                                           table = "project")
+  expect_equal(as.data.frame(baseline_back), typed_data, tolerance = 1e-12)
+  expect_equal(as.data.frame(project_back), project, tolerance = 1e-12)
+  expect_error(
+    cdm_read_monitoring_data(demo_activity, typed_registry, fluree, table = "leakage"),
+    "leakage"
+  )
+})

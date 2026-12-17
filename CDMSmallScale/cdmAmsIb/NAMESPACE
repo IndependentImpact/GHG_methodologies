@@ -14,6 +14,9 @@ export(estimate_emission_reductions_ams_ib)
 export(read_ams_ib_grid_shapes)
 export(read_ams_ib_technology_shapes)
 export(simulate_ams_ib_dataset)
-importFrom(stats,rnorm)
-importFrom(stats,runif)
+export(variable_registry_ams_ib)
+importFrom(stats,
+  rnorm,
+  runif
+)
 importFrom(tibble,as_tibble)

@@ -9,20 +9,28 @@ cdm_write_monitoring_data(
   registry,
   activity_iri,
   fluree_conn,
-  period_col = "period"
+  period_col = "period",
+  table = NULL
 )
 }
 \arguments{
 \item{data}{Data frame of monitoring observations, one row per record.}
 
 \item{registry}{Variable registry: a data frame with columns \code{r_name} and
-\code{ontology_iri}, as returned by a package's \verb{variable_registry_*()}.}
+\code{ontology_iri}, and optionally \code{datatype}, as returned by a package's
+\verb{variable_registry_*()}.}
 
 \item{activity_iri}{IRI of the project activity the records belong to.}
 
 \item{fluree_conn}{A connected \code{FlureeInstance} (novaRush).}
 
-\item{period_col}{Name of the column holding the monitoring period label.}
+\item{period_col}{Name of the column holding the monitoring period label,
+written under \code{cdm:monitoringPeriod}, or \code{NULL} when the data has no such
+label or carries its period in registry variables.}
+
+\item{table}{Name of the table the records belong to, for activities whose
+monitoring data comes as several tables (for example \code{"baseline"} and
+\code{"project"}), or \code{NULL} for a single table.}
 }
 \value{
 The Fluree transaction receipt, invisibly.

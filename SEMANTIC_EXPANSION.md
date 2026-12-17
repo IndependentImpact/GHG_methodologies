@@ -323,10 +323,23 @@ Reviewed against ii-backend `prototype` @ `b14ddcf` and the PACM standard work
    `tools/fluree_demo.sh` starts a local server, and the round-trip tests run when
    `CDM_FLUREE_URL` is set. The record terms (`cdm:MonitoringRecord`, `cdm:ofActivity`,
    `cdm:monitoringPeriod`) are defined in `~/cdmVocabulary/cdm.ttl` (added 2026-12-17).
+   **Rolled out to all 31 methodology packages 2026-12-17:** each has a
+   `<package>-fluree` vignette and a round-trip test. `cdmSemantic` now writes typed
+   columns (registry column `datatype`: double, integer, string, date, boolean), an
+   optional period label, and several tables per activity (`table` argument, recorded
+   under `cdm:monitoringTable`).
 2. A Fluree connection that can go through the platform's query gateway (TS-0027), not
    only a direct `novaRush` connection.
 3. The variable registry as data: a table and a generated `variable-registry.ttl`
    (`meth:Variable`, role, QUDT unit), with `variable_registry_*()` generated from it,
    as `ii-pacm-standard` does.
+   **Table done 2026-12-17, TTL not yet:** every package keeps its registry in
+   `inst/registry/variable-registry.csv` and `variable_registry_*()` reads it through
+   `cdmSemantic::cdm_variable_registry()`. All rows except the hand-written ones of
+   ACM0002 and AMS-I.A were derived from the simulated column names by
+   `tools/registry/derive_variable_registry.R` and carry `status = "derived"`: their
+   IRIs, roles and units are proposals awaiting review against each methodology, and
+   a unit the script could not infer is empty. Set `status` to `reviewed` when a row
+   has been checked; the script never overwrites an existing row.
 4. Results with provenance: unit, package and methodology version, and a hash of the
    input; invalid input is refused with no result.

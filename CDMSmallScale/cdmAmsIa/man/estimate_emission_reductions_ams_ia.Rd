@@ -37,8 +37,8 @@ when \code{validate_applicability = TRUE}.}
 \code{project_id} is a character IRI.}
 
 \item{concept_triples}{Optional CDM concept triples data frame passed to
-\code{shapeR::materialise_skos_hierarchy()}. Defaults to
-\code{\link[=read_cdm_concept_triples]{read_cdm_concept_triples()}}.}
+\code{shaclR::materialise_skos_hierarchy()}. Defaults to
+\code{\link[cdmSemantic:read_cdm_concept_triples]{read_cdm_concept_triples()}}.}
 }
 \value{
 A tibble with baseline generation, baseline emissions, project

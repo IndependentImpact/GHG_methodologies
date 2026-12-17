@@ -34,7 +34,7 @@ when \code{validate_applicability = TRUE}.}
 \code{project_id} is a character IRI.}
 
 \item{concept_triples}{Optional CDM concept triples data frame passed to
-\code{shapeR::materialise_skos_hierarchy()}.}
+\code{shaclR::materialise_skos_hierarchy()}.}
 }
 \value{
 Tibble with baseline thermal output, baseline emissions, project emissions, and emission reductions.
