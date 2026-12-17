@@ -79,7 +79,8 @@ withr::with_libpaths(temp_lib_dir, action = "prefix", {
   )
 })
 
-should_deploy <- (
+# A published release deploys from its tag, so its ref is not main.
+should_deploy <- Sys.getenv("GITHUB_EVENT_NAME") == "release" || (
   Sys.getenv("GITHUB_REF") == "refs/heads/main" &&
     Sys.getenv("GITHUB_EVENT_NAME") %in% c("push", "workflow_dispatch")
 )
@@ -95,6 +96,6 @@ if (should_deploy) {
   )
 } else {
   cli::cli_warn(
-    "Skipping deployment for {pkg_name} because this is not a main branch push (ref: {Sys.getenv('GITHUB_REF')}, event: {Sys.getenv('GITHUB_EVENT_NAME')})."
+    "Skipping deployment for {pkg_name} because this is not a release, a main branch push or a manual run from main (ref: {Sys.getenv('GITHUB_REF')}, event: {Sys.getenv('GITHUB_EVENT_NAME')})."
   )
 }

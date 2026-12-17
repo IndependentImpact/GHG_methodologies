@@ -10,6 +10,8 @@ NAME="ghg-fluree-demo"
 PORT="${CDM_FLUREE_PORT:-8095}"
 IMAGE="fluree/server:4.2.1"
 
+command -v docker >/dev/null || { echo "ERROR: docker is not installed" >&2; exit 1; }
+
 case "${1:-}" in
   start)
     if ! docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
@@ -22,11 +24,13 @@ case "${1:-}" in
       fi
       sleep 1
     done
-    echo "ERROR: Fluree did not become healthy on port ${PORT}" >&2
+    echo "ERROR: Fluree did not become healthy on port ${PORT}; see: docker logs ${NAME}" >&2
     exit 1
     ;;
   stop)
-    docker stop "$NAME" >/dev/null
+    if docker ps --format '{{.Names}}' | grep -qx "$NAME"; then
+      docker stop "$NAME" >/dev/null
+    fi
     ;;
   *)
     echo "usage: $0 start|stop" >&2

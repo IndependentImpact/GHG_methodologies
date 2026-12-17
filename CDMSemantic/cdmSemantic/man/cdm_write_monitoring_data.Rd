@@ -33,6 +33,12 @@ demonstration and test helper: on the Independent Impact platform monitoring
 data reaches the ledger through the platform's publication path, not by a
 direct insert.
 }
+\details{
+Write an activity's data once. Records are numbered from one on every call,
+so a second write with different values adds them to the existing records
+instead of replacing them, and \code{\link[=cdm_read_monitoring_data]{cdm_read_monitoring_data()}} then refuses the
+activity.
+}
 \examples{
 \dontrun{
 fluree <- novaRush::FlureeInstance$new(

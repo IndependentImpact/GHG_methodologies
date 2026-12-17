@@ -25,7 +25,9 @@ as the Independent Impact query gateway.}
 \item{period_col}{Name to give the period column.}
 }
 \value{
-A tibble with one row per monitoring record, in record order.
+A tibble with one row per monitoring record, in record order. The
+period comes back as character and every value as double, whatever their
+types were when written.
 }
 \description{
 Runs \code{\link[=cdm_monitoring_query]{cdm_monitoring_query()}} and reshapes the result into the tidy frame

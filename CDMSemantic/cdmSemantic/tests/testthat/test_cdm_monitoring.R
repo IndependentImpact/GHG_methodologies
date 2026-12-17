@@ -16,7 +16,7 @@ test_that("transaction has one record per row under the registry IRIs", {
   tx <- cdm_monitoring_transaction(demo_data, demo_registry, demo_activity)
   records <- tx[["@graph"]]
   expect_length(records, 3L)
-  expect_equal(records[[1]][["@id"]], "http://example.org/activity/1/monitoring/000001")
+  expect_equal(records[[1]][["@id"]], "http://example.org/activity/1/monitoring/000000001")
   expect_equal(records[[2]][["http://independentimpact.org/cdm/monitoringPeriod"]], "P1")
   expect_equal(
     as.numeric(records[[1]][["http://independentimpact.org/methodology/Demo/GenerationMwh"]][["@value"]]),
@@ -38,6 +38,16 @@ test_that("transaction refuses columns the registry does not map", {
   )
   text <- transform(demo_data, generation_mwh = as.character(generation_mwh))
   expect_error(cdm_monitoring_transaction(text, demo_registry, demo_activity), "numeric")
+})
+
+test_that("transaction refuses values and registries it cannot represent", {
+  infinite <- transform(demo_data, generation_mwh = c(1, Inf, 3))
+  expect_error(cdm_monitoring_transaction(infinite, demo_registry, demo_activity), "finite")
+  no_period <- transform(demo_data, period = c("P1", NA, "P2"))
+  expect_error(cdm_monitoring_transaction(no_period, demo_registry, demo_activity), "missing")
+  twice <- rbind(demo_registry, demo_registry[1, ])
+  expect_error(cdm_monitoring_transaction(demo_data, twice, demo_activity), "duplicates")
+  expect_error(cdm_monitoring_query(demo_registry[0, ], demo_activity), "no variables")
 })
 
 test_that("query names the activity and every registry variable", {
@@ -62,6 +72,7 @@ test_that("read reshapes SPARQL results from either JSON form", {
   expect_equal(from_list$emission_factor, c(0.8, NA))
 
   simplified <- data.frame(row = 1:2)
+  simplified$record <- data.frame(value = c("r1", "r2"))
   simplified$period <- data.frame(value = c("P1", "P2"))
   simplified$v1 <- data.frame(value = c("1.05E1", "12"))
   simplified$row <- NULL
@@ -70,6 +81,11 @@ test_that("read reshapes SPARQL results from either JSON form", {
   )
   expect_equal(from_df$generation_mwh, c(10.5, 12))
 
+  expect_error(
+    cdm_read_monitoring_data(demo_activity, demo_registry,
+                             function(q) list(results = list(bindings = c(rows, rows[1])))),
+    "written twice"
+  )
   expect_error(
     cdm_read_monitoring_data(demo_activity, demo_registry,
                              function(q) list(results = list(bindings = list()))),
@@ -86,12 +102,17 @@ test_that("monitoring data survives a round trip through Fluree", {
     cdm_read_monitoring_data("http://example.org/activity/other", demo_registry, fluree),
     "No monitoring records"
   )
+  revised <- transform(demo_data, generation_mwh = generation_mwh + 1)
+  cdm_write_monitoring_data(revised, demo_registry, demo_activity, fluree)
+  expect_error(
+    cdm_read_monitoring_data(demo_activity, demo_registry, fluree), "written twice"
+  )
 })
 
 test_that("project triples are fetched from Fluree", {
   fluree <- local_demo_fluree()
   cdm_write_monitoring_data(demo_data, demo_registry, demo_activity, fluree)
-  triples <- cdm_resolve_triples("http://example.org/activity/1/monitoring/000001", fluree)
+  triples <- cdm_resolve_triples("http://example.org/activity/1/monitoring/000000001", fluree)
   expect_named(triples, c("subject", "predicate", "object", "datatype"))
   value <- triples[triples$predicate == demo_registry$ontology_iri[[1]], ]
   expect_equal(as.numeric(value$object), 10.5)

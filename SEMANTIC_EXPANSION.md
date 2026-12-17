@@ -207,7 +207,9 @@ These are distinct stages with different data sources and different purposes.
 
 The R methodology packages are responsible for validation (SHACL shapes) and
 the calculation logic (equations). They do not own the monitoring plan queries —
-those are project-specific.
+those are project-specific. `cdmSemantic::cdm_monitoring_query()` generates a default
+query from a package's variable registry, for data recorded as `cdm:MonitoringRecord`
+nodes; a project whose data is recorded differently carries its own.
 
 ---
 

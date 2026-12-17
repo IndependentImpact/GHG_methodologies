@@ -31,8 +31,9 @@ read_cdm_concept_triples <- function() {
 #'
 #' @param data Either a single character project IRI or a data frame with
 #'   columns `subject`, `predicate`, `object` (and optionally `datatype`).
-#' @param fluree_conn A connected `FlureeInstance` (novaRush). Required when
-#'   `data` is a character IRI.
+#' @param fluree_conn A connected `FlureeInstance` (novaRush), or a function
+#'   that takes a SPARQL string and returns the parsed SPARQL JSON results.
+#'   Required when `data` is a character IRI.
 #'
 #' @return Data frame with columns `subject`, `predicate`, `object`, `datatype`.
 #' @export
@@ -71,6 +72,7 @@ cdm_resolve_triples <- function(data, fluree_conn) {
 }
 
 .fetch_project_triples <- function(project_iri, fluree_conn) {
+  .check_iri(project_iri, "data")
   sparql <- sprintf(
     "SELECT ?s ?p ?o WHERE {
        { BIND(<%s> AS ?s) ?s ?p ?o . }
