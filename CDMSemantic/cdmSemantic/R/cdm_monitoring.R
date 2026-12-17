@@ -1,0 +1,215 @@
+.CDM_NS            <- "http://independentimpact.org/cdm/"
+.CDM_RECORD_CLASS  <- paste0(.CDM_NS, "MonitoringRecord")
+.CDM_OF_ACTIVITY   <- paste0(.CDM_NS, "ofActivity")
+.CDM_PERIOD        <- paste0(.CDM_NS, "monitoringPeriod")
+.XSD_DOUBLE        <- "http://www.w3.org/2001/XMLSchema#double"
+
+.check_iri <- function(iri, arg) {
+  if (!is.character(iri) || length(iri) != 1L || is.na(iri) ||
+      !grepl("^[A-Za-z][A-Za-z0-9+.-]*:[^<>\"{}|^`\\\\[:space:]]+$", iri)) {
+    stop("`", arg, "` must be a single absolute IRI.", call. = FALSE)
+  }
+  invisible(iri)
+}
+
+.check_registry <- function(registry) {
+  missing_cols <- setdiff(c("r_name", "ontology_iri"), names(registry))
+  if (!is.data.frame(registry) || length(missing_cols)) {
+    stop("`registry` must be a variable registry with columns `r_name` and ",
+         "`ontology_iri`.", call. = FALSE)
+  }
+  for (iri in registry$ontology_iri) .check_iri(iri, "registry$ontology_iri")
+  invisible(registry)
+}
+
+# Runs a SPARQL SELECT and returns the parsed SPARQL JSON results. A function
+# is accepted beside a novaRush FlureeInstance because on the II platform the
+# ledger is reachable only through the query gateway, which novaRush does not
+# speak; the caller supplies the transport.
+.run_sparql <- function(fluree_conn, query) {
+  if (is.function(fluree_conn)) fluree_conn(query) else fluree_conn$sparql(query)$send()
+}
+
+# SPARQL JSON bindings arrive as a list of rows or, when the JSON was
+# simplified, as a data frame of nested columns. Unbound variables are absent.
+.binding_field <- function(result, var, field = "value") {
+  bindings <- result$results$bindings
+  if (is.data.frame(bindings)) {
+    col <- bindings[[var]][[field]]
+    if (is.null(col)) return(rep(NA_character_, nrow(bindings)))
+    return(as.character(col))
+  }
+  vapply(bindings, function(row) {
+    value <- row[[var]][[field]]
+    if (is.null(value)) NA_character_ else as.character(value)
+  }, character(1L))
+}
+
+#' Build a Fluree transaction from monitoring data
+#'
+#' Turns a tidy monitoring data frame into a JSON-LD transaction. Each row
+#' becomes one `cdm:MonitoringRecord` node attached to the activity by
+#' `cdm:ofActivity`, with its period under `cdm:monitoringPeriod` and each
+#' measured value under the ontology IRI the variable registry gives its
+#' column. Records are numbered in row order under the activity IRI.
+#'
+#' @param data Data frame of monitoring observations, one row per record.
+#' @param registry Variable registry: a data frame with columns `r_name` and
+#'   `ontology_iri`, as returned by a package's `variable_registry_*()`.
+#' @param activity_iri IRI of the project activity the records belong to.
+#' @param period_col Name of the column holding the monitoring period label.
+#'
+#' @return A list with one element, `@graph`, ready for
+#'   `FlureeInstance$insert()`.
+#' @seealso [cdm_write_monitoring_data()], [cdm_read_monitoring_data()]
+#' @examples
+#' registry <- data.frame(
+#'   r_name = "generation_mwh",
+#'   ontology_iri = "http://independentimpact.org/methodology/Demo/GenerationMwh"
+#' )
+#' data <- data.frame(period = c("P1", "P2"), generation_mwh = c(10, 12))
+#' cdm_monitoring_transaction(data, registry, "http://example.org/activity/1")
+#' @export
+cdm_monitoring_transaction <- function(data, registry, activity_iri,
+                                       period_col = "period") {
+  .check_iri(activity_iri, "activity_iri")
+  .check_registry(registry)
+  if (!is.data.frame(data) || nrow(data) == 0L) {
+    stop("`data` must be a data frame with at least one row.", call. = FALSE)
+  }
+  if (!period_col %in% names(data)) {
+    stop("`data` has no `", period_col, "` column.", call. = FALSE)
+  }
+  value_cols <- setdiff(names(data), period_col)
+  unmapped <- setdiff(value_cols, registry$r_name)
+  if (length(unmapped)) {
+    stop("Columns with no entry in the variable registry: ",
+         paste(unmapped, collapse = ", "), call. = FALSE)
+  }
+  not_numeric <- value_cols[!vapply(data[value_cols], is.numeric, logical(1L))]
+  if (length(not_numeric)) {
+    stop("Monitoring values must be numeric: ",
+         paste(not_numeric, collapse = ", "), call. = FALSE)
+  }
+  iris <- stats::setNames(registry$ontology_iri, registry$r_name)[value_cols]
+
+  records <- lapply(seq_len(nrow(data)), function(i) {
+    node <- list(
+      `@id`   = sprintf("%s/monitoring/%06d", activity_iri, i),
+      `@type` = .CDM_RECORD_CLASS
+    )
+    node[[.CDM_OF_ACTIVITY]] <- list(`@id` = activity_iri)
+    node[[.CDM_PERIOD]]      <- as.character(data[[period_col]][[i]])
+    for (col in value_cols) {
+      value <- data[[col]][[i]]
+      if (!is.na(value)) {
+        # The lexical form, not a JSON number: JSON serialisers round numbers
+        # (jsonlite keeps four decimals by default) and the ledger would then
+        # hold a value that differs from the one measured.
+        node[[iris[[col]]]] <- list(`@value` = sprintf("%.17g", value), `@type` = .XSD_DOUBLE)
+      }
+    }
+    node
+  })
+  list(`@graph` = records)
+}
+
+#' Write monitoring data to a Fluree ledger
+#'
+#' Inserts the transaction built by [cdm_monitoring_transaction()]. This is a
+#' demonstration and test helper: on the Independent Impact platform monitoring
+#' data reaches the ledger through the platform's publication path, not by a
+#' direct insert.
+#'
+#' @inheritParams cdm_monitoring_transaction
+#' @param fluree_conn A connected `FlureeInstance` (novaRush).
+#'
+#' @return The Fluree transaction receipt, invisibly.
+#' @seealso [cdm_read_monitoring_data()]
+#' @examples
+#' \dontrun{
+#' fluree <- novaRush::FlureeInstance$new(
+#'   novaRush::setConfig(baseUrl = "http://127.0.0.1:8095",
+#'                       ledger = "cdm/demo", create = TRUE)
+#' )$connect()
+#' cdm_write_monitoring_data(data, registry, "http://example.org/activity/1", fluree)
+#' }
+#' @export
+cdm_write_monitoring_data <- function(data, registry, activity_iri, fluree_conn,
+                                      period_col = "period") {
+  tx <- cdm_monitoring_transaction(data, registry, activity_iri, period_col)
+  invisible(fluree_conn$insert(tx)$send())
+}
+
+#' SPARQL query that extracts an activity's monitoring data
+#'
+#' Builds the SELECT query that returns one row per monitoring record of an
+#' activity, with one variable per registry entry. This is the query a
+#' monitoring plan would carry: it yields the columns the methodology's
+#' `calculate_*()` functions expect.
+#'
+#' @inheritParams cdm_monitoring_transaction
+#'
+#' @return A single SPARQL string. Registry row `i` is bound to `?v<i>`.
+#' @seealso [cdm_read_monitoring_data()]
+#' @examples
+#' registry <- data.frame(
+#'   r_name = "generation_mwh",
+#'   ontology_iri = "http://independentimpact.org/methodology/Demo/GenerationMwh"
+#' )
+#' cat(cdm_monitoring_query(registry, "http://example.org/activity/1"))
+#' @export
+cdm_monitoring_query <- function(registry, activity_iri) {
+  .check_iri(activity_iri, "activity_iri")
+  .check_registry(registry)
+  vars <- paste0("?v", seq_len(nrow(registry)))
+  optionals <- sprintf("  OPTIONAL { ?record <%s> %s }", registry$ontology_iri, vars)
+  paste0(
+    "SELECT ?record ?period ", paste(vars, collapse = " "), "\n",
+    "WHERE {\n",
+    sprintf("  ?record a <%s> ;\n", .CDM_RECORD_CLASS),
+    sprintf("          <%s> <%s> ;\n", .CDM_OF_ACTIVITY, activity_iri),
+    sprintf("          <%s> ?period .\n", .CDM_PERIOD),
+    paste(optionals, collapse = "\n"), "\n",
+    "}\nORDER BY ?record"
+  )
+}
+
+#' Read an activity's monitoring data from a Fluree ledger
+#'
+#' Runs [cdm_monitoring_query()] and reshapes the result into the tidy frame
+#' the methodology functions take: a `period` column and one numeric column
+#' per registry variable that has at least one value on the ledger, named by
+#' the registry's `r_name`.
+#'
+#' @inheritParams cdm_monitoring_query
+#' @param fluree_conn A connected `FlureeInstance` (novaRush), or a function
+#'   that takes a SPARQL string and returns the parsed SPARQL JSON results.
+#'   The function form is for ledgers reached through another transport, such
+#'   as the Independent Impact query gateway.
+#' @param period_col Name to give the period column.
+#'
+#' @return A tibble with one row per monitoring record, in record order.
+#' @seealso [cdm_write_monitoring_data()]
+#' @examples
+#' \dontrun{
+#' monitoring <- cdm_read_monitoring_data(
+#'   "http://example.org/activity/1", registry, fluree
+#' )
+#' }
+#' @export
+cdm_read_monitoring_data <- function(activity_iri, registry, fluree_conn,
+                                     period_col = "period") {
+  result <- .run_sparql(fluree_conn, cdm_monitoring_query(registry, activity_iri))
+  if (length(result$results$bindings) == 0L ||
+      (is.data.frame(result$results$bindings) && nrow(result$results$bindings) == 0L)) {
+    stop("No monitoring records found for <", activity_iri, ">.", call. = FALSE)
+  }
+  out <- list()
+  out[[period_col]] <- .binding_field(result, "period")
+  for (i in seq_len(nrow(registry))) {
+    values <- as.numeric(.binding_field(result, paste0("v", i)))
+    if (!all(is.na(values))) out[[registry$r_name[[i]]]] <- values
+  }
+  tibble::as_tibble(out)
+}

@@ -32,6 +32,7 @@ variable_registry_acm0002 <- function() {
     "fossil_emission_factor",  .acm0002_var_iri("FossilFuelEmissionFactor"),       .METH_EMISSION_FACTOR,.QUDT_TCO2E_TJ,
     "electricity_import_mwh",  .acm0002_var_iri("ElectricityImportMwh"),           .METH_MEASURED_INPUT, .QUDT_MWH,
     "import_emission_factor",  .acm0002_var_iri("ImportEmissionFactor"),           .METH_EMISSION_FACTOR,.QUDT_TCO2E_MWH,
+    "leakage_emissions",       .acm0002_var_iri("LeakageEmissions"),               .METH_MEASURED_INPUT, .QUDT_TCO2E,
     "baseline_emissions",      .acm0002_var_iri("BaselineEmissions"),              .METH_DERIVED_OUTPUT, .QUDT_TCO2E,
     "project_emissions",       .acm0002_var_iri("ProjectEmissions"),               .METH_DERIVED_OUTPUT, .QUDT_TCO2E,
     "emission_reductions",     .acm0002_var_iri("EmissionReductions"),             .METH_REPORTED_OUTPUT,.QUDT_TCO2E

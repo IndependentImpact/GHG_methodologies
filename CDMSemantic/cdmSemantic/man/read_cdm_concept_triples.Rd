@@ -11,7 +11,7 @@ Data frame with columns \code{subject}, \code{predicate}, \code{object}, \code{d
 }
 \description{
 Parses the bundled \code{cdm-concepts.ttl} into a data frame suitable for
-\code{shapeR::materialise_skos_hierarchy()}. Call this once and pass the result
+\code{shaclR::materialise_skos_hierarchy()}. Call this once and pass the result
 as \code{concept_triples} to \code{cdm_resolve_triples()} or directly to
-\code{shapeR::materialise_skos_hierarchy()}.
+\code{shaclR::materialise_skos_hierarchy()}.
 }

@@ -8,15 +8,19 @@ Description: Provides shared utilities for semantic applicability checking
     across CDM methodology R packages. Bundles the CDM SKOS concept scheme
     (cdm-concepts.ttl) and exports helper functions for resolving project
     triples (from Fluree or local data frames), materialising the SKOS
-    hierarchy, and building standardised applicability result lists.
+    hierarchy, and building standardised applicability result lists. Also
+    writes monitoring data to a Fluree ledger and reads it back through the
+    variable registry, in the tidy form the methodology functions take.
 License: MIT + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
 Imports:
-    shaclR
+    shaclR,
+    stats,
+    tibble
 Suggests:
     rdflib,
     novaRush,
     testthat (>= 3.0.0)
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0

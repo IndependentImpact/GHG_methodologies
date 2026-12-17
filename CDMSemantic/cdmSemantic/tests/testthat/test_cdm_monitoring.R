@@ -1,0 +1,99 @@
+demo_registry <- data.frame(
+  r_name = c("generation_mwh", "emission_factor", "never_measured"),
+  ontology_iri = paste0("http://independentimpact.org/methodology/Demo/",
+                        c("GenerationMwh", "EmissionFactor", "NeverMeasured")),
+  stringsAsFactors = FALSE
+)
+demo_data <- data.frame(
+  period = c("P1", "P1", "P2"),
+  generation_mwh = c(10.5, 11, 12),
+  emission_factor = c(0.8, 0.8, NA),
+  stringsAsFactors = FALSE
+)
+demo_activity <- "http://example.org/activity/1"
+
+test_that("transaction has one record per row under the registry IRIs", {
+  tx <- cdm_monitoring_transaction(demo_data, demo_registry, demo_activity)
+  records <- tx[["@graph"]]
+  expect_length(records, 3L)
+  expect_equal(records[[1]][["@id"]], "http://example.org/activity/1/monitoring/000001")
+  expect_equal(records[[2]][["http://independentimpact.org/cdm/monitoringPeriod"]], "P1")
+  expect_equal(
+    as.numeric(records[[1]][["http://independentimpact.org/methodology/Demo/GenerationMwh"]][["@value"]]),
+    10.5
+  )
+  exact <- data.frame(period = "P1", generation_mwh = 33.971003812345678)
+  lexical <- cdm_monitoring_transaction(exact, demo_registry, demo_activity)[["@graph"]][[1]][[
+    "http://independentimpact.org/methodology/Demo/GenerationMwh"]][["@value"]]
+  expect_identical(as.numeric(lexical), exact$generation_mwh)
+  expect_null(records[[3]][["http://independentimpact.org/methodology/Demo/EmissionFactor"]])
+})
+
+test_that("transaction refuses columns the registry does not map", {
+  bad <- cbind(demo_data, mystery = 1)
+  expect_error(cdm_monitoring_transaction(bad, demo_registry, demo_activity), "mystery")
+  expect_error(cdm_monitoring_transaction(demo_data, demo_registry, "not an iri"), "IRI")
+  expect_error(
+    cdm_monitoring_transaction(demo_data[0, ], demo_registry, demo_activity), "at least one row"
+  )
+  text <- transform(demo_data, generation_mwh = as.character(generation_mwh))
+  expect_error(cdm_monitoring_transaction(text, demo_registry, demo_activity), "numeric")
+})
+
+test_that("query names the activity and every registry variable", {
+  q <- cdm_monitoring_query(demo_registry, demo_activity)
+  expect_match(q, "<http://example.org/activity/1>", fixed = TRUE)
+  expect_match(q, "OPTIONAL { ?record <http://independentimpact.org/methodology/Demo/NeverMeasured> ?v3 }", fixed = TRUE)
+  expect_error(cdm_monitoring_query(demo_registry, "http://x/> } DROP"), "IRI")
+})
+
+test_that("read reshapes SPARQL results from either JSON form", {
+  rows <- list(
+    list(record = list(value = "r1"), period = list(value = "P1"),
+         v1 = list(value = "1.05E1"), v2 = list(value = "0.8")),
+    list(record = list(value = "r2"), period = list(value = "P2"),
+         v1 = list(value = "12"))
+  )
+  from_list <- cdm_read_monitoring_data(
+    demo_activity, demo_registry, function(q) list(results = list(bindings = rows))
+  )
+  expect_named(from_list, c("period", "generation_mwh", "emission_factor"))
+  expect_equal(from_list$generation_mwh, c(10.5, 12))
+  expect_equal(from_list$emission_factor, c(0.8, NA))
+
+  simplified <- data.frame(row = 1:2)
+  simplified$period <- data.frame(value = c("P1", "P2"))
+  simplified$v1 <- data.frame(value = c("1.05E1", "12"))
+  simplified$row <- NULL
+  from_df <- cdm_read_monitoring_data(
+    demo_activity, demo_registry, function(q) list(results = list(bindings = simplified))
+  )
+  expect_equal(from_df$generation_mwh, c(10.5, 12))
+
+  expect_error(
+    cdm_read_monitoring_data(demo_activity, demo_registry,
+                             function(q) list(results = list(bindings = list()))),
+    "No monitoring records"
+  )
+})
+
+test_that("monitoring data survives a round trip through Fluree", {
+  fluree <- local_demo_fluree()
+  cdm_write_monitoring_data(demo_data, demo_registry, demo_activity, fluree)
+  back <- cdm_read_monitoring_data(demo_activity, demo_registry, fluree)
+  expect_equal(as.data.frame(back), demo_data)
+  expect_error(
+    cdm_read_monitoring_data("http://example.org/activity/other", demo_registry, fluree),
+    "No monitoring records"
+  )
+})
+
+test_that("project triples are fetched from Fluree", {
+  fluree <- local_demo_fluree()
+  cdm_write_monitoring_data(demo_data, demo_registry, demo_activity, fluree)
+  triples <- cdm_resolve_triples("http://example.org/activity/1/monitoring/000001", fluree)
+  expect_named(triples, c("subject", "predicate", "object", "datatype"))
+  value <- triples[triples$predicate == demo_registry$ontology_iri[[1]], ]
+  expect_equal(as.numeric(value$object), 10.5)
+  expect_match(value$datatype, "double")
+})
