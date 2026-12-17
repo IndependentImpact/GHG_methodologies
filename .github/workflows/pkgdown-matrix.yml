@@ -58,8 +58,6 @@ jobs:
           working-directory: ${{ matrix.package }}
           extra-packages: |
             any::pkgdown
-            any::pkgbuild
-            any::withr
             any::whisker
             any::glue
             any::cli
