@@ -53,9 +53,10 @@ This repository hosts a collection of R packages implementing CDM methodologies.
      `knitr::kable()`.
   8. **Workflow Overview** — a tabular summary of the end-to-end steps.
 - Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
-  that renders every data frame a chunk returns as an interactive `DT::datatable()` (copy it from an existing vignette), so
-  a chunk only has to return the data frame. Add `DT` to `Suggests`. Do not wrap data frames in `print()` or a `list()`,
-  which bypass the method. `knitr::kable()` remains appropriate for the static tables named above.
+  (copy it from an existing vignette) that renders every data frame a chunk returns: a short one (10 rows or fewer, typically
+  a result) as a plain `knitr::kable()` table, a long one as an interactive `DT::datatable()`. A chunk therefore only has to
+  return the data frame. Add `DT` to `Suggests`. Do not wrap data frames in `print()` or a `list()`, which bypass the
+  method, and do not pass a long table to `knitr::kable()` directly.
 - Optional diagrams (e.g. Mermaid flowcharts) can be included in the workflow section but should not replace the required
   subsections.
 

@@ -65,7 +65,7 @@ gh workflow run pkgdown-matrix --ref main
 - Full Roxygen2 docs required: `@param`, `@return`, `@examples`, `@seealso`. Run `devtools::document()` before committing.
 - Every package exposes at least one `simulate_*()` function via `DeclareDesign` (in `Suggests`).
 - Tests live in `tests/testthat/` and must cover equation functions (with numerical tolerances), applicability helpers with valid and invalid inputs, and simulation output shape/statistics.
-- Vignettes never print a tibble raw: the setup chunk's `knit_print` method shows data frames as `DT` interactive tables (template §7).
+- Vignettes never print a tibble raw: the setup chunk's `knit_print` method shows short data frames as plain `kable` tables and long ones (over 10 rows) as `DT` interactive tables (template §7).
 - Each package needs a vignette at `vignettes/<package>-methodology.Rmd` with a fixed seven-section structure (see template §7).
 - Package names: lowercase, no hyphens, `cdm` prefix, camelCase (e.g. `cdmAmsIa`, `cdmAcm0002`).
 - Default author email for `DESCRIPTION`: `independentimpact.org` domain.
