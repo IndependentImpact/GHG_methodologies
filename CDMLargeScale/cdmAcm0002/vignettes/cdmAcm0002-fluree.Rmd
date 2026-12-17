@@ -104,7 +104,7 @@ all.equal(from_ledger, estimate_emission_reductions_acm0002(simulated))
   a function in place of the connection for that case: it is given the SPARQL
   string and returns the parsed results.
 - **The record model.** `cdm:MonitoringRecord`, `cdm:ofActivity` and
-  `cdm:monitoringPeriod` are provisional terms for this demo. They are not yet
-  in the CDM vocabulary and are not how the platform records statements.
+  `cdm:monitoringPeriod` are CDM vocabulary terms that group a period's values
+  in one record. The platform records each value as a statement of its own.
 - **Applicability.** The project description and its SHACL checks are covered
   in the methodology walkthrough.

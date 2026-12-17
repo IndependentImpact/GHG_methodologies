@@ -320,7 +320,7 @@ Reviewed against ii-backend `prototype` @ `b14ddcf` and the PACM standard work
    `cdm_read_monitoring_data()` in `cdmSemantic`; vignette `cdmAcm0002-fluree`;
    `tools/fluree_demo.sh` starts a local server, and the round-trip tests run when
    `CDM_FLUREE_URL` is set. The record terms (`cdm:MonitoringRecord`, `cdm:ofActivity`,
-   `cdm:monitoringPeriod`) are provisional and not yet in `~/cdmVocabulary/`.
+   `cdm:monitoringPeriod`) are defined in `~/cdmVocabulary/cdm.ttl` (added 2026-12-17).
 2. A Fluree connection that can go through the platform's query gateway (TS-0027), not
    only a direct `novaRush` connection.
 3. The variable registry as data: a table and a generated `variable-registry.ttl`
