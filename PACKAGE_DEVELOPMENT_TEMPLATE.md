@@ -52,6 +52,10 @@ This repository hosts a collection of R packages implementing CDM methodologies.
   7. **Function Reference** — a table with exactly three columns (`Function`, `Signature`, `Purpose`) rendered via
      `knitr::kable()`.
   8. **Workflow Overview** — a tabular summary of the end-to-end steps.
+- Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
+  that renders every data frame a chunk returns as an interactive `DT::datatable()` (copy it from an existing vignette), so
+  a chunk only has to return the data frame. Add `DT` to `Suggests`. Do not wrap data frames in `print()` or a `list()`,
+  which bypass the method. `knitr::kable()` remains appropriate for the static tables named above.
 - Optional diagrams (e.g. Mermaid flowcharts) can be included in the workflow section but should not replace the required
   subsections.
 

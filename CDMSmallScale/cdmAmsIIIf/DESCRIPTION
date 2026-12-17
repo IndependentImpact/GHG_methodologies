@@ -19,6 +19,7 @@ Imports:
     tibble,
     tidyr
 Suggests:
+    DT,
     testthat (>= 3.0.0),
     roxygen2,
     devtools,

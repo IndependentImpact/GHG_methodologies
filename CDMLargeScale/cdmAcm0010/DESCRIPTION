@@ -15,6 +15,7 @@ Imports:
     stats,
     tibble
 Suggests: testthat (>= 3.0.0),
+    DT,
     roxygen2,
     devtools,
     knitr,

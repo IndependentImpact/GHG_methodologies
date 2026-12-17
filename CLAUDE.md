@@ -65,6 +65,7 @@ gh workflow run pkgdown-matrix --ref main
 - Full Roxygen2 docs required: `@param`, `@return`, `@examples`, `@seealso`. Run `devtools::document()` before committing.
 - Every package exposes at least one `simulate_*()` function via `DeclareDesign` (in `Suggests`).
 - Tests live in `tests/testthat/` and must cover equation functions (with numerical tolerances), applicability helpers with valid and invalid inputs, and simulation output shape/statistics.
+- Vignettes never print a tibble raw: the setup chunk's `knit_print` method shows data frames as `DT` interactive tables (template §7).
 - Each package needs a vignette at `vignettes/<package>-methodology.Rmd` with a fixed seven-section structure (see template §7).
 - Package names: lowercase, no hyphens, `cdm` prefix, camelCase (e.g. `cdmAmsIa`, `cdmAcm0002`).
 - Default author email for `DESCRIPTION`: `independentimpact.org` domain.
@@ -84,7 +85,7 @@ gh workflow run pkgdown-matrix --ref main
 
 GitHub Actions (`.github/workflows/pkgdown-matrix.yml`) runs `tools/pkgdown/build_single_pkgdown.R` for every package via a dynamic matrix of every directory holding a `DESCRIPTION`. Each package's site is built in its own job and uploaded as an artifact; a single `publish` job then commits all of them to `gh-pages` together, with a regenerated landing page, (one push per package from parallel jobs would overwrite the others). Pull requests build and assemble the sites without publishing; a push to `main`, a published release, or a manual run from `main` publishes them to `gh-pages` at `https://<org>.github.io/GHG_methodologies/sites/<package>/`.
 
-Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo) and `shaclR` (GitHub, `NovaInstitute/shapeR`). `novaRush` is ignored there, because its `Remotes` names a private repository CI cannot read; it may therefore only ever be a `Suggests`, used behind `requireNamespace()` or a skip. A new non-CRAN dependency must be added to the workflow or the build fails.
+Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo), `shaclR` (GitHub, `NovaInstitute/shapeR`) and `novaRush` (GitHub, `NovaInstitute/novaRush`). `semanticModelR`, which `novaRush` suggests, is ignored there because it is a private repository CI cannot read. The `cdmAcm0002` job starts a throwaway Fluree server (`tools/fluree_demo.sh`) so that its Fluree vignette shows results. A new non-CRAN dependency must be added to the workflow or the build fails.
 
 Publish a release (which rebuilds and deploys the sites):
 ```bash
