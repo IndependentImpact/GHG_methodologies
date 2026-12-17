@@ -49,8 +49,10 @@ jobs:
         with:
           use-public-rspm: true
       # The methodology packages depend on packages that are not on CRAN:
-      # cdmSemantic lives in this repository, the others on GitHub. They are
-      # named here so that every package's dependencies resolve.
+      # cdmSemantic lives in this repository and shaclR on GitHub, so both are
+      # named here. novaRush is ignored: it is only suggested (Fluree tests and
+      # vignette chunks, which do not run here), and its own Remotes names a
+      # private repository that this workflow cannot read.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: ${{ matrix.package }}
@@ -66,8 +68,7 @@ jobs:
             any::purrr
             local::${{ github.workspace }}/CDMSemantic/cdmSemantic
             shaclR=github::NovaInstitute/shapeR
-            flureeCrypto=github::NovaInstitute/flureeCrypto
-            novaRush=github::NovaInstitute/novaRush
+            novaRush=?ignore
       - name: Fetch gh-pages branch
         run: git fetch origin gh-pages || echo "gh-pages does not exist yet"
       - name: Build and deploy pkgdown site

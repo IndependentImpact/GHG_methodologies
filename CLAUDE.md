@@ -83,7 +83,7 @@ gh workflow run pkgdown-matrix --ref main
 
 GitHub Actions (`.github/workflows/pkgdown-matrix.yml`) runs `tools/pkgdown/build_single_pkgdown.R` for every package via a dynamic matrix of every directory holding a `DESCRIPTION`. Pull requests build the sites without deploying; a push to `main`, a published release, or a manual run from `main` deploys them to `gh-pages` at `https://<org>.github.io/GHG_methodologies/sites/<package>/`.
 
-Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo), and `shaclR`, `novaRush` and `flureeCrypto` (GitHub, `NovaInstitute`). A new non-CRAN dependency must be added there or the build fails.
+Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo) and `shaclR` (GitHub, `NovaInstitute/shapeR`). `novaRush` is ignored there, because its `Remotes` names a private repository CI cannot read; it may therefore only ever be a `Suggests`, used behind `requireNamespace()` or a skip. A new non-CRAN dependency must be added to the workflow or the build fails.
 
 Publish a release (which rebuilds and deploys the sites):
 ```bash
