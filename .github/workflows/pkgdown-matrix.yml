@@ -1,7 +1,7 @@
 name: pkgdown-matrix
 
-# Sites are built on every pull request (without deploying, to catch a broken
-# build before it reaches main) and deployed to gh-pages on a push to main, a
+# Sites are built on every pull request (without publishing, to catch a broken
+# build before it reaches main) and published to gh-pages on a push to main, a
 # published release, or a manual run from main.
 on:
   push:
@@ -67,9 +67,59 @@ jobs:
             local::${{ github.workspace }}/CDMSemantic/cdmSemantic
             shaclR=github::NovaInstitute/shapeR
             novaRush=?ignore
-      - name: Fetch gh-pages branch
-        run: git fetch origin gh-pages || echo "gh-pages does not exist yet"
-      - name: Build and deploy pkgdown site
-        env:
-          GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-        run: Rscript tools/pkgdown/build_single_pkgdown.R --pkg "${{ matrix.package }}"
+      - id: name
+        run: echo "name=$(basename "${{ matrix.package }}")" >> "$GITHUB_OUTPUT"
+      - name: Build pkgdown site
+        run: Rscript tools/pkgdown/build_single_pkgdown.R --pkg "${{ matrix.package }}" --out "${{ runner.temp }}/site"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site-${{ steps.name.outputs.name }}
+          path: ${{ runner.temp }}/site
+          retention-days: 3
+
+  # One job publishes every site in a single commit. Publishing from the build
+  # jobs would mean one upload per package from parallel jobs, each overwriting
+  # the others. On pull requests the sites are assembled but not published.
+  publish:
+    name: Publish sites to gh-pages
+    needs: pkgdown
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: gh-pages
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: site-*
+          path: ${{ runner.temp }}/sites
+      - name: Replace each built site
+        run: |
+          shopt -s nullglob
+          count=0
+          mkdir -p sites
+          for dir in "${{ runner.temp }}"/sites/site-*; do
+            name="${dir##*/site-}"
+            rm -rf "sites/$name"
+            cp -R "$dir" "sites/$name"
+            count=$((count + 1))
+          done
+          touch .nojekyll
+          echo "Assembled $count site(s)"
+          if [ "$count" -eq 0 ]; then
+            echo "No site was built" >&2
+            exit 1
+          fi
+          git add -A
+          echo "Changed files: $(git diff --cached --name-only | wc -l)"
+      - name: Commit and publish
+        if: ${{ github.event_name == 'release' || (github.ref == 'refs/heads/main' && github.event_name != 'pull_request') }}
+        run: |
+          if git diff --cached --quiet; then
+            echo "Sites are unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Build pkgdown sites from ${GITHUB_SHA::7}"
+          git push origin HEAD:gh-pages
