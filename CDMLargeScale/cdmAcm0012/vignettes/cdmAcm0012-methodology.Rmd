@@ -88,14 +88,12 @@ leakage <- calculate_leakage_emissions_acm0012(
   simulated$leakage_ef_t_per_mwh
 )
 reductions <- calculate_emission_reductions_acm0012(baseline_total, project_total, leakage)
-knitr::kable(
-  tibble(
-    period = simulated$period,
-    baseline_total,
-    project_total,
-    leakage,
-    reductions
-  )
+tibble(
+  period = simulated$period,
+  baseline_total,
+  project_total,
+  leakage,
+  reductions
 )
 ```
 
