@@ -1,0 +1,15 @@
+<urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
+<url><loc>/404.html</loc></url>
+<url><loc>/LICENSE-text.html</loc></url>
+<url><loc>/authors.html</loc></url>
+<url><loc>/index.html</loc></url>
+<url><loc>/reference/cdm_make_applicability_result.html</loc></url>
+<url><loc>/reference/cdm_monitoring_query.html</loc></url>
+<url><loc>/reference/cdm_monitoring_transaction.html</loc></url>
+<url><loc>/reference/cdm_read_monitoring_data.html</loc></url>
+<url><loc>/reference/cdm_resolve_triples.html</loc></url>
+<url><loc>/reference/cdm_write_monitoring_data.html</loc></url>
+<url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_cdm_concept_triples.html</loc></url>
+</urlset>
+

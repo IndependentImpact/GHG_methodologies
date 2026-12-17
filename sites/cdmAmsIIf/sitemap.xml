@@ -13,10 +13,14 @@
 <url><loc>/reference/calculate_leakage_emissions_iif.html</loc></url>
 <url><loc>/reference/calculate_project_agricultural_emissions.html</loc></url>
 <url><loc>/reference/check_applicability_energy_intensity_iif.html</loc></url>
+<url><loc>/reference/check_applicability_facility_type.html</loc></url>
 <url><loc>/reference/check_applicability_fuel_switching_iif.html</loc></url>
 <url><loc>/reference/check_applicability_monitoring_iif.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iif.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iif_facility_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iif_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iif_dataset.html</loc></url>
 </urlset>
 

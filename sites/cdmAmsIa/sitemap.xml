@@ -12,9 +12,14 @@
 <url><loc>/reference/calculate_emission_reductions.html</loc></url>
 <url><loc>/reference/calculate_project_emissions.html</loc></url>
 <url><loc>/reference/check_applicability_distributed_generation.html</loc></url>
+<url><loc>/reference/check_applicability_grid_connection.html</loc></url>
 <url><loc>/reference/check_applicability_installed_capacity.html</loc></url>
+<url><loc>/reference/check_applicability_renewable_technology.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_ia.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_ia_grid_shapes.html</loc></url>
+<url><loc>/reference/read_ams_ia_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_ia_dataset.html</loc></url>
+<url><loc>/reference/variable_registry_ams_ia.html</loc></url>
 </urlset>
 

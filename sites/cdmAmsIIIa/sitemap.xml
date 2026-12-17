@@ -8,10 +8,20 @@
 <url><loc>/news/index.html</loc></url>
 <url><loc>/reference/aggregate_monitoring_periods_iiia.html</loc></url>
 <url><loc>/reference/applicability_iiia.html</loc></url>
+<url><loc>/reference/calculate_baseline_fertilizer_emissions_iiia.html</loc></url>
+<url><loc>/reference/calculate_emission_reductions_iiia.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_iiia.html</loc></url>
+<url><loc>/reference/calculate_project_inoculant_emissions_iiia.html</loc></url>
+<url><loc>/reference/calculate_project_residual_fertilizer_emissions_iiia.html</loc></url>
+<url><loc>/reference/check_applicability_inoculant_registration_iiia.html</loc></url>
+<url><loc>/reference/check_applicability_legume_share_iiia.html</loc></url>
+<url><loc>/reference/check_applicability_monitoring_practices_iiia.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/emission_reductions_iiia.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iiia.html</loc></url>
 <url><loc>/reference/fertilizer_emissions_iiia.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iiia_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iiia_dataset.html</loc></url>
 </urlset>
 

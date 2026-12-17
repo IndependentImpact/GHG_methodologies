@@ -15,9 +15,13 @@
 <url><loc>/reference/calculate_project_emissions_acm0001.html</loc></url>
 <url><loc>/reference/check_applicability_gas_collection.html</loc></url>
 <url><loc>/reference/check_applicability_landfill_management.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_waste_type.html</loc></url>
 <url><loc>/reference/convert_methane_volume_to_mass.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_acm0001.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0001_technology_shapes.html</loc></url>
+<url><loc>/reference/read_acm0001_waste_type_shapes.html</loc></url>
 <url><loc>/reference/simulate_acm0001_dataset.html</loc></url>
 </urlset>
 

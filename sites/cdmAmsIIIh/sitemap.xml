@@ -14,9 +14,13 @@
 <url><loc>/reference/cdmAmsIIIh-package.html</loc></url>
 <url><loc>/reference/check_applicability_monitoring_framework_iiih.html</loc></url>
 <url><loc>/reference/check_applicability_recovery_system_iiih.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_waste_type.html</loc></url>
 <url><loc>/reference/check_applicability_wastewater_characteristics_iiih.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iiih.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iiih_technology_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iiih_waste_type_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iiih_dataset.html</loc></url>
 </urlset>
 

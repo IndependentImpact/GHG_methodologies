@@ -14,9 +14,11 @@
 <url><loc>/reference/calculate_useful_thermal_output.html</loc></url>
 <url><loc>/reference/check_applicability_backup_fraction.html</loc></url>
 <url><loc>/reference/check_applicability_solar_resource.html</loc></url>
+<url><loc>/reference/check_applicability_solar_technology.html</loc></url>
 <url><loc>/reference/check_applicability_swh_capacity.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_ij.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_ij_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_ij_dataset.html</loc></url>
 </urlset>
 

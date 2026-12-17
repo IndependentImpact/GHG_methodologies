@@ -15,8 +15,12 @@
 <url><loc>/reference/check_applicability_biomass_control_iiie.html</loc></url>
 <url><loc>/reference/check_applicability_feedstock_characteristics_iiie.html</loc></url>
 <url><loc>/reference/check_applicability_monitoring_practices_iiie.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_waste_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iiie.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iiie_technology_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iiie_waste_type_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iiie_dataset.html</loc></url>
 </urlset>
 

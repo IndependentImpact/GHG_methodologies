@@ -9,6 +9,18 @@
 <url><loc>/reference/acm0013_applicability.html</loc></url>
 <url><loc>/reference/acm0013_equations.html</loc></url>
 <url><loc>/reference/acm0013_meta.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_acm0013.html</loc></url>
+<url><loc>/reference/calculate_baseline_emissions_acm0013.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_acm0013.html</loc></url>
+<url><loc>/reference/calculate_net_emission_reductions_acm0013.html</loc></url>
+<url><loc>/reference/calculate_project_emissions_acm0013.html</loc></url>
+<url><loc>/reference/check_applicability_acm0013.html</loc></url>
+<url><loc>/reference/check_applicability_grid_connection.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0013.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0013_grid_shapes.html</loc></url>
+<url><loc>/reference/read_acm0013_technology_shapes.html</loc></url>
+<url><loc>/reference/simulate_acm0013_dataset.html</loc></url>
 </urlset>
 

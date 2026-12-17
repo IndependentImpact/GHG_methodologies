@@ -6,6 +6,20 @@
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
 <url><loc>/news/index.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_acm0018.html</loc></url>
+<url><loc>/reference/calculate_baseline_emissions_acm0018.html</loc></url>
+<url><loc>/reference/calculate_emission_reductions_acm0018.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_acm0018.html</loc></url>
+<url><loc>/reference/calculate_project_emissions_acm0018.html</loc></url>
+<url><loc>/reference/check_applicability_biomass_feedstock_acm0018.html</loc></url>
+<url><loc>/reference/check_applicability_biomass_fraction_acm0018.html</loc></url>
+<url><loc>/reference/check_applicability_grid_connection.html</loc></url>
+<url><loc>/reference/check_applicability_power_only_acm0018.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0018.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0018_grid_shapes.html</loc></url>
+<url><loc>/reference/read_acm0018_technology_shapes.html</loc></url>
+<url><loc>/reference/simulate_acm0018_dataset.html</loc></url>
 </urlset>
 

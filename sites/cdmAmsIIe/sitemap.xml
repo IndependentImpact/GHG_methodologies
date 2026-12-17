@@ -12,11 +12,15 @@
 <url><loc>/reference/calculate_leakage_emissions.html</loc></url>
 <url><loc>/reference/calculate_project_building_emissions.html</loc></url>
 <url><loc>/reference/check_applicability_energy_efficiency.html</loc></url>
+<url><loc>/reference/check_applicability_facility_type.html</loc></url>
 <url><loc>/reference/check_applicability_fuel_switching.html</loc></url>
 <url><loc>/reference/check_applicability_monitoring.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iie.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iie_facility_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iie_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iie_dataset.html</loc></url>
 </urlset>
 

@@ -13,9 +13,12 @@
 <url><loc>/reference/calculate_project_emissions.html</loc></url>
 <url><loc>/reference/check_applicability_fossil_displacement.html</loc></url>
 <url><loc>/reference/check_applicability_renewable_supply.html</loc></url>
+<url><loc>/reference/check_applicability_renewable_technology.html</loc></url>
 <url><loc>/reference/check_applicability_thermal_capacity.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_ic.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_ic_technology_shapes.html</loc></url>
+<url><loc>/reference/reexports.html</loc></url>
 <url><loc>/reference/simulate_ams_ic_dataset.html</loc></url>
 </urlset>
 

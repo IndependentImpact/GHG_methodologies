@@ -11,11 +11,15 @@
 <url><loc>/reference/calculate_baseline_energy_content.html</loc></url>
 <url><loc>/reference/calculate_emission_reductions.html</loc></url>
 <url><loc>/reference/calculate_project_emissions.html</loc></url>
+<url><loc>/reference/check_applicability_grid_connection.html</loc></url>
 <url><loc>/reference/check_applicability_mechanical_capacity.html</loc></url>
 <url><loc>/reference/check_applicability_renewable_driver.html</loc></url>
+<url><loc>/reference/check_applicability_renewable_technology.html</loc></url>
 <url><loc>/reference/check_applicability_service_displacement.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_ib.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_ib_grid_shapes.html</loc></url>
+<url><loc>/reference/read_ams_ib_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_ib_dataset.html</loc></url>
 </urlset>
 

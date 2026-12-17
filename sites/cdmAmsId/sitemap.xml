@@ -12,10 +12,14 @@
 <url><loc>/reference/calculate_emission_reductions.html</loc></url>
 <url><loc>/reference/calculate_project_emissions.html</loc></url>
 <url><loc>/reference/check_applicability_baseline_fossil_share.html</loc></url>
+<url><loc>/reference/check_applicability_grid_connection.html</loc></url>
 <url><loc>/reference/check_applicability_mini_grid_capacity.html</loc></url>
 <url><loc>/reference/check_applicability_renewable_penetration.html</loc></url>
+<url><loc>/reference/check_applicability_renewable_technology.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_id.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_id_grid_shapes.html</loc></url>
+<url><loc>/reference/read_ams_id_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_id_dataset.html</loc></url>
 </urlset>
 

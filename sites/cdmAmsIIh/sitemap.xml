@@ -11,8 +11,15 @@
 <url><loc>/reference/calculate_emission_reductions_iih.html</loc></url>
 <url><loc>/reference/calculate_project_auxiliary_electricity_iih.html</loc></url>
 <url><loc>/reference/calculate_project_central_emissions_iih.html</loc></url>
+<url><loc>/reference/check_applicability_centralization_scope_iih.html</loc></url>
+<url><loc>/reference/check_applicability_efficiency_improvement_iih.html</loc></url>
+<url><loc>/reference/check_applicability_facility_type.html</loc></url>
+<url><loc>/reference/check_applicability_monitoring_iih.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iih.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iih_facility_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iih_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iih_inputs.html</loc></url>
 </urlset>
 

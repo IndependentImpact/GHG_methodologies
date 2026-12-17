@@ -9,8 +9,12 @@
 <url><loc>/reference/acm0019_applicability.html</loc></url>
 <url><loc>/reference/acm0019_equations.html</loc></url>
 <url><loc>/reference/acm0019_meta.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_acm0019.html</loc></url>
 <url><loc>/reference/cdmAcm0019-package.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0019.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0019_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_acm0019_dataset.html</loc></url>
 </urlset>
 

@@ -13,8 +13,10 @@
 <url><loc>/reference/calculate_project_emissions_acm0006.html</loc></url>
 <url><loc>/reference/check_applicability_biomass_feedstock.html</loc></url>
 <url><loc>/reference/check_applicability_biomass_fraction.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_acm0006.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0006_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_acm0006_dataset.html</loc></url>
 </urlset>
 

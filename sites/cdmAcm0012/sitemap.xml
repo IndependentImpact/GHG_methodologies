@@ -9,7 +9,23 @@
 <url><loc>/reference/acm0012_applicability.html</loc></url>
 <url><loc>/reference/acm0012_equations.html</loc></url>
 <url><loc>/reference/acm0012_meta.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods.html</loc></url>
+<url><loc>/reference/calculate_auxiliary_fuel_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_baseline_electricity_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_baseline_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_baseline_thermal_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_emission_reductions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_methane_leakage_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_project_electricity_emissions_acm0012.html</loc></url>
+<url><loc>/reference/calculate_project_emissions_acm0012.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_baseline_continuation_acm0012.html</loc></url>
+<url><loc>/reference/check_metering_uncertainty_acm0012.html</loc></url>
+<url><loc>/reference/check_waste_energy_fraction_acm0012.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0012.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0012_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_acm0012_dataset.html</loc></url>
 </urlset>
 

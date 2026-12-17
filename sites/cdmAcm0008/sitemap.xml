@@ -9,8 +9,20 @@
 <url><loc>/reference/acm0008_applicability.html</loc></url>
 <url><loc>/reference/acm0008_equations.html</loc></url>
 <url><loc>/reference/acm0008_meta.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_acm0008.html</loc></url>
+<url><loc>/reference/calculate_baseline_emissions_acm0008.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_acm0008.html</loc></url>
+<url><loc>/reference/calculate_methane_volume_acm0008.html</loc></url>
+<url><loc>/reference/calculate_net_emission_reductions_acm0008.html</loc></url>
+<url><loc>/reference/calculate_project_emissions_acm0008.html</loc></url>
 <url><loc>/reference/cdmAcm0008-package.html</loc></url>
+<url><loc>/reference/check_applicability_methane_content.html</loc></url>
+<url><loc>/reference/check_applicability_mine_type.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_utilisation_pathway.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0008.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0008_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_acm0008_dataset.html</loc></url>
 </urlset>
 

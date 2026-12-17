@@ -15,8 +15,10 @@
 <url><loc>/reference/check_applicability_energy_savings.html</loc></url>
 <url><loc>/reference/check_applicability_monitoring.html</loc></url>
 <url><loc>/reference/check_applicability_technology.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iic.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iic_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iic_dataset.html</loc></url>
 </urlset>
 

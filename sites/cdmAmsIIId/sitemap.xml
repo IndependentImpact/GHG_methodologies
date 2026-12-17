@@ -16,8 +16,12 @@
 <url><loc>/reference/check_applicability_leakage_control_iiid.html</loc></url>
 <url><loc>/reference/check_applicability_measurement_frequency_iiid.html</loc></url>
 <url><loc>/reference/check_applicability_system_type_iiid.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_waste_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iiid.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iiid_technology_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iiid_waste_type_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iiid_dataset.html</loc></url>
 </urlset>
 

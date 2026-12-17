@@ -12,8 +12,15 @@
 <url><loc>/reference/calculate_emission_reductions_iiq.html</loc></url>
 <url><loc>/reference/calculate_project_building_emissions_iiq.html</loc></url>
 <url><loc>/reference/calculate_project_onsite_energy_emissions_iiq.html</loc></url>
+<url><loc>/reference/check_applicability_efficiency_gain_iiq.html</loc></url>
+<url><loc>/reference/check_applicability_facility_type.html</loc></url>
+<url><loc>/reference/check_applicability_monitoring_iiq.html</loc></url>
+<url><loc>/reference/check_applicability_service_scope_iiq.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
 <url><loc>/reference/estimate_emission_reductions_ams_iiq.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iiq_facility_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iiq_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_ams_iiq_inputs.html</loc></url>
 </urlset>
 

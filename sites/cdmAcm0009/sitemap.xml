@@ -6,6 +6,14 @@
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
 <url><loc>/news/index.html</loc></url>
+<url><loc>/reference/acm0009_equations.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_acm0009.html</loc></url>
+<url><loc>/reference/check_applicability_baseline_fuel.html</loc></url>
+<url><loc>/reference/check_applicability_baseline_fuels.html</loc></url>
+<url><loc>/reference/check_applicability_project_fuel.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0009.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0009_baseline_fuel_shapes.html</loc></url>
+<url><loc>/reference/simulate_acm0009_dataset.html</loc></url>
 </urlset>
 

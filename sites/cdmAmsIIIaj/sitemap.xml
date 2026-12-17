@@ -6,6 +6,20 @@
 <url><loc>/authors.html</loc></url>
 <url><loc>/index.html</loc></url>
 <url><loc>/news/index.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_iiiaj.html</loc></url>
+<url><loc>/reference/calculate_baseline_emissions_iiiaj.html</loc></url>
+<url><loc>/reference/calculate_emission_reductions_iiiaj.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_iiiaj.html</loc></url>
+<url><loc>/reference/calculate_project_emissions_iiiaj.html</loc></url>
+<url><loc>/reference/check_applicability_collection_network_iiiaj.html</loc></url>
+<url><loc>/reference/check_applicability_material_quality_iiiaj.html</loc></url>
+<url><loc>/reference/check_applicability_monitoring_plan_iiiaj.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_waste_type.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_ams_iiiaj.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_ams_iiiaj_technology_shapes.html</loc></url>
+<url><loc>/reference/read_ams_iiiaj_waste_type_shapes.html</loc></url>
+<url><loc>/reference/simulate_ams_iiiaj_dataset.html</loc></url>
 </urlset>
 

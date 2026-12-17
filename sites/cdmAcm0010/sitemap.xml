@@ -9,6 +9,21 @@
 <url><loc>/reference/acm0010_applicability.html</loc></url>
 <url><loc>/reference/acm0010_equations.html</loc></url>
 <url><loc>/reference/acm0010_meta.html</loc></url>
+<url><loc>/reference/aggregate_monitoring_periods_acm0010.html</loc></url>
+<url><loc>/reference/calculate_baseline_emissions_acm0010.html</loc></url>
+<url><loc>/reference/calculate_cod_removed_acm0010.html</loc></url>
+<url><loc>/reference/calculate_leakage_emissions_acm0010.html</loc></url>
+<url><loc>/reference/calculate_net_emission_reductions_acm0010.html</loc></url>
+<url><loc>/reference/calculate_project_emissions_acm0010.html</loc></url>
+<url><loc>/reference/check_applicability_baseline_system.html</loc></url>
+<url><loc>/reference/check_applicability_feedstock_mix.html</loc></url>
+<url><loc>/reference/check_applicability_technology_type.html</loc></url>
+<url><loc>/reference/check_applicability_waste_type.html</loc></url>
+<url><loc>/reference/convert_methane_volume_to_mass.html</loc></url>
+<url><loc>/reference/estimate_emission_reductions_acm0010.html</loc></url>
 <url><loc>/reference/index.html</loc></url>
+<url><loc>/reference/read_acm0010_technology_shapes.html</loc></url>
+<url><loc>/reference/read_acm0010_waste_type_shapes.html</loc></url>
+<url><loc>/reference/simulate_acm0010_dataset.html</loc></url>
 </urlset>
 
