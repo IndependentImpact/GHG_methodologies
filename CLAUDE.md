@@ -77,11 +77,12 @@ gh workflow run pkgdown-matrix --ref main
 | `VARIABLE_REGISTRY.md` | Shared symbol/variable definitions per methodology — keep consistent |
 | `PROGRESS_TRACKING.md` | Status table for all methodology packages |
 | `tools/list_packages.R` | Discovers all packages in repo; used by the local pkgdown scripts (CI applies the same rule in shell) |
+| `tools/pkgdown/build_index.R` | Generates the landing page that links to every package site; run by the CI publish job |
 | `tools/pkgdown/_pkgdown-template.yml` | Template for generating each package's pkgdown config |
 
 ## CI
 
-GitHub Actions (`.github/workflows/pkgdown-matrix.yml`) runs `tools/pkgdown/build_single_pkgdown.R` for every package via a dynamic matrix of every directory holding a `DESCRIPTION`. Pull requests build the sites without deploying; a push to `main`, a published release, or a manual run from `main` deploys them to `gh-pages` at `https://<org>.github.io/GHG_methodologies/sites/<package>/`.
+GitHub Actions (`.github/workflows/pkgdown-matrix.yml`) runs `tools/pkgdown/build_single_pkgdown.R` for every package via a dynamic matrix of every directory holding a `DESCRIPTION`. Each package's site is built in its own job and uploaded as an artifact; a single `publish` job then commits all of them to `gh-pages` together, with a regenerated landing page, (one push per package from parallel jobs would overwrite the others). Pull requests build and assemble the sites without publishing; a push to `main`, a published release, or a manual run from `main` publishes them to `gh-pages` at `https://<org>.github.io/GHG_methodologies/sites/<package>/`.
 
 Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo) and `shaclR` (GitHub, `NovaInstitute/shapeR`). `novaRush` is ignored there, because its `Remotes` names a private repository CI cannot read; it may therefore only ever be a `Suggests`, used behind `requireNamespace()` or a skip. A new non-CRAN dependency must be added to the workflow or the build fails.
 

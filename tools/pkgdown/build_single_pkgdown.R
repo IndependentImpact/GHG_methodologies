@@ -33,6 +33,16 @@ for (i in seq_along(args)) {
   }
 }
 
+out_arg <- NULL
+for (i in seq_along(args)) {
+  if (args[[i]] %in% c("--out", "-o") && (i + 1) <= length(args)) {
+    out_arg <- args[[i + 1]]
+  }
+  if (startsWith(args[[i]], "--out=")) {
+    out_arg <- sub("^--out=", "", args[[i]])
+  }
+}
+
 if (is.null(pkg_arg) || nzchar(pkg_arg) == FALSE) {
   stop("--pkg argument is required (relative path to package directory).", call. = FALSE)
 }
@@ -46,7 +56,11 @@ if (!fs::dir_exists(pkg_dir)) {
 pkg_name <- read.dcf(fs::path(pkg_dir, "DESCRIPTION"), "Package")[1, 1]
 cli::cli_inform("Building pkgdown site for {pkg_name} ({pkg_arg})")
 
-local_site_dir <- fs::path(tempdir(), glue::glue("pkgdown-site-{pkg_name}"))
+local_site_dir <- if (is.null(out_arg)) {
+  fs::path(tempdir(), glue::glue("pkgdown-site-{pkg_name}"))
+} else {
+  fs::path_abs(out_arg)
+}
 if (fs::dir_exists(local_site_dir)) {
   fs::dir_delete(local_site_dir)
 }
@@ -59,23 +73,7 @@ pkgdown::build_site(
   override = list(destination = local_site_dir)
 )
 
-# A published release deploys from its tag, so its ref is not main.
-should_deploy <- Sys.getenv("GITHUB_EVENT_NAME") == "release" || (
-  Sys.getenv("GITHUB_REF") == "refs/heads/main" &&
-    Sys.getenv("GITHUB_EVENT_NAME") %in% c("push", "workflow_dispatch")
-)
-
-if (should_deploy) {
-  cli::cli_inform("Deploying pkgdown site for {pkg_name} to gh-pages")
-  pkgdown::deploy_to_branch(
-    pkg = pkg_dir,
-    branch = "gh-pages",
-    subdir = fs::path("sites", pkg_name),
-    clean = FALSE,
-    commit_message = glue::glue("Build pkgdown for {pkg_name}")
-  )
-} else {
-  cli::cli_warn(
-    "Skipping deployment for {pkg_name} because this is not a release, a main branch push or a manual run from main (ref: {Sys.getenv('GITHUB_REF')}, event: {Sys.getenv('GITHUB_EVENT_NAME')})."
-  )
-}
+# Publishing is the workflow's job, not this script's: the sites of all
+# packages are collected and committed to gh-pages together, because one
+# upload per package from parallel jobs overwrites the others.
+cli::cli_inform("Built pkgdown site for {pkg_name} in {local_site_dir}")
