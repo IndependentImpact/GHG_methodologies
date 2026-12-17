@@ -26,9 +26,24 @@ monitoring periods.
 
 ## Applicability Checks
 
+The checks read a description of the project as RDF triples: either a data
+frame, as here, or the project's IRI on a Fluree ledger.
+
 ```{r applicability}
-check_applicability_grid_connection("grid-connected", export_share = 0.92)
-check_applicability_renewable_technology("wind")
+cdm <- "http://independentimpact.org/cdm/"
+rdf_type <- "http://www.w3.org/1999/02/22-rdf-syntax-ns#type"
+project <- data.frame(
+  subject   = c("http://example.org/project", "http://example.org/project",
+                "http://example.org/turbines", "http://example.org/project"),
+  predicate = c(rdf_type, "http://w3id.org/aiao#isPerformedWith",
+                rdf_type, paste0(cdm, "hasGridConnectionType")),
+  object    = c(paste0(cdm, "CDMProjectActivity"), "http://example.org/turbines",
+                paste0(cdm, "WindTurbine"), paste0(cdm, "GridConnectedSystem")),
+  datatype  = NA_character_
+)
+
+check_applicability_grid_connection(project, export_share = 0.92)$conforms
+check_applicability_renewable_technology(project)$conforms
 ```
 
 Both conditions must be satisfied to proceed with ACM0002 calculations.

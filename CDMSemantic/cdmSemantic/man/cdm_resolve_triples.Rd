@@ -10,8 +10,9 @@ cdm_resolve_triples(data, fluree_conn)
 \item{data}{Either a single character project IRI or a data frame with
 columns \code{subject}, \code{predicate}, \code{object} (and optionally \code{datatype}).}
 
-\item{fluree_conn}{A connected \code{FlureeInstance} (novaRush). Required when
-\code{data} is a character IRI.}
+\item{fluree_conn}{A connected \code{FlureeInstance} (novaRush), or a function
+that takes a SPARQL string and returns the parsed SPARQL JSON results.
+Required when \code{data} is a character IRI.}
 }
 \value{
 Data frame with columns \code{subject}, \code{predicate}, \code{object}, \code{datatype}.

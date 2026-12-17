@@ -16,12 +16,6 @@ suppressPackageStartupMessages({
   if (!requireNamespace("cli", quietly = TRUE)) {
     stop("The 'cli' package is required. Install it with install.packages('cli').", call. = FALSE)
   }
-  if (!requireNamespace("withr", quietly = TRUE)) {
-    stop("The 'withr' package is required. Install it with install.packages('withr').", call. = FALSE)
-  }
-  if (!requireNamespace("pkgbuild", quietly = TRUE)) {
-    stop("The 'pkgbuild' package is required. Install it with install.packages('pkgbuild').", call. = FALSE)
-  }
 })
 
 source(fs::path("tools", "list_packages.R"))
@@ -58,28 +52,15 @@ if (fs::dir_exists(local_site_dir)) {
 }
 fs::dir_create(local_site_dir)
 
-temp_lib_dir <- fs::path(tempdir(), glue::glue("pkgdown-lib-{pkg_name}"))
-if (!fs::dir_exists(temp_lib_dir)) {
-  fs::dir_create(temp_lib_dir)
-}
+pkgdown::build_site(
+  pkg = pkg_dir,
+  preview = FALSE,
+  install = TRUE,
+  override = list(destination = local_site_dir)
+)
 
-withr::with_libpaths(temp_lib_dir, action = "prefix", {
-  cli::cli_inform("Installing {pkg_name} into temporary library for pkgdown build")
-  pkgbuild::install(
-    pkg = pkg_dir,
-    dest_path = temp_lib_dir,
-    clean = TRUE,
-    quiet = TRUE
-  )
-
-  pkgdown::build_site(
-    pkg = pkg_dir,
-    preview = FALSE,
-    override = list(destination = local_site_dir)
-  )
-})
-
-should_deploy <- (
+# A published release deploys from its tag, so its ref is not main.
+should_deploy <- Sys.getenv("GITHUB_EVENT_NAME") == "release" || (
   Sys.getenv("GITHUB_REF") == "refs/heads/main" &&
     Sys.getenv("GITHUB_EVENT_NAME") %in% c("push", "workflow_dispatch")
 )
@@ -95,6 +76,6 @@ if (should_deploy) {
   )
 } else {
   cli::cli_warn(
-    "Skipping deployment for {pkg_name} because this is not a main branch push (ref: {Sys.getenv('GITHUB_REF')}, event: {Sys.getenv('GITHUB_EVENT_NAME')})."
+    "Skipping deployment for {pkg_name} because this is not a release, a main branch push or a manual run from main (ref: {Sys.getenv('GITHUB_REF')}, event: {Sys.getenv('GITHUB_EVENT_NAME')})."
   )
 }

@@ -2,3 +2,5 @@
 .Rhistory
 .RData
 .Ruserdata
+testthat-problems.rds
+_problems/

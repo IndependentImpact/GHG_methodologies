@@ -1,12 +1,22 @@
 name: pkgdown-matrix
 
+# Sites are built on every pull request (without deploying, to catch a broken
+# build before it reaches main) and deployed to gh-pages on a push to main, a
+# published release, or a manual run from main.
 on:
   push:
     branches: [main]
+  pull_request:
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: pkgdown-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   discover-packages:
@@ -15,20 +25,13 @@ jobs:
     outputs:
       matrix: ${{ steps.packages.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: |
-            any::fs
-            any::here
-            any::purrr
-            any::jsonlite
+      - uses: actions/checkout@v5
+      # Same rule as tools/list_packages.R (every directory holding a
+      # DESCRIPTION), in shell so that discovery needs no R installation.
       - id: packages
         run: |
-          json=$(Rscript -e "source('tools/list_packages.R'); cat(jsonlite::toJSON(list_repo_packages(), auto_unbox = TRUE))")
+          json=$(find . -name DESCRIPTION -not -path './.git/*' -exec dirname {} \; | sed 's|^\./||' | sort | jq -R . | jq -sc .)
+          echo "$json"
           echo "matrix=$json" >> "$GITHUB_OUTPUT"
 
   pkgdown:
@@ -41,10 +44,15 @@ jobs:
       matrix:
         package: ${{ fromJson(needs.discover-packages.outputs.matrix) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
+      # The methodology packages depend on packages that are not on CRAN:
+      # cdmSemantic lives in this repository and shaclR on GitHub, so both are
+      # named here. novaRush is ignored: it is only suggested (Fluree tests and
+      # vignette chunks, which do not run here), and its own Remotes names a
+      # private repository that this workflow cannot read.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: ${{ matrix.package }}
@@ -56,6 +64,9 @@ jobs:
             any::fs
             any::here
             any::purrr
+            local::${{ github.workspace }}/CDMSemantic/cdmSemantic
+            shaclR=github::NovaInstitute/shapeR
+            novaRush=?ignore
       - name: Fetch gh-pages branch
         run: git fetch origin gh-pages || echo "gh-pages does not exist yet"
       - name: Build and deploy pkgdown site
