@@ -20,7 +20,11 @@ registerS3method(
   function(x, ...) {
     x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
     table <- if (nrow(x) > 10) {
-      DT::datatable(x, rownames = FALSE, options = list(dom = "tp", scrollX = TRUE))
+      DT::datatable(
+        x,
+        rownames = FALSE,
+        options = list(pageLength = 10, lengthMenu = c(10, 25, 50, 100), scrollX = TRUE)
+      )
     } else {
       knitr::kable(x)
     }
