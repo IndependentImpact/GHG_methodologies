@@ -52,6 +52,20 @@ This repository hosts a collection of R packages implementing CDM methodologies.
   7. **Function Reference** — a table with exactly three columns (`Function`, `Signature`, `Purpose`) rendered via
      `knitr::kable()`.
   8. **Workflow Overview** — a tabular summary of the end-to-end steps.
+- Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
+  (copy it from an existing vignette) that renders every data frame a chunk returns: a short one (10 rows or fewer, typically
+  a result) as a plain `knitr::kable()` table, a long one as an interactive `DT::datatable()`. A chunk therefore only has to
+  return the data frame. Add `DT` to `Suggests`. Do not wrap data frames in `print()` or a `list()`, which bypass the
+  method, and do not pass a long table to `knitr::kable()` directly.
+- Keep a variable registry in `inst/registry/variable-registry.csv` (columns `r_name`, `ontology_iri`, `role`, `unit_qudt`,
+  `datatype`, `status`) covering every column of the simulated monitoring data, and export `variable_registry_<code>()`,
+  which returns it through `cdmSemantic::cdm_variable_registry()`. `Rscript tools/registry/derive_variable_registry.R <dir>`
+  proposes rows for columns not yet covered (`status = "derived"`); review them against the methodology and set
+  `status` to `reviewed`.
+- Add a second vignette, `vignettes/<package>-fluree.Rmd`, that writes the simulated data to a Fluree ledger, reads it back
+  and runs the estimator on it, with a matching `tests/testthat/test_fluree_roundtrip.R`. Copy both from an existing
+  package. Their Fluree steps run only when `CDM_FLUREE_URL` is set (`tools/fluree_demo.sh start`); add `novaRush` to
+  `Suggests`.
 - Optional diagrams (e.g. Mermaid flowcharts) can be included in the workflow section but should not replace the required
   subsections.
 

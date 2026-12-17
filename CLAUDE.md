@@ -21,6 +21,8 @@ Every package follows the standard R package layout with exactly four source fil
 - `*_meta.R` — orchestrator functions that compose the equation-level functions
 - `*_simulation.R` — `simulate_*()` functions using `DeclareDesign`
 
+Most packages also have `*_ontology.R` (SHACL shape loaders and `variable_registry_*()`). Sixteen packages have a hand-maintained `NAMESPACE` that `devtools::document()` skips: add exports there by hand.
+
 ## Common commands
 
 Run tests for a single package (from repo root):
@@ -65,6 +67,7 @@ gh workflow run pkgdown-matrix --ref main
 - Full Roxygen2 docs required: `@param`, `@return`, `@examples`, `@seealso`. Run `devtools::document()` before committing.
 - Every package exposes at least one `simulate_*()` function via `DeclareDesign` (in `Suggests`).
 - Tests live in `tests/testthat/` and must cover equation functions (with numerical tolerances), applicability helpers with valid and invalid inputs, and simulation output shape/statistics.
+- Vignettes never print a tibble raw: the setup chunk's `knit_print` method shows short data frames as plain `kable` tables and long ones (over 10 rows) as `DT` interactive tables (template §7).
 - Each package needs a vignette at `vignettes/<package>-methodology.Rmd` with a fixed seven-section structure (see template §7).
 - Package names: lowercase, no hyphens, `cdm` prefix, camelCase (e.g. `cdmAmsIa`, `cdmAcm0002`).
 - Default author email for `DESCRIPTION`: `independentimpact.org` domain.
@@ -76,6 +79,8 @@ gh workflow run pkgdown-matrix --ref main
 | `PACKAGE_DEVELOPMENT_TEMPLATE.md` | Authoritative spec for all packages — read this first |
 | `VARIABLE_REGISTRY.md` | Shared symbol/variable definitions per methodology — keep consistent |
 | `PROGRESS_TRACKING.md` | Status table for all methodology packages |
+| `tools/registry/derive_variable_registry.R` | Proposes variable-registry rows (`inst/registry/variable-registry.csv`) from a package's simulated columns; never overwrites existing rows |
+| `tools/fluree_demo.sh` | Starts/stops a local Fluree server for the Fluree vignettes and round-trip tests (`CDM_FLUREE_URL`) |
 | `tools/list_packages.R` | Discovers all packages in repo; used by the local pkgdown scripts (CI applies the same rule in shell) |
 | `tools/pkgdown/build_index.R` | Generates the landing page that links to every package site; run by the CI publish job |
 | `tools/pkgdown/_pkgdown-template.yml` | Template for generating each package's pkgdown config |
@@ -84,7 +89,7 @@ gh workflow run pkgdown-matrix --ref main
 
 GitHub Actions (`.github/workflows/pkgdown-matrix.yml`) runs `tools/pkgdown/build_single_pkgdown.R` for every package via a dynamic matrix of every directory holding a `DESCRIPTION`. Each package's site is built in its own job and uploaded as an artifact; a single `publish` job then commits all of them to `gh-pages` together, with a regenerated landing page, (one push per package from parallel jobs would overwrite the others). Pull requests build and assemble the sites without publishing; a push to `main`, a published release, or a manual run from `main` publishes them to `gh-pages` at `https://<org>.github.io/GHG_methodologies/sites/<package>/`.
 
-Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo) and `shaclR` (GitHub, `NovaInstitute/shapeR`). `novaRush` is ignored there, because its `Remotes` names a private repository CI cannot read; it may therefore only ever be a `Suggests`, used behind `requireNamespace()` or a skip. A new non-CRAN dependency must be added to the workflow or the build fails.
+Dependencies that are not on CRAN are named in the workflow's `extra-packages`: `cdmSemantic` (this repo), `shaclR` (GitHub, `NovaInstitute/shapeR`) and `novaRush` (GitHub, `NovaInstitute/novaRush`). `semanticModelR`, which `novaRush` suggests, is ignored there because it is a private repository CI cannot read. Every methodology package's job starts a throwaway Fluree server (`tools/fluree_demo.sh`) so that its Fluree vignette shows results. A new non-CRAN dependency must be added to the workflow or the build fails.
 
 Publish a release (which rebuilds and deploys the sites):
 ```bash

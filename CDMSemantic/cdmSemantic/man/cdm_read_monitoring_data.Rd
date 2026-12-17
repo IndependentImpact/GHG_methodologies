@@ -8,14 +8,16 @@ cdm_read_monitoring_data(
   activity_iri,
   registry,
   fluree_conn,
-  period_col = "period"
+  period_col = "period",
+  table = NULL
 )
 }
 \arguments{
 \item{activity_iri}{IRI of the project activity the records belong to.}
 
 \item{registry}{Variable registry: a data frame with columns \code{r_name} and
-\code{ontology_iri}, as returned by a package's \verb{variable_registry_*()}.}
+\code{ontology_iri}, and optionally \code{datatype}, as returned by a package's
+\verb{variable_registry_*()}.}
 
 \item{fluree_conn}{A connected \code{FlureeInstance} (novaRush), or a function
 that takes a SPARQL string and returns the parsed SPARQL JSON results.
@@ -23,17 +25,23 @@ The function form is for ledgers reached through another transport, such
 as the Independent Impact query gateway.}
 
 \item{period_col}{Name to give the period column.}
+
+\item{table}{Name of the table the records belong to, for activities whose
+monitoring data comes as several tables (for example \code{"baseline"} and
+\code{"project"}), or \code{NULL} for a single table.}
 }
 \value{
-A tibble with one row per monitoring record, in record order. The
-period comes back as character and every value as double, whatever their
-types were when written.
+A tibble with one row per monitoring record, in record order, with
+its variables in registry order. The period comes back as character.
+Each variable comes back in the type its registry \code{datatype} names:
+double (the default), integer, character, \code{Date} or logical. A factor
+written as \code{"string"} therefore returns as character.
 }
 \description{
 Runs \code{\link[=cdm_monitoring_query]{cdm_monitoring_query()}} and reshapes the result into the tidy frame
-the methodology functions take: a \code{period} column and one numeric column
-per registry variable that has at least one value on the ledger, named by
-the registry's \code{r_name}.
+the methodology functions take: a \code{period} column when the records carry a
+period label, and one column per registry variable that has at least one
+value on the ledger, named by the registry's \code{r_name}.
 }
 \examples{
 \dontrun{

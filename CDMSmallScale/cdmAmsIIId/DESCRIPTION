@@ -18,6 +18,8 @@ Imports:
     stats,
     tibble
 Suggests: testthat (>= 3.0.0),
+    DT,
+    novaRush,
     roxygen2,
     devtools,
     knitr,
@@ -28,4 +30,4 @@ Suggests: testthat (>= 3.0.0),
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)
-RoxygenNote: 7.3.2
+Config/roxygen2/version: 8.1.0

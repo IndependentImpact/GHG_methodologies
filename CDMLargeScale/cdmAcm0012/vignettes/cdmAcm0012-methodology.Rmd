@@ -12,6 +12,22 @@ vignette: >
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(cdmAcm0012)
 library(dplyr)
+
+# Data frames never print as console output: short ones become a plain table,
+# long ones an interactive table.
+registerS3method(
+  "knit_print", "data.frame",
+  function(x, ...) {
+    x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
+    table <- if (nrow(x) > 10) {
+      DT::datatable(x, rownames = FALSE, options = list(dom = "tp", scrollX = TRUE))
+    } else {
+      knitr::kable(x)
+    }
+    knitr::knit_print(table, ...)
+  },
+  envir = asNamespace("knitr")
+)
 ```
 
 ## Introduction
@@ -72,14 +88,12 @@ leakage <- calculate_leakage_emissions_acm0012(
   simulated$leakage_ef_t_per_mwh
 )
 reductions <- calculate_emission_reductions_acm0012(baseline_total, project_total, leakage)
-knitr::kable(
-  tibble(
-    period = simulated$period,
-    baseline_total,
-    project_total,
-    leakage,
-    reductions
-  )
+tibble(
+  period = simulated$period,
+  baseline_total,
+  project_total,
+  leakage,
+  reductions
 )
 ```
 
@@ -87,7 +101,7 @@ knitr::kable(
 
 ```{r}
 period_summary <- aggregate_monitoring_periods(simulated)
-knitr::kable(period_summary)
+period_summary
 ```
 
 ## Meta-Function

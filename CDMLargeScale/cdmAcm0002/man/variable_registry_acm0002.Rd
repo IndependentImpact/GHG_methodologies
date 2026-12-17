@@ -8,10 +8,21 @@ variable_registry_acm0002()
 }
 \value{
 A \code{\link[tibble:tibble]{tibble::tibble()}} with columns \code{r_name}, \code{ontology_iri}, \code{role},
-\code{unit_qudt}.
+\code{unit_qudt}, \code{datatype} and \code{status}.
 }
 \description{
-Maps the R column names used by \verb{calculate_*()} functions to their ontology
-IRIs, variable roles, and QUDT units. This is the machine-readable contract
-between the monitoring plan and the R methodology functions.
+Maps each column of the monitoring data the package's functions take to
+the ontology IRI under which that variable is recorded, with its role,
+unit and datatype. This is the machine-readable contract between a
+monitoring plan and the methodology functions. The registry is kept in
+\code{inst/registry/variable-registry.csv}; entries with status \code{"derived"}
+were generated from the column name and are not yet reviewed against the
+methodology.
+}
+\examples{
+variable_registry_acm0002()
+}
+\seealso{
+\code{\link[cdmSemantic:cdm_variable_registry]{cdmSemantic::cdm_variable_registry()}},
+\code{\link[cdmSemantic:cdm_read_monitoring_data]{cdmSemantic::cdm_read_monitoring_data()}}
 }

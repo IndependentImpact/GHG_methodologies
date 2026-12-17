@@ -15,6 +15,9 @@ export(estimate_emission_reductions_ams_iid)
 export(read_ams_iid_facility_shapes)
 export(read_ams_iid_technology_shapes)
 export(simulate_ams_iid_dataset)
-importFrom(stats,rnorm)
-importFrom(stats,runif)
+export(variable_registry_ams_iid)
+importFrom(stats,
+  rnorm,
+  runif
+)
 importFrom(tibble,as_tibble)

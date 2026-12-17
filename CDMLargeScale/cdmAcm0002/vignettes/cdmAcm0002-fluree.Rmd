@@ -13,6 +13,22 @@ has_fluree <- nzchar(fluree_url) &&
   suppressWarnings(requireNamespace("novaRush", quietly = TRUE))
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = has_fluree)
 library(cdmAcm0002)
+
+# Data frames never print as console output: short ones become a plain table,
+# long ones an interactive table.
+registerS3method(
+  "knit_print", "data.frame",
+  function(x, ...) {
+    x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
+    table <- if (nrow(x) > 10) {
+      DT::datatable(x, rownames = FALSE, options = list(dom = "tp", scrollX = TRUE))
+    } else {
+      knitr::kable(x)
+    }
+    knitr::knit_print(table, ...)
+  },
+  envir = asNamespace("knitr")
+)
 ```
 
 The methodology walkthrough passes a simulated tibble straight to the
@@ -83,12 +99,12 @@ cat(cdmSemantic::cdm_monitoring_query(registry[1:2, ], "http://example.org/activ
 
 ```{r read}
 monitoring <- cdmSemantic::cdm_read_monitoring_data(activity, registry, fluree)
-knitr::kable(monitoring, digits = 3)
+monitoring
 ```
 
 ```{r calculate}
 from_ledger <- estimate_emission_reductions_acm0002(monitoring)
-knitr::kable(from_ledger, digits = 2)
+from_ledger
 ```
 
 The result is the same as calculating on the simulated tibble directly:

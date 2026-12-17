@@ -49,10 +49,9 @@ jobs:
         with:
           use-public-rspm: true
       # The methodology packages depend on packages that are not on CRAN:
-      # cdmSemantic lives in this repository and shaclR on GitHub, so both are
-      # named here. novaRush is ignored: it is only suggested (Fluree tests and
-      # vignette chunks, which do not run here), and its own Remotes names a
-      # private repository that this workflow cannot read.
+      # cdmSemantic lives in this repository, shaclR and novaRush on GitHub,
+      # so all three are named here. semanticModelR is ignored: novaRush only
+      # suggests it, and it is a private repository this workflow cannot read.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           working-directory: ${{ matrix.package }}
@@ -66,9 +65,18 @@ jobs:
             any::purrr
             local::${{ github.workspace }}/CDMSemantic/cdmSemantic
             shaclR=github::NovaInstitute/shapeR
-            novaRush=?ignore
+            novaRush=github::NovaInstitute/novaRush
+            semanticModelR=?ignore
       - id: name
         run: echo "name=$(basename "${{ matrix.package }}")" >> "$GITHUB_OUTPUT"
+      # Each methodology package has a Fluree vignette that only shows results
+      # when it can reach a server, so every site is built next to a throwaway
+      # one. cdmSemantic has no such vignette.
+      - name: Start a Fluree server for the Fluree vignette
+        if: ${{ steps.name.outputs.name != 'cdmSemantic' }}
+        run: |
+          tools/fluree_demo.sh start
+          echo "CDM_FLUREE_URL=http://127.0.0.1:8095" >> "$GITHUB_ENV"
       - name: Build pkgdown site
         run: Rscript tools/pkgdown/build_single_pkgdown.R --pkg "${{ matrix.package }}" --out "${{ runner.temp }}/site"
       - uses: actions/upload-artifact@v4

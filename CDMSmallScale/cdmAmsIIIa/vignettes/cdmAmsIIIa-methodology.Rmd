@@ -15,6 +15,22 @@ knitr::opts_chunk$set(
 )
 library(cdmAmsIIIa)
 library(dplyr)
+
+# Data frames never print as console output: short ones become a plain table,
+# long ones an interactive table.
+registerS3method(
+  "knit_print", "data.frame",
+  function(x, ...) {
+    x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
+    table <- if (nrow(x) > 10) {
+      DT::datatable(x, rownames = FALSE, options = list(dom = "tp", scrollX = TRUE))
+    } else {
+      knitr::kable(x)
+    }
+    knitr::knit_print(table, ...)
+  },
+  envir = asNamespace("knitr")
+)
 ```
 ```{r kable-helper, include = FALSE}
 quiet_kable <- function(...) suppressWarnings(knitr::kable(...))

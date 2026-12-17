@@ -1,0 +1,146 @@
+---
+title: "AMS-II.H from a Fluree Ledger"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{AMS-II.H from a Fluree Ledger}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+fluree_url <- Sys.getenv("CDM_FLUREE_URL")
+has_fluree <- nzchar(fluree_url) &&
+  suppressWarnings(requireNamespace("novaRush", quietly = TRUE))
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = has_fluree)
+library(cdmAmsIIh)
+
+# Data frames never print as console output: short ones become a plain table,
+# long ones an interactive table.
+registerS3method(
+  "knit_print", "data.frame",
+  function(x, ...) {
+    x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
+    table <- if (nrow(x) > 10) {
+      DT::datatable(x, rownames = FALSE, options = list(dom = "tp", scrollX = TRUE))
+    } else {
+      knitr::kable(x)
+    }
+    knitr::knit_print(table, ...)
+  },
+  envir = asNamespace("knitr")
+)
+```
+
+The methodology walkthrough passes simulated data straight to the calculation
+functions. On the Independent Impact platform monitoring data does not arrive
+that way: it is recorded on a Fluree ledger, a query extracts it, and the
+calculation runs on what the query returns. This vignette shows that path
+with simulated data.
+
+```{r, echo=FALSE, eval=!has_fluree, results="asis"}
+cat("> **This page was built without a Fluree server, so the code below is",
+    "shown but not run.** To run it, start a local server with",
+    "`tools/fluree_demo.sh start`, set `CDM_FLUREE_URL` to the address it",
+    "prints, and rebuild the vignette.\n")
+```
+
+## The variable registry is the contract
+
+`variable_registry_ams_iih()` maps each column of the monitoring data to the IRI under
+which that variable is recorded, and names its datatype. Writing and reading
+both go through it, so the ledger and the functions cannot disagree about
+names. Entries marked `derived` were generated from the column names and are
+still to be reviewed against the methodology.
+
+```{r, eval=TRUE}
+registry <- variable_registry_ams_iih()
+registry[, c("r_name", "ontology_iri", "datatype", "status")]
+```
+
+## Connect
+
+A throwaway local server is enough. `tools/fluree_demo.sh start` runs one in
+Docker and prints the address to put in `CDM_FLUREE_URL`.
+
+```{r connect}
+ledger <- paste0("amsiih-demo/", format(Sys.time(), "%Y%m%d%H%M%S"))
+fluree <- suppressWarnings(novaRush::FlureeInstance$new(
+  novaRush::setConfig(baseUrl = Sys.getenv("CDM_FLUREE_URL"),
+                      ledger = ledger, create = TRUE)
+)$connect())
+```
+
+## Put simulated monitoring data on the ledger
+
+The monitoring data of this methodology comes as several tables. Each row of
+each table becomes a monitoring record attached to the project activity and
+labelled with its table, with every value stored under its registry IRI.
+
+```{r write}
+simulated <- simulate_ams_iih_inputs()
+activity <- "http://example.org/activity/demo-1"
+
+tables <- Filter(is.data.frame, simulated)
+for (table in names(tables)) {
+  cdmSemantic::cdm_write_monitoring_data(
+    tables[[table]], registry, activity, fluree, period_col = NULL, table = table
+  )
+}
+```
+
+This direct insert stands in for the platform's publication path. A project
+does not write to the platform ledger itself.
+
+## The query a monitoring plan carries
+
+The monitoring plan of a project holds the query that extracts its data in the
+form the methodology expects. The registry is enough to write it:
+
+```{r query, eval=TRUE}
+cat(cdmSemantic::cdm_monitoring_query(registry[1:2, ], "http://example.org/activity/demo-1", table = "baseline_data"))
+```
+
+(Two variables shown; the full query has one `OPTIONAL` line per registry row.)
+
+## Read it back and calculate
+
+```{r read}
+from_ledger <- lapply(
+  stats::setNames(names(tables), names(tables)),
+  function(table) cdmSemantic::cdm_read_monitoring_data(activity, registry, fluree, table = table)
+)
+from_ledger$baseline_data
+```
+
+```{r calculate}
+from_ledger_result <- estimate_emission_reductions_ams_iih(
+  baseline_data = from_ledger$baseline_data,
+  project_data = from_ledger$project_data,
+  leakage_data = from_ledger$leakage_data,
+  group_cols = "facility"
+)
+from_ledger_result
+```
+
+The result is the same as calculating on the simulated data directly:
+
+```{r compare}
+all.equal(from_ledger_result, estimate_emission_reductions_ams_iih(
+  baseline_data = simulated$baseline_data,
+  project_data = simulated$project_data,
+  leakage_data = simulated$leakage_data,
+  group_cols = "facility"
+))
+```
+
+## What this demo does not cover
+
+- **The gateway.** Platform components reach Fluree only through a query
+  gateway that authenticates each caller. `cdm_read_monitoring_data()` accepts
+  a function in place of the connection for that case: it is given the SPARQL
+  string and returns the parsed results.
+- **The record model.** `cdm:MonitoringRecord`, `cdm:ofActivity`,
+  `cdm:monitoringPeriod` and `cdm:monitoringTable` are CDM vocabulary terms
+  that group a row's values in one record. The platform records each value as
+  a statement of its own.
+- **Reviewed vocabulary.** Registry entries with status `derived` are proposals: their IRIs, roles and units come from the column names, not yet from the text of AMS-II.H.

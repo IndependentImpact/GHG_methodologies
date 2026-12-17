@@ -7,7 +7,7 @@
 read_ams_iiif_waste_type_shapes()
 }
 \value{
-A \code{sh_shape_graph} as returned by \code{\link[shapeR:read_shacl]{shapeR::read_shacl()}}.
+A \code{sh_shape_graph} as returned by \code{\link[shaclR:read_shacl]{shaclR::read_shacl()}}.
 }
 \description{
 Load AMS-III.F waste type applicability shape

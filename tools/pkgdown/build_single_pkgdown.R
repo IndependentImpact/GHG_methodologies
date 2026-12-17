@@ -70,7 +70,19 @@ pkgdown::build_site(
   pkg = pkg_dir,
   preview = FALSE,
   install = TRUE,
-  override = list(destination = local_site_dir)
+  override = list(
+    destination = local_site_dir,
+    # Every page links back to the landing page that lists all packages, two
+    # levels above each site (sites/<package>/).
+    navbar = list(
+      structure = list(
+        left = c("all_packages", "intro", "reference", "articles", "tutorials", "news")
+      ),
+      components = list(
+        all_packages = list(text = "All packages", href = "../../index.html")
+      )
+    )
+  )
 )
 
 # Publishing is the workflow's job, not this script's: the sites of all

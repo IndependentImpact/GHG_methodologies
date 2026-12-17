@@ -17,7 +17,8 @@ Roxygen: list(markdown = TRUE)
 Imports:
     shaclR,
     stats,
-    tibble
+    tibble,
+    utils
 Suggests:
     rdflib,
     novaRush,

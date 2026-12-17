@@ -11,6 +11,6 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{cdmSemantic}{\code{\link[cdmSemantic]{read_cdm_concept_triples}}}
+  \item{cdmSemantic}{\code{\link[cdmSemantic:read_cdm_concept_triples]{read_cdm_concept_triples()}}}
 }}
 
