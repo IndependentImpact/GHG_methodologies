@@ -2,7 +2,7 @@
 
 **Branch:** `semanticexpansion`
 **Date:** 2026-06-25
-**Status:** Draft
+**Status:** Implemented as an offline pre-check; see §11 for the decision of 2026-12-17
 
 ---
 
@@ -290,3 +290,41 @@ semantic or quantitative condition fails.
 - **Attestation storage**: The attestation record (§5.2) must be transacted into Fluree.
   The transaction schema (what ledger, what predicates) is outside this document's scope
   and depends on the broader project platform design.
+
+---
+
+## 11. Decision of 2026-12-17: direction after the ii-backend review
+
+Reviewed against ii-backend `prototype` @ `b14ddcf` and the PACM standard work
+(`ii-pacm-standard`, `ii-pacm-calculation`).
+
+**Decided**
+
+- The per-package SHACL shapes stay as an **offline pre-check**. On the platform,
+  applicability belongs to the standard (corpora, shapes and SPARQL ASK tests published
+  with it), and the backend validator is a SHACL Core subset with no SKOS hierarchy
+  materialisation, so the shapes here are not what the platform evaluates.
+- The `validate_applicability` flag is **not rolled out further**. It stays in the eight
+  packages that have it (ACM0002 and AMS-I.A to AMS-I.J); Step 8 of §9 is closed for the
+  meta-function flag. "Shapes only" in `PROGRESS_TRACKING.md` is an accepted end state.
+- Article 6.4 packages are not written in this repository. They live in the private
+  `ii-pacm-calculation` repository and follow this repository's package template.
+
+**Next work, in order**
+
+1. Fluree round-trip demo, piloted on `cdmAcm0002`: write `simulate_*()` output to a
+   Fluree ledger as statements on an activity, read it back by SPARQL into the tidy
+   frame the meta-function expects, and calculate. This implements the verification
+   path of §6 and §7, which has no code yet.
+   **Done 2026-12-17:** `cdm_write_monitoring_data()`, `cdm_monitoring_query()` and
+   `cdm_read_monitoring_data()` in `cdmSemantic`; vignette `cdmAcm0002-fluree`;
+   `tools/fluree_demo.sh` starts a local server, and the round-trip tests run when
+   `CDM_FLUREE_URL` is set. The record terms (`cdm:MonitoringRecord`, `cdm:ofActivity`,
+   `cdm:monitoringPeriod`) are defined in `~/cdmVocabulary/cdm.ttl` (added 2026-12-17).
+2. A Fluree connection that can go through the platform's query gateway (TS-0027), not
+   only a direct `novaRush` connection.
+3. The variable registry as data: a table and a generated `variable-registry.ttl`
+   (`meth:Variable`, role, QUDT unit), with `variable_registry_*()` generated from it,
+   as `ii-pacm-standard` does.
+4. Results with provenance: unit, package and methodology version, and a hash of the
+   input; invalid input is refused with no result.

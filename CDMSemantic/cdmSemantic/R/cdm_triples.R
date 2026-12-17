@@ -79,29 +79,16 @@ cdm_resolve_triples <- function(data, fluree_conn) {
      }",
     project_iri, project_iri
   )
-  result <- fluree_conn$sparql(sparql)$send()
+  result <- .run_sparql(fluree_conn, sparql)
   .sparql_result_to_triples(result)
 }
 
 .sparql_result_to_triples <- function(result) {
-  bindings <- result$results$bindings
-  if (is.null(bindings) || (is.data.frame(bindings) && nrow(bindings) == 0L)) {
-    return(data.frame(
-      subject = character(), predicate = character(),
-      object  = character(), datatype  = character(),
-      stringsAsFactors = FALSE
-    ))
-  }
-  o_dtype <- if (!is.null(bindings$o$datatype)) {
-    bindings$o$datatype
-  } else {
-    rep(NA_character_, nrow(bindings))
-  }
   data.frame(
-    subject   = bindings$s$value,
-    predicate = bindings$p$value,
-    object    = bindings$o$value,
-    datatype  = o_dtype,
+    subject   = .binding_field(result, "s"),
+    predicate = .binding_field(result, "p"),
+    object    = .binding_field(result, "o"),
+    datatype  = .binding_field(result, "o", "datatype"),
     stringsAsFactors = FALSE
   )
 }

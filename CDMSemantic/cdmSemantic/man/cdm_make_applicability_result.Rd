@@ -7,7 +7,7 @@
 cdm_make_applicability_result(shacl_result, data, methodology, condition)
 }
 \arguments{
-\item{shacl_result}{List returned by \code{shapeR::validate_shacl()}, containing
+\item{shacl_result}{List returned by \code{shaclR::validate_shacl()}, containing
 \code{conforms} (logical) and \code{results} (data frame of violations).}
 
 \item{data}{The \code{data} argument that was passed to the calling

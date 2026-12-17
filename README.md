@@ -56,15 +56,14 @@
 
 ## Repository Structure
 
-- `CDMSmallScale/` — installable packages implementing the approved small-scale
-  (AMS) methodologies. Each package retains the existing tidyverse-aligned
-  tooling and documentation.
-- `CDMLargeScale/` — installable packages for consolidated large-scale (ACM)
-  methodologies. The first package in this series is `cdmAcm0002`, covering
-  grid-connected renewable electricity generation.
-- Every package now stores its long-form methodology walkthrough in
-  `vignettes/`, making the repository ready for pkgdown site generation without
-  conflicting with the default `docs/` output directory.
+- `CDMSmallScale/` — installable packages implementing the approved small-scale (AMS) methodologies.
+- `CDMLargeScale/` — installable packages for consolidated large-scale (ACM) methodologies.
+- `CDMSemantic/cdmSemantic/` — shared semantic infrastructure package; exports vocabulary readers,
+  SKOS hierarchy materialisation, and applicability result helpers used by every methodology package.
+- `tools/` — shared automation scripts, including `sync_vocabulary.sh` (syncs `~/cdmVocabulary/` into
+  the `cdmSemantic` bundle) and pkgdown build helpers.
+- Every package stores its long-form methodology walkthrough in `vignettes/`, ready for pkgdown
+  site generation.
 
 ## Repository Packages
 
@@ -152,6 +151,18 @@ recycling (**cdmAmsIIIaj**).
 - **cdmAcm0006**: Implements ACM0006 electricity and heat generation from biomass with applicability diagnostics for biomass
   dominance, baseline and project emission calculators covering combined heat and power outputs, leakage helpers, monitoring
   aggregation workflows, and simulation utilities for biomass-fuelled plants.
+- **cdmAcm0008**: Implements ACM0008 abatement of methane from coal mines, providing methane drainage and ventilation air
+  accounting, applicability diagnostics for coal mine methane capture systems, monitoring aggregation helpers, and simulation
+  utilities for underground and surface mine scenarios.
+- **cdmAcm0009**: Implements ACM0009 fuel switching from coal or petroleum fuel to natural gas, covering baseline fossil
+  fuel emission accounting, project natural gas emission calculators, applicability diagnostics for baseline fuel type,
+  monitoring aggregation, and simulation utilities for industrial and commercial fuel-switch projects.
+- **cdmAcm0010**: Implements ACM0010 GHG emission reductions from manure management systems, delivering methane and nitrous
+  oxide accounting helpers, applicability diagnostics for manure type and treatment system, monitoring aggregation workflows,
+  and simulation utilities for livestock operations.
+- **cdmAcm0012**: Implements ACM0012 waste energy recovery (heat, gas, and pressure), providing waste stream energy accounting,
+  applicability diagnostics for industrial waste energy recovery systems, monitoring aggregation helpers, and simulation
+  utilities for industrial process heat recovery projects.
 - **cdmAcm0018**: Implements ACM0018 electricity generation from biomass in power-only plants, including baseline, project, and
   leakage emission calculators, applicability diagnostics for biomass dominance, monitoring aggregation helpers, and simulation
   utilities for biomass-fired generation facilities.
@@ -161,6 +172,35 @@ recycling (**cdmAmsIIIaj**).
 - **cdmAcm0013**: Implements ACM0013 efficient fossil-fuel power generation with applicability diagnostics, baseline and project
   emission calculators, leakage aggregation, monitoring helpers, and simulation utilities for lower-emission grid-connected
   plants.
+
+### CDMSemantic
+
+- **cdmSemantic**: Shared semantic infrastructure for all methodology packages. Exports
+  `read_cdm_concept_triples()` (loads the bundled CDM SKOS vocabulary), `cdm_resolve_triples()`
+  (accepts either a project IRI with a Fluree connection or a local triples data frame), and
+  `cdm_make_applicability_result()` (wraps a SHACL validation result into a standardised
+  `conforms` / `violations` / `attestation` list). Every methodology package imports `cdmSemantic`
+  and the companion `shaclR` package.
+
+## Semantic Applicability Layer
+
+Every methodology package exposes one or more `check_applicability_*()` functions that validate
+a project's semantic type against the CDM concept vocabulary using SHACL shapes. The shared
+pipeline is:
+
+1. **Resolve triples** — `cdmSemantic::cdm_resolve_triples()` accepts a local triples data frame
+   (for tests and offline use) or a project IRI plus a Fluree connection (for live data).
+2. **Materialise hierarchy** — `shaclR::materialise_skos_hierarchy()` extends the triples with
+   ancestor `rdf:type` statements so that any SKOS subtype of the required concept satisfies
+   the shape automatically.
+3. **Validate** — `shaclR::validate_shacl()` runs the package's SHACL shape (stored in
+   `inst/shacl/`) against the augmented graph.
+4. **Attest** — `cdmSemantic::cdm_make_applicability_result()` returns a list recording
+   `conforms`, `violations`, and a timestamped `attestation` with methodology and condition labels.
+
+The CDM concept vocabulary (`cdm-concepts.ttl`) is maintained in `~/cdmVocabulary/` and bundled
+into `CDMSemantic/cdmSemantic/inst/concepts/`. After extending the vocabulary run
+`tools/sync_vocabulary.sh` to update the bundle before reinstalling `cdmSemantic`.
 
 ## Development Workflow
 

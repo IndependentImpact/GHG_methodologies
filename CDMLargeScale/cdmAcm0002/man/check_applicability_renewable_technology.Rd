@@ -19,7 +19,7 @@ columns \code{subject}, \code{predicate}, \code{object} (and optionally \code{da
 \code{data} is a project IRI.}
 
 \item{concept_triples}{Optional data frame of CDM concept scheme triples for
-SKOS hierarchy materialisation. Defaults to \code{\link[=read_cdm_concept_triples]{read_cdm_concept_triples()}}.}
+SKOS hierarchy materialisation. Defaults to \code{\link[cdmSemantic:read_cdm_concept_triples]{read_cdm_concept_triples()}}.}
 
 \item{shapes}{Optional \code{sh_shape_graph}. Defaults to
 \code{\link[=read_acm0002_technology_shapes]{read_acm0002_technology_shapes()}}.}
@@ -45,7 +45,7 @@ via \code{fluree_conn}. When \code{data} is a triples data frame, validation run
 locally — no Fluree connection required (useful for testing).
 
 The CDM concept hierarchy is materialised as \code{rdf:type} triples before SHACL
-validation; call \code{shapeR::materialise_skos_hierarchy()} manually if you need
+validation; call \code{shaclR::materialise_skos_hierarchy()} manually if you need
 to inspect the augmented graph.
 }
 \seealso{
