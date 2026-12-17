@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAcm0019-fluree.html">ACM0019 from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAcm0019-methodology.html">ACM0019 Nitric Acid Abatement Workflow</a>
     </li>
   </ul>
@@ -221,18 +227,35 @@ estimator.</p>
 <span></span>
 <span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span>Component <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"Baseline"</span>, <span class="st">"Project"</span>, <span class="st">"Leakage"</span>, <span class="st">"Net"</span><span class="op">)</span>,</span>
 <span>               Value_tCO2e <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">baseline</span>, <span class="va">project</span>, <span class="va">leakage</span>, <span class="va">net</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 4 × 2</span></span></span>
-<span><span class="co">##   Component Value_tCO2e</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>           <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> Baseline       <span style="text-decoration: underline;">3</span>652. </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> Project         502. </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> Leakage          78.5</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span> Net            <span style="text-decoration: underline;">3</span>072.</span></span></code></pre>
+<table class="table">
+<thead><tr class="header">
+<th align="left">Component</th>
+<th align="right">Value_tCO2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Baseline</td>
+<td align="right">3652.4000</td>
+</tr>
+<tr class="even">
+<td align="left">Project</td>
+<td align="right">501.9140</td>
+</tr>
+<tr class="odd">
+<td align="left">Leakage</td>
+<td align="right">78.5215</td>
+</tr>
+<tr class="even">
+<td align="left">Net</td>
+<td align="right">3071.9600</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="monitoring-period-aggregation">Monitoring Period Aggregation<a class="anchor" aria-label="anchor" href="#monitoring-period-aggregation"></a>
 </h2>
-<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">period_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0019/man/acm0019_meta.html" class="external-link">aggregate_monitoring_periods_acm0019</a></span><span class="op">(</span><span class="va">monitoring</span><span class="op">)</span></span>
 <span><span class="va">period_summary</span> <span class="op">|&gt;</span> <span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
 <table style="width:100%;" class="table">
@@ -299,19 +322,36 @@ estimator.</p>
 <div class="section level2">
 <h2 id="meta-function">Meta-Function<a class="anchor" aria-label="anchor" href="#meta-function"></a>
 </h2>
-<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0019/man/acm0019_meta.html" class="external-link">estimate_emission_reductions_acm0019</a></span><span class="op">(</span><span class="va">monitoring</span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
-<span><span class="co">##   total_production_tonnes total_baseline_emissions total_project_emissions</span></span>
-<span><span class="co">##                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span>                  <span style="text-decoration: underline;">29</span>766.                   <span style="text-decoration: underline;">74</span>978.                   <span style="text-decoration: underline;">9</span>125.</span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 2 more variables: total_leakage_emissions &lt;dbl&gt;,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   total_net_emission_reductions &lt;dbl&gt;</span></span></span></code></pre>
+<table class="table">
+<colgroup>
+<col width="18%">
+<col width="19%">
+<col width="18%">
+<col width="18%">
+<col width="23%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">total_production_tonnes</th>
+<th align="right">total_baseline_emissions</th>
+<th align="right">total_project_emissions</th>
+<th align="right">total_leakage_emissions</th>
+<th align="right">total_net_emission_reductions</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="right">29766.4</td>
+<td align="right">74977.7</td>
+<td align="right">9125.49</td>
+<td align="right">1847.85</td>
+<td align="right">64004.3</td>
+</tr></tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
-<div class="sourceCode" id="cb13"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"check_applicability_monitoring_coverage"</span>,</span>
@@ -424,7 +464,7 @@ leakage_emissions_tco2e = 0)</td>
 <div class="section level2">
 <h2 id="workflow-overview">Workflow Overview<a class="anchor" aria-label="anchor" href="#workflow-overview"></a>
 </h2>
-<div class="sourceCode" id="cb14"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  Step <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"Check applicability"</span>,</span>

@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIb-fluree.html">AMS-I.B from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIb-methodology.html">AMS-I.B Methodology Walkthrough</a>
     </li>
   </ul>
@@ -839,22 +845,79 @@ machine_2
 <span>  emission_factor <span class="op">=</span> <span class="fl">0.00007</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"machine_id"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 6 × 6</span></span></span>
-<span><span class="co">##   machine_id baseline_energy_mj baseline_emissions_tco2e project_energy_mj</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>             <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> machine_1              <span style="text-decoration: underline;">51</span>929.                     3.64                 0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> machine_2              <span style="text-decoration: underline;">42</span>632.                     2.98                 0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> machine_3              <span style="text-decoration: underline;">46</span>694.                     3.27                 0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span> machine_4              <span style="text-decoration: underline;">43</span>666.                     3.06                 0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">5</span> machine_5              <span style="text-decoration: underline;">40</span>918.                     2.86                 0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">6</span> machine_6              <span style="text-decoration: underline;">41</span>513.                     2.91                 0</span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 2 more variables: project_emissions_tco2e &lt;dbl&gt;,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre>
+<table class="table">
+<colgroup>
+<col width="8%">
+<col width="15%">
+<col width="20%">
+<col width="14%">
+<col width="19%">
+<col width="21%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">machine_id</th>
+<th align="right">baseline_energy_mj</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_energy_mj</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">emission_reductions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">machine_1</td>
+<td align="right">51928.9</td>
+<td align="right">3.63502</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3.63502</td>
+</tr>
+<tr class="even">
+<td align="left">machine_2</td>
+<td align="right">42631.7</td>
+<td align="right">2.98422</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">2.98422</td>
+</tr>
+<tr class="odd">
+<td align="left">machine_3</td>
+<td align="right">46693.7</td>
+<td align="right">3.26856</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3.26856</td>
+</tr>
+<tr class="even">
+<td align="left">machine_4</td>
+<td align="right">43666.4</td>
+<td align="right">3.05665</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">3.05665</td>
+</tr>
+<tr class="odd">
+<td align="left">machine_5</td>
+<td align="right">40918.2</td>
+<td align="right">2.86427</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">2.86427</td>
+</tr>
+<tr class="even">
+<td align="left">machine_6</td>
+<td align="right">41513.4</td>
+<td align="right">2.90594</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">2.90594</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"`calculate_baseline_energy_content()`"</span>,</span>

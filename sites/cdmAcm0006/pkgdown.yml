@@ -2,5 +2,6 @@ pandoc: 3.7.0.2
 pkgdown: 2.2.1
 pkgdown_sha: ~
 articles:
+  cdmAcm0006-fluree: cdmAcm0006-fluree.html
   cdmAcm0006-methodology: cdmAcm0006-methodology.html
-last_built: 2026-12-17T13:30Z
+last_built: 2026-12-17T14:22Z

@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAcm0010-fluree.html">ACM0010 from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAcm0010-methodology.html">ACM0010 Methodology Walkthrough</a>
     </li>
   </ul>
@@ -449,12 +455,27 @@ capture and combust biogas.</p>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0010/man/acm0010_meta.html" class="external-link">estimate_emission_reductions_acm0010</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0010/man/acm0010_meta.html" class="external-link">simulate_acm0010_dataset</a></span><span class="op">(</span>periods <span class="op">=</span> <span class="fl">12</span>, seed <span class="op">=</span> <span class="fl">42</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">results</span><span class="op">$</span><span class="va">total_emission_reductions</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 4</span></span></span>
-<span><span class="co">#&gt;   baseline_emissions_tco2e project_emissions_tco2e leakage_emissions_tco2e</span></span>
-<span><span class="co">#&gt;                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>                     47.8                    15.3                    185.</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: net_emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="va">results</span><span class="op">$</span><span class="va">total_emission_reductions</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="24%">
+<col width="23%">
+<col width="23%">
+<col width="29%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+<th align="right">net_emission_reductions_tco2e</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="right">47.7721</td>
+<td align="right">15.3492</td>
+<td align="right">185.206</td>
+<td align="right">-152.783</td>
+</tr></tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>

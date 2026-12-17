@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -69,7 +72,12 @@
 
 
 
-      </header><div class="row">
+      </header><link href="cdmAcm0002-fluree_files/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="cdmAcm0002-fluree_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="cdmAcm0002-fluree_files/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="cdmAcm0002-fluree_files/datatables-binding-0.34.0/datatables.js"></script><link href="cdmAcm0002-fluree_files/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="cdmAcm0002-fluree_files/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="cdmAcm0002-fluree_files/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="cdmAcm0002-fluree_files/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="cdmAcm0002-fluree_files/crosstalk-1.2.2/js/crosstalk.min.js"></script><div class="row">
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>ACM0002 from a Fluree Ledger</h1>
@@ -87,13 +95,6 @@ calculation functions. On the Independent Impact platform monitoring
 data does not arrive that way: it is recorded on a Fluree ledger, a
 query extracts it, and the calculation runs on what the query returns.
 This vignette shows that path with simulated data.</p>
-<blockquote>
-<p><strong>This page was built without a Fluree server, so the code
-below is shown but not run.</strong> To run it, start a local server
-with <code>tools/fluree_demo.sh start</code>, set
-<code>CDM_FLUREE_URL</code> to the address it prints, and rebuild the
-vignette.</p>
-</blockquote>
 <div class="section level2">
 <h2 id="the-variable-registry-is-the-contract">The variable registry is the contract<a class="anchor" aria-label="anchor" href="#the-variable-registry-is-the-contract"></a>
 </h2>
@@ -103,22 +104,9 @@ recorded. Writing and reading both go through it, so the ledger and the
 functions cannot disagree about names.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">registry</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/variable_registry_acm0002.html">variable_registry_acm0002</a></span><span class="op">(</span><span class="op">)</span></span>
-<span><span class="va">registry</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"r_name"</span>, <span class="st">"ontology_iri"</span><span class="op">)</span><span class="op">]</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 12 × 2</span></span></span>
-<span><span class="co">#&gt;    r_name                    ontology_iri                                       </span></span>
-<span><span class="co">#&gt;    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                              </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 1</span> gross_generation_mwh      http://independentimpact.org/methodology/Acm0002/G…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 2</span> auxiliary_consumption_mwh http://independentimpact.org/methodology/Acm0002/A…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 3</span> net_electricity_mwh       http://independentimpact.org/methodology/Acm0002/N…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 4</span> combined_margin_ef        http://independentimpact.org/methodology/Acm0002/C…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 5</span> fossil_fuel_tj            http://independentimpact.org/methodology/Acm0002/F…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 6</span> fossil_emission_factor    http://independentimpact.org/methodology/Acm0002/F…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 7</span> electricity_import_mwh    http://independentimpact.org/methodology/Acm0002/E…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 8</span> import_emission_factor    http://independentimpact.org/methodology/Acm0002/I…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;"> 9</span> leakage_emissions         http://independentimpact.org/methodology/Acm0002/L…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">10</span> baseline_emissions        http://independentimpact.org/methodology/Acm0002/B…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">11</span> project_emissions         http://independentimpact.org/methodology/Acm0002/P…</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">12</span> emission_reductions       http://independentimpact.org/methodology/Acm0002/E…</span></span></code></pre></div>
+<span><span class="va">registry</span><span class="op">[</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"r_name"</span>, <span class="st">"ontology_iri"</span><span class="op">)</span><span class="op">]</span></span></code></pre></div>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"filter":"none","vertical":false,"data":[["gross_generation_mwh","auxiliary_consumption_mwh","net_electricity_mwh","combined_margin_ef","fossil_fuel_tj","fossil_emission_factor","electricity_import_mwh","import_emission_factor","leakage_emissions","baseline_emissions","project_emissions","emission_reductions"],["http://independentimpact.org/methodology/Acm0002/GrossGenerationMwh","http://independentimpact.org/methodology/Acm0002/AuxiliaryConsumptionMwh","http://independentimpact.org/methodology/Acm0002/NetElectricityMwh","http://independentimpact.org/methodology/Acm0002/CombinedMarginEmissionFactor","http://independentimpact.org/methodology/Acm0002/FossilFuelConsumptionTj","http://independentimpact.org/methodology/Acm0002/FossilFuelEmissionFactor","http://independentimpact.org/methodology/Acm0002/ElectricityImportMwh","http://independentimpact.org/methodology/Acm0002/ImportEmissionFactor","http://independentimpact.org/methodology/Acm0002/LeakageEmissions","http://independentimpact.org/methodology/Acm0002/BaselineEmissions","http://independentimpact.org/methodology/Acm0002/ProjectEmissions","http://independentimpact.org/methodology/Acm0002/EmissionReductions"]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>r_name<\/th>\n      <th>ontology_iri<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"tp","scrollX":true,"columnDefs":[{"name":"r_name","targets":0},{"name":"ontology_iri","targets":1}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="section level2">
 <h2 id="connect">Connect<a class="anchor" aria-label="anchor" href="#connect"></a>
@@ -128,8 +116,8 @@ functions cannot disagree about names.</p>
 the address to put in <code>CDM_FLUREE_URL</code>.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">ledger</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"acm0002-demo/"</span>, <span class="fu"><a href="https://rdrr.io/r/base/format.html" class="external-link">format</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Sys.time.html" class="external-link">Sys.time</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"%Y%m%d%H%M%S"</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">fluree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings</a></span><span class="op">(</span><span class="fu">novaRush</span><span class="fu">::</span><span class="va">FlureeInstance</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
-<span>  <span class="fu">novaRush</span><span class="fu">::</span><span class="fu">setConfig</span><span class="op">(</span>baseUrl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"CDM_FLUREE_URL"</span><span class="op">)</span>,</span>
+<span><span class="va">fluree</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/warning.html" class="external-link">suppressWarnings</a></span><span class="op">(</span><span class="fu">novaRush</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/novaRush/man/FlureeInstance.html" class="external-link">FlureeInstance</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span>
+<span>  <span class="fu">novaRush</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/novaRush/man/setConfig.html" class="external-link">setConfig</a></span><span class="op">(</span>baseUrl <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Sys.getenv.html" class="external-link">Sys.getenv</a></span><span class="op">(</span><span class="st">"CDM_FLUREE_URL"</span><span class="op">)</span>,</span>
 <span>                      ledger <span class="op">=</span> <span class="va">ledger</span>, create <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
 <span><span class="op">)</span><span class="op">$</span><span class="fu">connect</span><span class="op">(</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
 </div>
@@ -143,7 +131,8 @@ activity, with every value stored under its registry IRI.</p>
 <span><span class="va">activity</span> <span class="op">&lt;-</span> <span class="st">"http://example.org/activity/solar-1"</span></span>
 <span></span>
 <span><span class="va">receipt</span> <span class="op">&lt;-</span> <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_write_monitoring_data.html" class="external-link">cdm_write_monitoring_data</a></span><span class="op">(</span><span class="va">simulated</span>, <span class="va">registry</span>, <span class="va">activity</span>, <span class="va">fluree</span><span class="op">)</span></span>
-<span><span class="va">receipt</span><span class="op">$</span><span class="va">t</span></span></code></pre></div>
+<span><span class="va">receipt</span><span class="op">$</span><span class="va">t</span></span>
+<span><span class="co">#&gt; [1] 1</span></span></code></pre></div>
 <p>This direct insert stands in for the platform’s publication path. A
 project does not write to the platform ledger itself.</p>
 </div>
@@ -158,8 +147,8 @@ write it:</p>
 <span><span class="co">#&gt; SELECT ?record ?period ?v1 ?v2</span></span>
 <span><span class="co">#&gt; WHERE {</span></span>
 <span><span class="co">#&gt;   ?record a &lt;http://independentimpact.org/cdm/MonitoringRecord&gt; ;</span></span>
-<span><span class="co">#&gt;           &lt;http://independentimpact.org/cdm/ofActivity&gt; &lt;http://example.org/activity/solar-1&gt; ;</span></span>
-<span><span class="co">#&gt;           &lt;http://independentimpact.org/cdm/monitoringPeriod&gt; ?period .</span></span>
+<span><span class="co">#&gt;           &lt;http://independentimpact.org/cdm/ofActivity&gt; &lt;http://example.org/activity/solar-1&gt; .</span></span>
+<span><span class="co">#&gt;   OPTIONAL { ?record &lt;http://independentimpact.org/cdm/monitoringPeriod&gt; ?period }</span></span>
 <span><span class="co">#&gt;   OPTIONAL { ?record &lt;http://independentimpact.org/methodology/Acm0002/GrossGenerationMwh&gt; ?v1 }</span></span>
 <span><span class="co">#&gt;   OPTIONAL { ?record &lt;http://independentimpact.org/methodology/Acm0002/AuxiliaryConsumptionMwh&gt; ?v2 }</span></span>
 <span><span class="co">#&gt; }</span></span>
@@ -172,14 +161,136 @@ line per registry row.)</p>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">monitoring</span> <span class="op">&lt;-</span> <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_read_monitoring_data.html" class="external-link">cdm_read_monitoring_data</a></span><span class="op">(</span><span class="va">activity</span>, <span class="va">registry</span>, <span class="va">fluree</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">monitoring</span>, digits <span class="op">=</span> <span class="fl">3</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">monitoring</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="5%">
+<col width="11%">
+<col width="14%">
+<col width="10%">
+<col width="8%">
+<col width="12%">
+<col width="12%">
+<col width="12%">
+<col width="10%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">period</th>
+<th align="right">gross_generation_mwh</th>
+<th align="right">auxiliary_consumption_mwh</th>
+<th align="right">combined_margin_ef</th>
+<th align="right">fossil_fuel_tj</th>
+<th align="right">fossil_emission_factor</th>
+<th align="right">electricity_import_mwh</th>
+<th align="right">import_emission_factor</th>
+<th align="right">leakage_emissions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Period 01</td>
+<td align="right">16178.4</td>
+<td align="right">642.772</td>
+<td align="right">0.791609</td>
+<td align="right">0.0339389</td>
+<td align="right">74</td>
+<td align="right">33.97100</td>
+<td align="right">0.75</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Period 02</td>
+<td align="right">15562.5</td>
+<td align="right">589.837</td>
+<td align="right">0.764651</td>
+<td align="right">0.0298853</td>
+<td align="right">74</td>
+<td align="right">14.56350</td>
+<td align="right">0.75</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Period 03</td>
+<td align="right">14870.4</td>
+<td align="right">502.010</td>
+<td align="right">0.586286</td>
+<td align="right">0.0613998</td>
+<td align="right">74</td>
+<td align="right">28.81800</td>
+<td align="right">0.75</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Period 04</td>
+<td align="right">14744.5</td>
+<td align="right">510.292</td>
+<td align="right">0.742594</td>
+<td align="right">0.0531570</td>
+<td align="right">74</td>
+<td align="right">36.84700</td>
+<td align="right">0.75</td>
+<td align="right">0</td>
+</tr>
+<tr class="odd">
+<td align="left">Period 05</td>
+<td align="right">16389.7</td>
+<td align="right">466.246</td>
+<td align="right">0.703503</td>
+<td align="right">0.0604269</td>
+<td align="right">74</td>
+<td align="right">9.44278</td>
+<td align="right">0.75</td>
+<td align="right">0</td>
+</tr>
+<tr class="even">
+<td align="left">Period 06</td>
+<td align="right">16550.8</td>
+<td align="right">637.513</td>
+<td align="right">0.772711</td>
+<td align="right">0.0478702</td>
+<td align="right">74</td>
+<td align="right">28.90580</td>
+<td align="right">0.75</td>
+<td align="right">0</td>
+</tr>
+</tbody>
+</table>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">from_ledger</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/estimate_emission_reductions_acm0002.html">estimate_emission_reductions_acm0002</a></span><span class="op">(</span><span class="va">monitoring</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">from_ledger</span>, digits <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">from_ledger</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="14%">
+<col width="17%">
+<col width="14%">
+<col width="13%">
+<col width="13%">
+<col width="13%">
+<col width="14%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">total_gross_generation_mwh</th>
+<th align="right">total_auxiliary_consumption_mwh</th>
+<th align="right">total_net_electricity_mwh</th>
+<th align="right">total_baseline_emissions</th>
+<th align="right">total_project_emissions</th>
+<th align="right">total_leakage_emissions</th>
+<th align="right">total_emission_reductions</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="right">94296.3</td>
+<td align="right">3348.67</td>
+<td align="right">90947.7</td>
+<td align="right">66239.8</td>
+<td align="right">135.625</td>
+<td align="right">0</td>
+<td align="right">66104.2</td>
+</tr></tbody>
+</table>
 <p>The result is the same as calculating on the simulated tibble
 directly:</p>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">from_ledger</span>, <span class="fu"><a href="../reference/estimate_emission_reductions_acm0002.html">estimate_emission_reductions_acm0002</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/all.equal.html" class="external-link">all.equal</a></span><span class="op">(</span><span class="va">from_ledger</span>, <span class="fu"><a href="../reference/estimate_emission_reductions_acm0002.html">estimate_emission_reductions_acm0002</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="what-this-demo-does-not-cover">What this demo does not cover<a class="anchor" aria-label="anchor" href="#what-this-demo-does-not-cover"></a>

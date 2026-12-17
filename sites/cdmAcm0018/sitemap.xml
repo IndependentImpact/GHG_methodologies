@@ -1,6 +1,7 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>/404.html</loc></url>
 <url><loc>/LICENSE-text.html</loc></url>
+<url><loc>/articles/cdmAcm0018-fluree.html</loc></url>
 <url><loc>/articles/cdmAcm0018-methodology.html</loc></url>
 <url><loc>/articles/index.html</loc></url>
 <url><loc>/authors.html</loc></url>
@@ -21,5 +22,6 @@
 <url><loc>/reference/read_acm0018_grid_shapes.html</loc></url>
 <url><loc>/reference/read_acm0018_technology_shapes.html</loc></url>
 <url><loc>/reference/simulate_acm0018_dataset.html</loc></url>
+<url><loc>/reference/variable_registry_acm0018.html</loc></url>
 </urlset>
 

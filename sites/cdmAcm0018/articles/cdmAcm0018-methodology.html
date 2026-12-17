@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAcm0018-fluree.html">ACM0018 from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAcm0018-methodology.html">ACM0018 Biomass Power Methodology</a>
     </li>
   </ul>
@@ -221,13 +227,39 @@ transport. Leakage is modelled as a fraction of baseline emissions.</p>
 <span>  <span class="va">project</span>,</span>
 <span>  <span class="va">leakage</span>,</span>
 <span>  <span class="va">emission_reductions</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 5</span></span></span>
-<span><span class="co">#&gt;   period    baseline project leakage emission_reductions</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>        <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Period 01   <span style="text-decoration: underline;">41</span>631.    45.2   <span style="text-decoration: underline;">1</span>604.              <span style="text-decoration: underline;">39</span>982.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Period 02   <span style="text-decoration: underline;">43</span>580.    37.5   <span style="text-decoration: underline;">1</span>338.              <span style="text-decoration: underline;">42</span>204.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Period 03   <span style="text-decoration: underline;">42</span>127.    56.6   <span style="text-decoration: underline;">1</span>876.              <span style="text-decoration: underline;">40</span>194.</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">period</th>
+<th align="right">baseline</th>
+<th align="right">project</th>
+<th align="right">leakage</th>
+<th align="right">emission_reductions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Period 01</td>
+<td align="right">41630.8</td>
+<td align="right">45.2018</td>
+<td align="right">1603.57</td>
+<td align="right">39982.0</td>
+</tr>
+<tr class="even">
+<td align="left">Period 02</td>
+<td align="right">43579.6</td>
+<td align="right">37.4550</td>
+<td align="right">1337.92</td>
+<td align="right">42204.3</td>
+</tr>
+<tr class="odd">
+<td align="left">Period 03</td>
+<td align="right">42127.4</td>
+<td align="right">56.6372</td>
+<td align="right">1876.44</td>
+<td align="right">40194.3</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="monitoring-period-aggregation">Monitoring Period Aggregation<a class="anchor" aria-label="anchor" href="#monitoring-period-aggregation"></a>
@@ -237,18 +269,91 @@ monitoring observations into period-level totals following the same
 calculation chain.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">aggregated</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aggregate_monitoring_periods_acm0018.html">aggregate_monitoring_periods_acm0018</a></span><span class="op">(</span><span class="va">monitoring</span><span class="op">)</span></span>
-<span><span class="va">aggregated</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 14</span></span></span>
-<span><span class="co">#&gt;   period    electricity_output_mwh baseline_emission_factor auxiliary_fossil_tj</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> Period 01                 <span style="text-decoration: underline;">51</span>437.                    0.809               0.201</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> Period 02                 <span style="text-decoration: underline;">49</span>641.                    0.878               0.175</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> Period 03                 <span style="text-decoration: underline;">47</span>622.                    0.885               0.131</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 10 more variables: auxiliary_fossil_ef &lt;dbl&gt;, onsite_generation_mwh &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   onsite_emission_factor &lt;dbl&gt;, biomass_transport_tkm &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   transport_emission_factor &lt;dbl&gt;, leakage_fraction &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   baseline_emissions &lt;dbl&gt;, project_emissions &lt;dbl&gt;, leakage_emissions &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   emission_reductions &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="va">aggregated</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="3%">
+<col width="8%">
+<col width="8%">
+<col width="7%">
+<col width="7%">
+<col width="7%">
+<col width="8%">
+<col width="7%">
+<col width="9%">
+<col width="6%">
+<col width="6%">
+<col width="6%">
+<col width="6%">
+<col width="7%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">period</th>
+<th align="right">electricity_output_mwh</th>
+<th align="right">baseline_emission_factor</th>
+<th align="right">auxiliary_fossil_tj</th>
+<th align="right">auxiliary_fossil_ef</th>
+<th align="right">onsite_generation_mwh</th>
+<th align="right">onsite_emission_factor</th>
+<th align="right">biomass_transport_tkm</th>
+<th align="right">transport_emission_factor</th>
+<th align="right">leakage_fraction</th>
+<th align="right">baseline_emissions</th>
+<th align="right">project_emissions</th>
+<th align="right">leakage_emissions</th>
+<th align="right">emission_reductions</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">Period 01</td>
+<td align="right">51436.9</td>
+<td align="right">0.809356</td>
+<td align="right">0.201386</td>
+<td align="right">74</td>
+<td align="right">43.1797</td>
+<td align="right">0.7</td>
+<td align="right">611.541</td>
+<td align="right">0.00012</td>
+<td align="right">0.0385189</td>
+<td align="right">41630.8</td>
+<td align="right">45.2018</td>
+<td align="right">1603.57</td>
+<td align="right">39982.0</td>
+</tr>
+<tr class="even">
+<td align="left">Period 02</td>
+<td align="right">49640.5</td>
+<td align="right">0.877905</td>
+<td align="right">0.174919</td>
+<td align="right">74</td>
+<td align="right">34.9211</td>
+<td align="right">0.7</td>
+<td align="right">552.232</td>
+<td align="right">0.00012</td>
+<td align="right">0.0307006</td>
+<td align="right">43579.6</td>
+<td align="right">37.4550</td>
+<td align="right">1337.92</td>
+<td align="right">42204.3</td>
+</tr>
+<tr class="odd">
+<td align="left">Period 03</td>
+<td align="right">47622.1</td>
+<td align="right">0.884618</td>
+<td align="right">0.131005</td>
+<td align="right">74</td>
+<td align="right">67.0338</td>
+<td align="right">0.7</td>
+<td align="right">159.829</td>
+<td align="right">0.00012</td>
+<td align="right">0.0445421</td>
+<td align="right">42127.4</td>
+<td align="right">56.6372</td>
+<td align="right">1876.44</td>
+<td align="right">40194.3</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="portfolio-totals">Portfolio Totals<a class="anchor" aria-label="anchor" href="#portfolio-totals"></a>
@@ -256,13 +361,30 @@ calculation chain.</p>
 <p>For design documents or verification summaries, the portfolio helper
 provides total generation, emissions, and emission reductions.</p>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_emission_reductions_acm0018.html">estimate_emission_reductions_acm0018</a></span><span class="op">(</span><span class="va">monitoring</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 5</span></span></span>
-<span><span class="co">#&gt;   total_electricity_output_mwh total_baseline_emissions total_project_emissions</span></span>
-<span><span class="co">#&gt;                          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>                      <span style="text-decoration: underline;">148</span>699.                  <span style="text-decoration: underline;">127</span>338.                    139.</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 2 more variables: total_leakage_emissions &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   total_emission_reductions &lt;dbl&gt;</span></span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_emission_reductions_acm0018.html">estimate_emission_reductions_acm0018</a></span><span class="op">(</span><span class="va">monitoring</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="22%">
+<col width="19%">
+<col width="18%">
+<col width="18%">
+<col width="20%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">total_electricity_output_mwh</th>
+<th align="right">total_baseline_emissions</th>
+<th align="right">total_project_emissions</th>
+<th align="right">total_leakage_emissions</th>
+<th align="right">total_emission_reductions</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="right">148699</td>
+<td align="right">127338</td>
+<td align="right">139.294</td>
+<td align="right">4817.94</td>
+<td align="right">122381</td>
+</tr></tbody>
+</table>
 </div>
   </div>
 

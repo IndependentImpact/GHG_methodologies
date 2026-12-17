@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIIf-fluree.html">AMS-II.F from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIIf-methodology.html">AMS-II.F Methodology Walkthrough</a>
     </li>
   </ul>
@@ -66,7 +72,12 @@
 
 
 
-      </header><div class="row">
+      </header><link href="cdmAmsIIf-methodology_files/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="cdmAmsIIf-methodology_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="cdmAmsIIf-methodology_files/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="cdmAmsIIf-methodology_files/datatables-binding-0.34.0/datatables.js"></script><link href="cdmAmsIIf-methodology_files/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="cdmAmsIIf-methodology_files/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="cdmAmsIIf-methodology_files/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="cdmAmsIIf-methodology_files/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="cdmAmsIIf-methodology_files/crosstalk-1.2.2/js/crosstalk.min.js"></script><div class="row">
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>AMS-II.F Methodology Walkthrough</h1>
@@ -126,17 +137,31 @@ for leakage, and deriving net emission reductions.</p>
 <span>                          project_emission_factor_col <span class="op">=</span> <span class="st">"project_fuel_emission_factor_tco2_per_gj"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">applicability</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">##   criterion        is_met</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>            <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span> </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> energy_intensity TRUE  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> fuel_switching   TRUE  </span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> monitoring       TRUE</span></span></code></pre>
+<table class="table">
+<thead><tr class="header">
+<th align="left">criterion</th>
+<th align="left">is_met</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">energy_intensity</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">fuel_switching</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">monitoring</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="simulated-dataset">Simulated Dataset<a class="anchor" aria-label="anchor" href="#simulated-dataset"></a>
 </h2>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/Random.html" class="external-link">set.seed</a></span><span class="op">(</span><span class="fl">2024</span><span class="op">)</span></span>
 <span><span class="va">example_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/simulate_ams_iif_dataset.html">simulate_ams_iif_dataset</a></span><span class="op">(</span>n_facilities <span class="op">=</span> <span class="fl">3</span>, n_periods <span class="op">=</span> <span class="fl">4</span><span class="op">)</span></span>
 <span><span class="fu">quiet_kable</span><span class="op">(</span></span>
@@ -591,7 +616,7 @@ leakage placeholders.</p>
 <div class="section level2">
 <h2 id="equation-walkthrough">Equation Walkthrough<a class="anchor" aria-label="anchor" href="#equation-walkthrough"></a>
 </h2>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">baseline_emissions</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_baseline_agricultural_emissions.html">calculate_baseline_agricultural_emissions</a></span><span class="op">(</span></span>
 <span>  <span class="va">example_data</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"facility_id"</span>, <span class="st">"monitoring_label"</span><span class="op">)</span></span>
@@ -699,7 +724,7 @@ facility_02
 <div class="section level2">
 <h2 id="monitoring-period-aggregation">Monitoring Period Aggregation<a class="anchor" aria-label="anchor" href="#monitoring-period-aggregation"></a>
 </h2>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">period_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/aggregate_monitoring_periods_iif.html">aggregate_monitoring_periods_iif</a></span><span class="op">(</span></span>
 <span>  monitoring_data <span class="op">=</span> <span class="va">example_data</span>,</span>
 <span>  period_col <span class="op">=</span> <span class="st">"monitoring_label"</span>,</span>
@@ -939,7 +964,7 @@ facility_03
 <div class="section level2">
 <h2 id="meta-function">Meta-Function<a class="anchor" aria-label="anchor" href="#meta-function"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_emission_reductions_ams_iif.html">estimate_emission_reductions_ams_iif</a></span><span class="op">(</span></span>
 <span>  baseline_data <span class="op">=</span> <span class="va">example_data</span>,</span>
 <span>  project_data <span class="op">=</span> <span class="va">example_data</span>,</span>
@@ -947,26 +972,13 @@ facility_03
 <span>  group_cols <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"facility_id"</span>, <span class="st">"monitoring_label"</span><span class="op">)</span>,</span>
 <span>  leakage_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>leakage_col <span class="op">=</span> <span class="st">"leakage_emissions_tco2e"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 12 × 3</span></span></span>
-<span><span class="co">##    facility_id monitoring_label emission_reductions_tco2e</span></span>
-<span><span class="co">##    <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>       <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 1</span> facility_01 2023-01                               35.4</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 2</span> facility_01 2023-02                               32.7</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 3</span> facility_01 2023-03                               33.6</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 4</span> facility_01 2023-04                               36.8</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 5</span> facility_02 2023-01                               31.9</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 6</span> facility_02 2023-02                               21.3</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 7</span> facility_02 2023-03                               39.0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 8</span> facility_02 2023-04                               25.0</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;"> 9</span> facility_03 2023-01                               37.6</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">10</span> facility_03 2023-02                               25.3</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">11</span> facility_03 2023-03                               25.1</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">12</span> facility_03 2023-04                               35.8</span></span></code></pre>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"filter":"none","vertical":false,"data":[["facility_01","facility_01","facility_01","facility_01","facility_02","facility_02","facility_02","facility_02","facility_03","facility_03","facility_03","facility_03"],["2023-01","2023-02","2023-03","2023-04","2023-01","2023-02","2023-03","2023-04","2023-01","2023-02","2023-03","2023-04"],[35.3622,32.6764,33.5718,36.7521,31.8979,21.2535,39.015,24.95,37.6414,25.3145,25.1431,35.8456]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>facility_id<\/th>\n      <th>monitoring_label<\/th>\n      <th>emission_reductions_tco2e<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"tp","scrollX":true,"columnDefs":[{"className":"dt-right","targets":2},{"name":"facility_id","targets":0},{"name":"monitoring_label","targets":1},{"name":"emission_reductions_tco2e","targets":2}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"`calculate_baseline_agricultural_emissions()`"</span>,</span>

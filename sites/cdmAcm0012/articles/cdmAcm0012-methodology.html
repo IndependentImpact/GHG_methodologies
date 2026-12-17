@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAcm0012-fluree.html">ACM0012 from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAcm0012-methodology.html">ACM0012 Waste Energy Recovery Methodology</a>
     </li>
   </ul>
@@ -66,7 +72,12 @@
 
 
 
-      </header><div class="row">
+      </header><link href="cdmAcm0012-methodology_files/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="cdmAcm0012-methodology_files/htmlwidgets-1.6.4/htmlwidgets.js"></script><link href="cdmAcm0012-methodology_files/datatables-css-0.0.0/datatables-crosstalk.css" rel="stylesheet">
+<script src="cdmAcm0012-methodology_files/datatables-binding-0.34.0/datatables.js"></script><link href="cdmAcm0012-methodology_files/dt-core-1.13.6/css/jquery.dataTables.min.css" rel="stylesheet">
+<link href="cdmAcm0012-methodology_files/dt-core-1.13.6/css/jquery.dataTables.extra.css" rel="stylesheet">
+<script src="cdmAcm0012-methodology_files/dt-core-1.13.6/js/jquery.dataTables.min.js"></script><link href="cdmAcm0012-methodology_files/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="cdmAcm0012-methodology_files/crosstalk-1.2.2/js/crosstalk.min.js"></script><div class="row">
   <div class="col-md-9 contents">
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>ACM0012 Waste Energy Recovery Methodology</h1>
@@ -317,201 +328,22 @@ helpers.</p>
 <span>  <span class="va">simulated</span><span class="op">$</span><span class="va">leakage_ef_t_per_mwh</span></span>
 <span><span class="op">)</span></span>
 <span><span class="va">reductions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0012/man/acm0012_equations.html" class="external-link">calculate_emission_reductions_acm0012</a></span><span class="op">(</span><span class="va">baseline_total</span>, <span class="va">project_total</span>, <span class="va">leakage</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
-<span>  <span class="fu">tibble</span><span class="op">(</span></span>
-<span>    period <span class="op">=</span> <span class="va">simulated</span><span class="op">$</span><span class="va">period</span>,</span>
-<span>    <span class="va">baseline_total</span>,</span>
-<span>    <span class="va">project_total</span>,</span>
-<span>    <span class="va">leakage</span>,</span>
-<span>    <span class="va">reductions</span></span>
-<span>  <span class="op">)</span></span>
+<span><span class="fu">tibble</span><span class="op">(</span></span>
+<span>  period <span class="op">=</span> <span class="va">simulated</span><span class="op">$</span><span class="va">period</span>,</span>
+<span>  <span class="va">baseline_total</span>,</span>
+<span>  <span class="va">project_total</span>,</span>
+<span>  <span class="va">leakage</span>,</span>
+<span>  <span class="va">reductions</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<table class="table">
-<thead><tr class="header">
-<th align="left">period</th>
-<th align="right">baseline_total</th>
-<th align="right">project_total</th>
-<th align="right">leakage</th>
-<th align="right">reductions</th>
-</tr></thead>
-<tbody>
-<tr class="odd">
-<td align="left">Period 01</td>
-<td align="right">94.23370</td>
-<td align="right">10.716381</td>
-<td align="right">0.4351794</td>
-<td align="right">83.08214</td>
-</tr>
-<tr class="even">
-<td align="left">Period 01</td>
-<td align="right">71.28076</td>
-<td align="right">9.581780</td>
-<td align="right">0.4056461</td>
-<td align="right">61.29334</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 01</td>
-<td align="right">67.53880</td>
-<td align="right">8.786748</td>
-<td align="right">0.3590112</td>
-<td align="right">58.39304</td>
-</tr>
-<tr class="even">
-<td align="left">Period 01</td>
-<td align="right">77.51438</td>
-<td align="right">9.368044</td>
-<td align="right">0.2775276</td>
-<td align="right">67.86880</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 01</td>
-<td align="right">73.38928</td>
-<td align="right">9.785850</td>
-<td align="right">0.5128099</td>
-<td align="right">63.09062</td>
-</tr>
-<tr class="even">
-<td align="left">Period 01</td>
-<td align="right">80.77007</td>
-<td align="right">10.246541</td>
-<td align="right">0.4522802</td>
-<td align="right">70.07125</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 02</td>
-<td align="right">80.13323</td>
-<td align="right">10.626114</td>
-<td align="right">0.5041803</td>
-<td align="right">69.00294</td>
-</tr>
-<tr class="even">
-<td align="left">Period 02</td>
-<td align="right">81.62793</td>
-<td align="right">9.330416</td>
-<td align="right">0.3034332</td>
-<td align="right">71.99408</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 02</td>
-<td align="right">84.03027</td>
-<td align="right">10.070033</td>
-<td align="right">0.2112488</td>
-<td align="right">73.74899</td>
-</tr>
-<tr class="even">
-<td align="left">Period 02</td>
-<td align="right">78.06600</td>
-<td align="right">10.376202</td>
-<td align="right">0.3929806</td>
-<td align="right">67.29682</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 02</td>
-<td align="right">84.68817</td>
-<td align="right">11.426928</td>
-<td align="right">0.3661462</td>
-<td align="right">72.89509</td>
-</tr>
-<tr class="even">
-<td align="left">Period 02</td>
-<td align="right">94.15371</td>
-<td align="right">12.388530</td>
-<td align="right">0.5004237</td>
-<td align="right">81.26476</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 03</td>
-<td align="right">75.84463</td>
-<td align="right">11.619440</td>
-<td align="right">0.3333761</td>
-<td align="right">63.89181</td>
-</tr>
-<tr class="even">
-<td align="left">Period 03</td>
-<td align="right">109.67567</td>
-<td align="right">11.433816</td>
-<td align="right">0.2369604</td>
-<td align="right">98.00489</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 03</td>
-<td align="right">66.93831</td>
-<td align="right">12.903077</td>
-<td align="right">0.3864608</td>
-<td align="right">53.64878</td>
-</tr>
-<tr class="even">
-<td align="left">Period 03</td>
-<td align="right">69.56747</td>
-<td align="right">11.542042</td>
-<td align="right">0.2475798</td>
-<td align="right">57.77785</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 03</td>
-<td align="right">79.48787</td>
-<td align="right">8.676737</td>
-<td align="right">0.4236649</td>
-<td align="right">70.38747</td>
-</tr>
-<tr class="even">
-<td align="left">Period 03</td>
-<td align="right">80.02933</td>
-<td align="right">9.973588</td>
-<td align="right">0.3175392</td>
-<td align="right">69.73820</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 04</td>
-<td align="right">84.81178</td>
-<td align="right">9.458643</td>
-<td align="right">0.4196921</td>
-<td align="right">74.93344</td>
-</tr>
-<tr class="even">
-<td align="left">Period 04</td>
-<td align="right">83.96631</td>
-<td align="right">10.040531</td>
-<td align="right">0.4213461</td>
-<td align="right">73.50443</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 04</td>
-<td align="right">92.32329</td>
-<td align="right">9.345562</td>
-<td align="right">0.5327983</td>
-<td align="right">82.44493</td>
-</tr>
-<tr class="even">
-<td align="left">Period 04</td>
-<td align="right">76.86294</td>
-<td align="right">10.630862</td>
-<td align="right">0.2750574</td>
-<td align="right">65.95702</td>
-</tr>
-<tr class="odd">
-<td align="left">Period 04</td>
-<td align="right">87.49674</td>
-<td align="right">8.733463</td>
-<td align="right">0.3571990</td>
-<td align="right">78.40608</td>
-</tr>
-<tr class="even">
-<td align="left">Period 04</td>
-<td align="right">71.67374</td>
-<td align="right">9.935438</td>
-<td align="right">0.3588321</td>
-<td align="right">61.37947</td>
-</tr>
-</tbody>
-</table>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-ac96cb3ee4656e2e9ec3" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-ac96cb3ee4656e2e9ec3">{"x":{"filter":"none","vertical":false,"data":[["Period 01","Period 01","Period 01","Period 01","Period 01","Period 01","Period 02","Period 02","Period 02","Period 02","Period 02","Period 02","Period 03","Period 03","Period 03","Period 03","Period 03","Period 03","Period 04","Period 04","Period 04","Period 04","Period 04","Period 04"],[94.2337,71.2808,67.53879999999999,77.51439999999999,73.38930000000001,80.7701,80.1332,81.6279,84.0303,78.066,84.68819999999999,94.1537,75.8446,109.676,66.9383,69.5675,79.4879,80.02930000000001,84.81180000000001,83.9663,92.3233,76.8629,87.4967,71.6737],[10.7164,9.58178,8.78675,9.368040000000001,9.78585,10.2465,10.6261,9.33042,10.07,10.3762,11.4269,12.3885,11.6194,11.4338,12.9031,11.542,8.676740000000001,9.97359,9.458640000000001,10.0405,9.345560000000001,10.6309,8.733459999999999,9.93544],[0.435179,0.405646,0.359011,0.277528,0.51281,0.45228,0.50418,0.303433,0.211249,0.392981,0.366146,0.500424,0.333376,0.23696,0.386461,0.24758,0.423665,0.317539,0.419692,0.421346,0.532798,0.275057,0.357199,0.358832],[83.0821,61.2933,58.393,67.86879999999999,63.0906,70.0712,69.0029,71.9941,73.749,67.2968,72.8951,81.26479999999999,63.8918,98.00490000000001,53.6488,57.7778,70.3875,69.73820000000001,74.93340000000001,73.5044,82.4449,65.95699999999999,78.4061,61.3795]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>period<\/th>\n      <th>baseline_total<\/th>\n      <th>project_total<\/th>\n      <th>leakage<\/th>\n      <th>reductions<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"dom":"tp","scrollX":true,"columnDefs":[{"className":"dt-right","targets":[1,2,3,4]},{"name":"period","targets":0},{"name":"baseline_total","targets":1},{"name":"project_total","targets":2},{"name":"leakage","targets":3},{"name":"reductions","targets":4}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 <div class="section level2">
 <h2 id="monitoring-period-aggregation">Monitoring Period Aggregation<a class="anchor" aria-label="anchor" href="#monitoring-period-aggregation"></a>
 </h2>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">period_summary</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0012/man/acm0012_meta.html" class="external-link">aggregate_monitoring_periods</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">period_summary</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">period_summary</span></span></code></pre></div>
 <table class="table">
 <colgroup>
 <col width="1%">
@@ -568,107 +400,107 @@ helpers.</p>
 <tbody>
 <tr class="odd">
 <td align="left">Period 01</td>
-<td align="right">518.8734</td>
-<td align="right">0.7921904</td>
-<td align="right">800.6223</td>
+<td align="right">518.873</td>
+<td align="right">0.792190</td>
+<td align="right">800.622</td>
 <td align="right">0.0567299</td>
-<td align="right">8.352029</td>
-<td align="right">38.91155</td>
-<td align="right">0.7582429</td>
-<td align="right">0.4123628</td>
-<td align="right">55.74853</td>
-<td align="right">296.1940</td>
+<td align="right">8.35203</td>
+<td align="right">38.9115</td>
+<td align="right">0.758243</td>
+<td align="right">0.412363</td>
+<td align="right">55.7485</td>
+<td align="right">296.194</td>
 <td align="right">0.000716</td>
 <td align="right">28</td>
-<td align="right">29.26087</td>
+<td align="right">29.2609</td>
 <td align="right">0.0837362</td>
-<td align="right">410.9331</td>
-<td align="right">45.44183</td>
-<td align="right">464.7270</td>
-<td align="right">29.53731</td>
-<td align="right">23.00994</td>
-<td align="right">5.938098</td>
-<td align="right">58.48534</td>
-<td align="right">2.442454</td>
-<td align="right">403.7992</td>
+<td align="right">410.933</td>
+<td align="right">45.4418</td>
+<td align="right">464.727</td>
+<td align="right">29.5373</td>
+<td align="right">23.0099</td>
+<td align="right">5.93810</td>
+<td align="right">58.4853</td>
+<td align="right">2.44245</td>
+<td align="right">403.799</td>
 </tr>
 <tr class="even">
 <td align="left">Period 02</td>
-<td align="right">540.9536</td>
-<td align="right">0.8247355</td>
-<td align="right">865.9535</td>
+<td align="right">540.954</td>
+<td align="right">0.824735</td>
+<td align="right">865.953</td>
 <td align="right">0.0548149</td>
-<td align="right">9.933872</td>
-<td align="right">42.39243</td>
-<td align="right">0.7492832</td>
-<td align="right">0.4750770</td>
-<td align="right">56.25692</td>
-<td align="right">282.1662</td>
+<td align="right">9.93387</td>
+<td align="right">42.3924</td>
+<td align="right">0.749283</td>
+<td align="right">0.475077</td>
+<td align="right">56.2569</td>
+<td align="right">282.166</td>
 <td align="right">0.000716</td>
 <td align="right">28</td>
-<td align="right">29.56051</td>
+<td align="right">29.5605</td>
 <td align="right">0.0763111</td>
-<td align="right">445.3426</td>
-<td align="right">47.42280</td>
-<td align="right">502.6993</td>
-<td align="right">31.72807</td>
-<td align="right">26.83329</td>
-<td align="right">5.656867</td>
-<td align="right">64.21822</td>
-<td align="right">2.278413</td>
-<td align="right">436.2027</td>
+<td align="right">445.343</td>
+<td align="right">47.4228</td>
+<td align="right">502.699</td>
+<td align="right">31.7281</td>
+<td align="right">26.8333</td>
+<td align="right">5.65687</td>
+<td align="right">64.2182</td>
+<td align="right">2.27841</td>
+<td align="right">436.203</td>
 </tr>
 <tr class="odd">
 <td align="left">Period 03</td>
-<td align="right">528.5985</td>
-<td align="right">0.8054665</td>
-<td align="right">851.0410</td>
+<td align="right">528.599</td>
+<td align="right">0.805467</td>
+<td align="right">851.041</td>
 <td align="right">0.0532733</td>
-<td align="right">8.629572</td>
-<td align="right">42.56785</td>
-<td align="right">0.7613098</td>
-<td align="right">0.4919645</td>
-<td align="right">55.97021</td>
-<td align="right">303.1591</td>
+<td align="right">8.62957</td>
+<td align="right">42.5679</td>
+<td align="right">0.761310</td>
+<td align="right">0.491964</td>
+<td align="right">55.9702</td>
+<td align="right">303.159</td>
 <td align="right">0.000716</td>
 <td align="right">28</td>
-<td align="right">24.56835</td>
+<td align="right">24.5684</td>
 <td align="right">0.0785636</td>
-<td align="right">427.5125</td>
-<td align="right">45.40118</td>
-<td align="right">481.5433</td>
-<td align="right">32.45133</td>
-<td align="right">27.61963</td>
-<td align="right">6.077733</td>
-<td align="right">66.14870</td>
-<td align="right">1.945581</td>
-<td align="right">413.4490</td>
+<td align="right">427.513</td>
+<td align="right">45.4012</td>
+<td align="right">481.543</td>
+<td align="right">32.4513</td>
+<td align="right">27.6196</td>
+<td align="right">6.07773</td>
+<td align="right">66.1487</td>
+<td align="right">1.94558</td>
+<td align="right">413.449</td>
 </tr>
 <tr class="even">
 <td align="left">Period 04</td>
-<td align="right">531.0028</td>
-<td align="right">0.8389882</td>
-<td align="right">780.6335</td>
+<td align="right">531.003</td>
+<td align="right">0.838988</td>
+<td align="right">780.634</td>
 <td align="right">0.0544809</td>
-<td align="right">9.181484</td>
-<td align="right">37.70802</td>
-<td align="right">0.7507120</td>
-<td align="right">0.4377600</td>
-<td align="right">56.04471</td>
-<td align="right">264.0432</td>
+<td align="right">9.18148</td>
+<td align="right">37.7080</td>
+<td align="right">0.750712</td>
+<td align="right">0.437760</td>
+<td align="right">56.0447</td>
+<td align="right">264.043</td>
 <td align="right">0.000716</td>
 <td align="right">28</td>
-<td align="right">29.61931</td>
+<td align="right">29.6193</td>
 <td align="right">0.0800724</td>
-<td align="right">445.1943</td>
-<td align="right">42.75898</td>
-<td align="right">497.1348</td>
-<td align="right">28.30776</td>
-<td align="right">24.54320</td>
-<td align="right">5.293538</td>
-<td align="right">58.14450</td>
-<td align="right">2.364925</td>
-<td align="right">436.6254</td>
+<td align="right">445.194</td>
+<td align="right">42.7590</td>
+<td align="right">497.135</td>
+<td align="right">28.3078</td>
+<td align="right">24.5432</td>
+<td align="right">5.29354</td>
+<td align="right">58.1445</td>
+<td align="right">2.36493</td>
+<td align="right">436.625</td>
 </tr>
 </tbody>
 </table>
@@ -677,13 +509,33 @@ helpers.</p>
 <h2 id="meta-function">Meta-Function<a class="anchor" aria-label="anchor" href="#meta-function"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0012/man/acm0012_meta.html" class="external-link">estimate_emission_reductions_acm0012</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 6</span></span></span>
-<span><span class="co">#&gt;   total_electricity_export_mwh total_thermal_export_gj total_baseline_emissions</span></span>
-<span><span class="co">#&gt;                          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>                        <span style="text-decoration: underline;">2</span>119.                   <span style="text-decoration: underline;">3</span>298.                    <span style="text-decoration: underline;">1</span>946.</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 3 more variables: total_project_emissions &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   total_leakage_emissions &lt;dbl&gt;, total_emission_reductions &lt;dbl&gt;</span></span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/pkg/cdmAcm0012/man/acm0012_meta.html" class="external-link">estimate_emission_reductions_acm0012</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="19%">
+<col width="15%">
+<col width="16%">
+<col width="15%">
+<col width="15%">
+<col width="17%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">total_electricity_export_mwh</th>
+<th align="right">total_thermal_export_gj</th>
+<th align="right">total_baseline_emissions</th>
+<th align="right">total_project_emissions</th>
+<th align="right">total_leakage_emissions</th>
+<th align="right">total_emission_reductions</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="right">2119.43</td>
+<td align="right">3298.25</td>
+<td align="right">1946.1</td>
+<td align="right">246.997</td>
+<td align="right">9.03137</td>
+<td align="right">1690.08</td>
+</tr></tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>

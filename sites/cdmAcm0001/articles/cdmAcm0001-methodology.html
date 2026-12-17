@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAcm0001-fluree.html">ACM0001 from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAcm0001-methodology.html">ACM0001 Landfill Gas Methodology</a>
     </li>
   </ul>
@@ -394,14 +400,39 @@ sites. This vignette walks through the core workflow implemented in
 <h2 id="meta-function">Meta-Function<a class="anchor" aria-label="anchor" href="#meta-function"></a>
 </h2>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_emission_reductions_acm0001.html">estimate_emission_reductions_acm0001</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 1 × 8</span></span></span>
-<span><span class="co">#&gt;   total_methane_generation_m3 total_methane_captured_m3 total_baseline_emissions</span></span>
-<span><span class="co">#&gt;                         <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span>                      <span style="text-decoration: underline;">18</span>298.                     <span style="text-decoration: underline;">4</span>807.                     341.</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 5 more variables: total_project_emissions &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   total_leakage_emissions &lt;dbl&gt;, total_methane_destroyed_t &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   total_methane_destroyed_co2e &lt;dbl&gt;, total_emission_reductions &lt;dbl&gt;</span></span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_emission_reductions_acm0001.html">estimate_emission_reductions_acm0001</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="13%">
+<col width="12%">
+<col width="12%">
+<col width="11%">
+<col width="11%">
+<col width="12%">
+<col width="13%">
+<col width="12%">
+</colgroup>
+<thead><tr class="header">
+<th align="right">total_methane_generation_m3</th>
+<th align="right">total_methane_captured_m3</th>
+<th align="right">total_baseline_emissions</th>
+<th align="right">total_project_emissions</th>
+<th align="right">total_leakage_emissions</th>
+<th align="right">total_methane_destroyed_t</th>
+<th align="right">total_methane_destroyed_co2e</th>
+<th align="right">total_emission_reductions</th>
+</tr></thead>
+<tbody><tr class="odd">
+<td align="right">18297.6</td>
+<td align="right">4807.04</td>
+<td align="right">341.422</td>
+<td align="right">66.7303</td>
+<td align="right">3.10537</td>
+<td align="right">3.1406</td>
+<td align="right">87.9368</td>
+<td align="right">271.587</td>
+</tr></tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>

@@ -1,6 +1,7 @@
 <urlset xmlns = 'http://www.sitemaps.org/schemas/sitemap/0.9'>
 <url><loc>/404.html</loc></url>
 <url><loc>/LICENSE-text.html</loc></url>
+<url><loc>/articles/cdmAmsIe-fluree.html</loc></url>
 <url><loc>/articles/cdmAmsIe-methodology.html</loc></url>
 <url><loc>/articles/index.html</loc></url>
 <url><loc>/authors.html</loc></url>
@@ -23,5 +24,6 @@
 <url><loc>/reference/read_ams_ie_technology_shapes.html</loc></url>
 <url><loc>/reference/reexports.html</loc></url>
 <url><loc>/reference/simulate_ams_ie_dataset.html</loc></url>
+<url><loc>/reference/variable_registry_ams_ie.html</loc></url>
 </urlset>
 

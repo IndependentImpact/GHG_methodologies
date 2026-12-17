@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIIIa-fluree.html">AMS-III.A from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIIIa-methodology.html">Implementing AMS-III.A with cdmAmsIIIa</a>
     </li>
   </ul>
@@ -104,43 +110,95 @@ monitoring spans at least three periods per management unit.</p>
 <span>  legume_area_col <span class="op">=</span> <span class="st">"legume_area_ha"</span>,</span>
 <span>  total_area_col <span class="op">=</span> <span class="st">"total_area_ha"</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"farm_id"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
-<span><span class="co">#&gt;   farm_id legume_share legume_share_applicable</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01        0.599 TRUE                   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02        0.524 TRUE                   </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03        0.517 TRUE</span></span>
-<span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">legume_share</th>
+<th align="left">legume_share_applicable</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">0.598533</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">0.523541</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">0.516536</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/cdmAmsIIIa/man/applicability_iiia.html" class="external-link">check_applicability_inoculant_registration_iiia</a></span><span class="op">(</span></span>
 <span>  <span class="va">monitoring</span>,</span>
 <span>  registration_col <span class="op">=</span> <span class="st">"inoculant_registered"</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"farm_id"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">#&gt;   farm_id inoculant_registration_applicable</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01 FALSE                            </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02 TRUE                             </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03 TRUE</span></span>
-<span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="left">inoculant_registration_applicable</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="left">FALSE</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span></span>
 <span><span class="fu"><a href="https://rdrr.io/pkg/cdmAmsIIIa/man/applicability_iiia.html" class="external-link">check_applicability_monitoring_practices_iiia</a></span><span class="op">(</span></span>
 <span>  <span class="va">monitoring</span>,</span>
 <span>  monitoring_unit_cols <span class="op">=</span> <span class="st">"farm_id"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 3</span></span></span>
-<span><span class="co">#&gt;   farm_id monitoring_periods_observed monitoring_practices_applicable</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                         <span style="color: #949494; font-style: italic;">&lt;int&gt;</span> <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                          </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                           3 TRUE                           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                           3 TRUE                           </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                           3 TRUE</span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">monitoring_periods_observed</th>
+<th align="left">monitoring_practices_applicable</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">3</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">3</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">3</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="simulated-dataset">Simulated Dataset<a class="anchor" aria-label="anchor" href="#simulated-dataset"></a>
 </h2>
 <p>The package provides a simulation utility to prototype workflows and
 tests.</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">monitoring</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">select</span><span class="op">(</span><span class="va">farm_id</span>, <span class="va">monitoring_period</span>, <span class="va">baseline_synthetic_n_kg</span>, <span class="va">project_synthetic_n_kg</span>, <span class="va">inoculant_rate_kg_per_ha</span>, <span class="va">legume_area_ha</span>, <span class="va">leakage_emissions_tco2e</span><span class="op">)</span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu">quiet_kable</span><span class="op">(</span><span class="op">)</span></span></code></pre></div>
@@ -253,7 +311,7 @@ tests.</p>
 </h2>
 <p>We first compute baseline fertilizer emissions, then project-period
 residual fertilizer and inoculant emissions, and finally leakage.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">baseline</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/pkg/cdmAmsIIIa/man/calculate_baseline_fertilizer_emissions_iiia.html" class="external-link">calculate_baseline_fertilizer_emissions_iiia</a></span><span class="op">(</span></span>
 <span>  <span class="va">monitoring</span>,</span>
 <span>  fertilizer_use_col <span class="op">=</span> <span class="st">"baseline_synthetic_n_kg"</span>,</span>
@@ -284,41 +342,100 @@ residual fertilizer and inoculant emissions, and finally leakage.</p>
 <span>  leakage_col <span class="op">=</span> <span class="st">"leakage_emissions_tco2e"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">baseline</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">#&gt;   farm_id baseline_emissions_tco2e</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                     4.12</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                     4.34</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                     3.57</span></span>
-<span><span class="va">project_fertilizer</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">#&gt;   farm_id project_fertilizer_emissions_tco2e</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                                <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                               1.06</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                               1.12</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                               1.03</span></span>
-<span><span class="va">project_inoculant</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">#&gt;   farm_id project_inoculant_emissions_tco2e</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                               <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                            0.055<span style="text-decoration: underline;">2</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                            0.059<span style="text-decoration: underline;">4</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                            0.052<span style="text-decoration: underline;">6</span></span></span>
-<span><span class="va">leakage</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 2</span></span></span>
-<span><span class="co">#&gt;   farm_id leakage_emissions_tco2e</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                   0.760</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                   0.797</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                   0.733</span></span></code></pre></div>
+<span><span class="va">baseline</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">baseline_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">4.11836</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">4.34387</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">3.57405</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">project_fertilizer</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">project_fertilizer_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">1.06469</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">1.11650</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">1.02639</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">project_inoculant</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">project_inoculant_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">0.0551598</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">0.0594278</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">0.0525568</td>
+</tr>
+</tbody>
+</table>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">leakage</span></span></code></pre></div>
+<table class="table">
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">leakage_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">0.760492</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">0.797497</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">0.733139</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="monitoring-period-aggregation">Monitoring Period Aggregation<a class="anchor" aria-label="anchor" href="#monitoring-period-aggregation"></a>
 </h2>
 <p>Aggregate the simulated data to farm-level totals before computing
 emission reductions.</p>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">period_results</span> <span class="op">&lt;-</span> <span class="va">monitoring</span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu">mutate</span><span class="op">(</span></span>
 <span>    baseline_emissions_tco2e <span class="op">=</span> <span class="va">baseline_synthetic_n_kg</span> <span class="op">*</span> <span class="op">(</span><span class="va">baseline_production_ef_tco2_per_kg</span> <span class="op">+</span> <span class="va">baseline_field_ef_tco2_per_kg</span><span class="op">)</span>,</span>
@@ -330,44 +447,114 @@ emission reductions.</p>
 <span>  <span class="va">period_results</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"farm_id"</span>,</span>
 <span>  monitoring_col <span class="op">=</span> <span class="st">"monitoring_period"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 5</span></span></span>
-<span><span class="co">#&gt;   farm_id monitoring_periods baseline_emissions_tco2e project_fertilizer_emiss…¹</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                  3                     4.12                       1.06</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                  3                     4.34                       1.12</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                  3                     3.57                       1.03</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated name: ¹​project_fertilizer_emissions_tco2e</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: project_inoculant_emissions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="6%">
+<col width="15%">
+<col width="20%">
+<col width="28%">
+<col width="28%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">monitoring_periods</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_fertilizer_emissions_tco2e</th>
+<th align="right">project_inoculant_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">3</td>
+<td align="right">4.11836</td>
+<td align="right">1.06469</td>
+<td align="right">0.0551598</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">3</td>
+<td align="right">4.34387</td>
+<td align="right">1.11650</td>
+<td align="right">0.0594278</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">3</td>
+<td align="right">3.57405</td>
+<td align="right">1.02639</td>
+<td align="right">0.0525568</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="meta-function">Meta-Function<a class="anchor" aria-label="anchor" href="#meta-function"></a>
 </h2>
 <p>The meta helper orchestrates the workflow and outputs tidy emission
 reductions.</p>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/estimate_emission_reductions_ams_iiia.html">estimate_emission_reductions_ams_iiia</a></span><span class="op">(</span></span>
 <span>  baseline_data <span class="op">=</span> <span class="va">monitoring</span>,</span>
 <span>  project_data <span class="op">=</span> <span class="va">monitoring</span>,</span>
 <span>  leakage_data <span class="op">=</span> <span class="va">monitoring</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"farm_id"</span>,</span>
 <span>  leakage_col <span class="op">=</span> <span class="st">"leakage_emissions_tco2e"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 3 × 7</span></span></span>
-<span><span class="co">#&gt;   farm_id baseline_emissions_tco2e project_fertilizer_e…¹ project_inoculant_em…²</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> farm_01                     4.12                   1.06                 0.055<span style="text-decoration: underline;">2</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> farm_02                     4.34                   1.12                 0.059<span style="text-decoration: underline;">4</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">3</span> farm_03                     3.57                   1.03                 0.052<span style="text-decoration: underline;">6</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​project_fertilizer_emissions_tco2e,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   ²​project_inoculant_emissions_tco2e</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 3 more variables: leakage_emissions_tco2e &lt;dbl&gt;,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   project_emissions_tco2e &lt;dbl&gt;, emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="4%">
+<col width="14%">
+<col width="19%">
+<col width="19%">
+<col width="13%">
+<col width="13%">
+<col width="14%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">farm_id</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_fertilizer_emissions_tco2e</th>
+<th align="right">project_inoculant_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">emission_reductions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">farm_01</td>
+<td align="right">4.11836</td>
+<td align="right">1.06469</td>
+<td align="right">0.0551598</td>
+<td align="right">0.760492</td>
+<td align="right">1.11985</td>
+<td align="right">2.23802</td>
+</tr>
+<tr class="even">
+<td align="left">farm_02</td>
+<td align="right">4.34387</td>
+<td align="right">1.11650</td>
+<td align="right">0.0594278</td>
+<td align="right">0.797497</td>
+<td align="right">1.17592</td>
+<td align="right">2.37045</td>
+</tr>
+<tr class="odd">
+<td align="left">farm_03</td>
+<td align="right">3.57405</td>
+<td align="right">1.02639</td>
+<td align="right">0.0525568</td>
+<td align="right">0.733139</td>
+<td align="right">1.07895</td>
+<td align="right">1.76196</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">Function</span>, <span class="op">~</span><span class="va">Signature</span>, <span class="op">~</span><span class="va">Purpose</span>,</span>
 <span>  <span class="st">"check_applicability_legume_share_iiia"</span>, <span class="st">"(data, legume_area_col, total_area_col, min_legume_share, group_cols)"</span>, <span class="st">"Verify legumes dominate the cropping pattern."</span>,</span>
@@ -473,7 +660,7 @@ workflow.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><
 <div class="section level2">
 <h2 id="workflow-overview">Workflow Overview<a class="anchor" aria-label="anchor" href="#workflow-overview"></a>
 </h2>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">workflow</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
 <span>  <span class="op">~</span><span class="va">Step</span>, <span class="op">~</span><span class="va">Description</span>,</span>
 <span>  <span class="st">"1"</span>, <span class="st">"Assess applicability using legume share, inoculant registration, and monitoring checks."</span>,</span>

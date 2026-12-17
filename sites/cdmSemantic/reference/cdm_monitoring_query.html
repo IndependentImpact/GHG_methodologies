@@ -26,6 +26,9 @@ calculate_*() functions expect."><!-- mathjax --><script src="https://cdnjs.clou
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"></ul></div><!--/.nav-collapse -->
@@ -50,7 +53,7 @@ monitoring plan would carry: it yields the columns the methodology's
     </div>
 
     <div id="ref-usage">
-    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cdm_monitoring_query</span><span class="op">(</span><span class="va">registry</span>, <span class="va">activity_iri</span><span class="op">)</span></span></code></pre></div>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span><span class="fu">cdm_monitoring_query</span><span class="op">(</span><span class="va">registry</span>, <span class="va">activity_iri</span>, table <span class="op">=</span> <span class="cn">NULL</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div id="arguments">
@@ -59,11 +62,18 @@ monitoring plan would carry: it yields the columns the methodology's
 
 <dl><dt id="arg-registry">registry<a class="anchor" aria-label="anchor" href="#arg-registry"></a></dt>
 <dd><p>Variable registry: a data frame with columns <code>r_name</code> and
-<code>ontology_iri</code>, as returned by a package's <code>variable_registry_*()</code>.</p></dd>
+<code>ontology_iri</code>, and optionally <code>datatype</code>, as returned by a package's
+<code>variable_registry_*()</code>.</p></dd>
 
 
 <dt id="arg-activity-iri">activity_iri<a class="anchor" aria-label="anchor" href="#arg-activity-iri"></a></dt>
 <dd><p>IRI of the project activity the records belong to.</p></dd>
+
+
+<dt id="arg-table">table<a class="anchor" aria-label="anchor" href="#arg-table"></a></dt>
+<dd><p>Name of the table the records belong to, for activities whose
+monitoring data comes as several tables (for example <code>"baseline"</code> and
+<code>"project"</code>), or <code>NULL</code> for a single table.</p></dd>
 
 </dl></div>
     <div id="value">
@@ -85,8 +95,8 @@ monitoring plan would carry: it yields the columns the methodology's
 <span class="r-out co"><span class="r-pr">#&gt;</span> SELECT ?record ?period ?v1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> WHERE {</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ?record a &lt;http://independentimpact.org/cdm/MonitoringRecord&gt; ;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;http://independentimpact.org/cdm/ofActivity&gt; &lt;http://example.org/activity/1&gt; ;</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;http://independentimpact.org/cdm/monitoringPeriod&gt; ?period .</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>           &lt;http://independentimpact.org/cdm/ofActivity&gt; &lt;http://example.org/activity/1&gt; .</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>   OPTIONAL { ?record &lt;http://independentimpact.org/cdm/monitoringPeriod&gt; ?period }</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   OPTIONAL { ?record &lt;http://independentimpact.org/methodology/Demo/GenerationMwh&gt; ?v1 }</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> }</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ORDER BY ?record</span>

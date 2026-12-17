@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIIh-fluree.html">AMS-II.H from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIIh-methodology.html">AMS-II.H Methodology Walkthrough</a>
     </li>
   </ul>
@@ -673,23 +679,75 @@ facility_03
 <span>  leakage_data <span class="op">=</span> <span class="va">inputs</span><span class="op">$</span><span class="va">leakage_data</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"facility"</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 3 × 10</span></span></span>
-<span><span class="co">##   facility  baseline_emissions_t…¹ baseline_specific_en…² project_central_emis…³</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> facility…                   291.                   1.19                   193.</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> facility…                   314.                   1.05                   209.</span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> facility…                   370.                   1.10                   257.</span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ abbreviated names: ¹​baseline_emissions_tco2e,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   ²​baseline_specific_energy_gj_per_gj, ³​project_central_emissions_tco2e</span></span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 6 more variables: project_specific_energy_gj_per_gj &lt;dbl&gt;,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   project_auxiliary_emissions_tco2e &lt;dbl&gt;, project_emissions_tco2e &lt;dbl&gt;,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   service_growth &lt;dbl&gt;, leakage_emissions_tco2e &lt;dbl&gt;,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre>
+<table class="table">
+<colgroup>
+<col width="4%">
+<col width="9%">
+<col width="13%">
+<col width="12%">
+<col width="13%">
+<col width="13%">
+<col width="9%">
+<col width="5%">
+<col width="9%">
+<col width="9%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">facility</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">baseline_specific_energy_gj_per_gj</th>
+<th align="right">project_central_emissions_tco2e</th>
+<th align="right">project_specific_energy_gj_per_gj</th>
+<th align="right">project_auxiliary_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">service_growth</th>
+<th align="right">leakage_emissions_tco2e</th>
+<th align="right">emission_reductions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">facility_01</td>
+<td align="right">290.657</td>
+<td align="right">1.18687</td>
+<td align="right">193.245</td>
+<td align="right">0.771468</td>
+<td align="right">82.1148</td>
+<td align="right">275.360</td>
+<td align="right">0.0243952</td>
+<td align="right">5.81314</td>
+<td align="right">9.48405</td>
+</tr>
+<tr class="even">
+<td align="left">facility_02</td>
+<td align="right">314.070</td>
+<td align="right">1.04880</td>
+<td align="right">208.716</td>
+<td align="right">0.681717</td>
+<td align="right">89.3357</td>
+<td align="right">298.052</td>
+<td align="right">0.0276982</td>
+<td align="right">6.28139</td>
+<td align="right">9.73630</td>
+</tr>
+<tr class="odd">
+<td align="left">facility_03</td>
+<td align="right">370.290</td>
+<td align="right">1.09505</td>
+<td align="right">256.593</td>
+<td align="right">0.711784</td>
+<td align="right">133.5460</td>
+<td align="right">390.139</td>
+<td align="right">0.0455871</td>
+<td align="right">7.40579</td>
+<td align="right">-27.25510</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"`calculate_baseline_decentralized_emissions_iih()`"</span>,</span>

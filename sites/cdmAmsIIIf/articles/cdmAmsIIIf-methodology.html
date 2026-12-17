@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIIIf-fluree.html">AMS-III.F from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIIIf-methodology.html">AMS-III.F Composting Workflow</a>
     </li>
   </ul>
@@ -125,14 +131,35 @@ methodology with tidyverse data structures and composable helpers.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">practices</span>, by <span class="op">=</span> <span class="st">"site_id"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">monitoring</span>, by <span class="op">=</span> <span class="st">"site_id"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">applicability</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
-<span><span class="co">#&gt;   site_id feedstock_applicable composting_practices_app…¹ monitoring_framework…²</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>   <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> ST1     TRUE                 FALSE                      TRUE                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> ST2     TRUE                 FALSE                      FALSE                 </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​composting_practices_applicable,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   ²​monitoring_framework_applicable</span></span></span></code></pre></div>
+<span><span class="va">applicability</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="8%">
+<col width="22%">
+<col width="34%">
+<col width="34%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="left">feedstock_applicable</th>
+<th align="left">composting_practices_applicable</th>
+<th align="left">monitoring_framework_applicable</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">ST1</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">ST2</td>
+<td align="left">TRUE</td>
+<td align="left">FALSE</td>
+<td align="left">FALSE</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="run-equation-helpers">Run Equation Helpers<a class="anchor" aria-label="anchor" href="#run-equation-helpers"></a>
@@ -150,13 +177,35 @@ methodology with tidyverse data structures and composable helpers.</p>
 <span><span class="op">)</span></span>
 <span><span class="va">leakage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_leakage_emissions_iiif.html">calculate_leakage_emissions_iiif</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">$</span><span class="va">leakage</span>, group_cols <span class="op">=</span> <span class="st">"site_id"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">bind_cols</a></span><span class="op">(</span><span class="va">baseline</span>, <span class="va">project</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, <span class="va">leakage</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
-<span><span class="co">#&gt;   site_id baseline_emissions_tco2e project_emissions_tc…¹ leakage_emissions_tc…²</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> ST1                        <span style="text-decoration: underline;">2</span>145.                   346.                   9.82</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> ST2                        <span style="text-decoration: underline;">2</span>354.                   409.                  38.2 </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​project_emissions_tco2e, ²​leakage_emissions_tco2e</span></span></span></code></pre></div>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">bind_cols</a></span><span class="op">(</span><span class="va">baseline</span>, <span class="va">project</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, <span class="va">leakage</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="9%">
+<col width="30%">
+<col width="29%">
+<col width="29%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">ST1</td>
+<td align="right">2145.18</td>
+<td align="right">345.536</td>
+<td align="right">9.82441</td>
+</tr>
+<tr class="even">
+<td align="left">ST2</td>
+<td align="right">2354.00</td>
+<td align="right">408.518</td>
+<td align="right">38.16200</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="estimate-emission-reductions">Estimate Emission Reductions<a class="anchor" aria-label="anchor" href="#estimate-emission-reductions"></a>
@@ -171,14 +220,39 @@ methodology with tidyverse data structures and composable helpers.</p>
 <span>  project_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>compost_oxidation_col <span class="op">=</span> <span class="st">"compost_oxidation_fraction"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">reductions</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
-<span><span class="co">#&gt;   site_id baseline_emissions_tco2e project_emissions_tc…¹ leakage_emissions_tc…²</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> ST1                        <span style="text-decoration: underline;">2</span>145.                   346.                   9.82</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> ST2                        <span style="text-decoration: underline;">2</span>354.                   409.                  38.2 </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​project_emissions_tco2e, ²​leakage_emissions_tco2e</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: net_emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="va">reductions</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="7%">
+<col width="22%">
+<col width="21%">
+<col width="21%">
+<col width="27%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+<th align="right">net_emission_reductions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">ST1</td>
+<td align="right">2145.18</td>
+<td align="right">345.536</td>
+<td align="right">9.82441</td>
+<td align="right">1789.82</td>
+</tr>
+<tr class="even">
+<td align="left">ST2</td>
+<td align="right">2354.00</td>
+<td align="right">408.518</td>
+<td align="right">38.16200</td>
+<td align="right">1907.32</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="aggregate-monitoring-periods">Aggregate Monitoring Periods<a class="anchor" aria-label="anchor" href="#aggregate-monitoring-periods"></a>
@@ -208,13 +282,39 @@ methodology with tidyverse data structures and composable helpers.</p>
 <span>  <span class="va">period_results</span>,</span>
 <span>  group_cols <span class="op">=</span> <span class="st">"site_id"</span>,</span>
 <span>  monitoring_col <span class="op">=</span> <span class="st">"monitoring_period"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
-<span><span class="co">#&gt;   site_id monitoring_periods baseline_emissions_tco2e project_emissions_tco2e</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> ST1                      2                    <span style="text-decoration: underline;">2</span>145.                    346.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> ST2                      2                    <span style="text-decoration: underline;">2</span>354.                    409.</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: leakage_emissions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="8%">
+<col width="19%">
+<col width="25%">
+<col width="24%">
+<col width="24%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">site_id</th>
+<th align="right">monitoring_periods</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">ST1</td>
+<td align="right">2</td>
+<td align="right">2145.18</td>
+<td align="right">345.536</td>
+<td align="right">9.82441</td>
+</tr>
+<tr class="even">
+<td align="left">ST2</td>
+<td align="right">2</td>
+<td align="right">2354.00</td>
+<td align="right">408.518</td>
+<td align="right">38.16200</td>
+</tr>
+</tbody>
+</table>
 <p>The helpers and workflow wrapper simplify reproducing AMS-III.F
 calculations with tidy inputs while providing traceable applicability
 evidence.</p>

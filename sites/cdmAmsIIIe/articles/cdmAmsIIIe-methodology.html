@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIIIe-fluree.html">AMS-III.E from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIIIe-methodology.html">AMS-III.E Biomass Treatment Workflow</a>
     </li>
   </ul>
@@ -126,14 +132,35 @@ with tidyverse data structures and composable helpers.</p>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">control</span>, by <span class="op">=</span> <span class="st">"plant_id"</span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
 <span>  <span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate-joins.html" class="external-link">left_join</a></span><span class="op">(</span><span class="va">monitoring</span>, by <span class="op">=</span> <span class="st">"plant_id"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">applicability</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
-<span><span class="co">#&gt;   plant_id feedstock_applicable biomass_control_applica…¹ monitoring_practices…²</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>    <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                     <span style="color: #949494; font-style: italic;">&lt;lgl&gt;</span>                 </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> PL1      TRUE                 TRUE                      TRUE                  </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> PL2      TRUE                 TRUE                      TRUE                  </span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​biomass_control_applicable,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   ²​monitoring_practices_applicable</span></span></span></code></pre></div>
+<span><span class="va">applicability</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="10%">
+<col width="23%">
+<col width="30%">
+<col width="35%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">plant_id</th>
+<th align="left">feedstock_applicable</th>
+<th align="left">biomass_control_applicable</th>
+<th align="left">monitoring_practices_applicable</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">PL1</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+<tr class="even">
+<td align="left">PL2</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+<td align="left">TRUE</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="run-equation-helpers">Run Equation Helpers<a class="anchor" aria-label="anchor" href="#run-equation-helpers"></a>
@@ -143,14 +170,35 @@ with tidyverse data structures and composable helpers.</p>
 <span><span class="va">project</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_project_emissions_iiie.html">calculate_project_emissions_iiie</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">$</span><span class="va">project</span>, group_cols <span class="op">=</span> <span class="st">"plant_id"</span><span class="op">)</span></span>
 <span><span class="va">leakage</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/calculate_leakage_emissions_iiie.html">calculate_leakage_emissions_iiie</a></span><span class="op">(</span><span class="va">simulated</span><span class="op">$</span><span class="va">leakage</span>, group_cols <span class="op">=</span> <span class="st">"plant_id"</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">bind_cols</a></span><span class="op">(</span><span class="va">baseline</span>, <span class="va">project</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, <span class="va">leakage</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 4</span></span></span>
-<span><span class="co">#&gt;   plant_id baseline_emissions_tc…¹ project_emissions_tc…² leakage_emissions_tc…³</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> PL1                        <span style="text-decoration: underline;">1</span>683.                   208.                  116. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> PL2                        <span style="text-decoration: underline;">2</span>027.                   326.                   66.1</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​baseline_emissions_tco2e, ²​project_emissions_tco2e,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   ³​leakage_emissions_tco2e</span></span></span></code></pre></div>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/bind_cols.html" class="external-link">bind_cols</a></span><span class="op">(</span><span class="va">baseline</span>, <span class="va">project</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span>, <span class="va">leakage</span><span class="op">[</span><span class="op">-</span><span class="fl">1</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="10%">
+<col width="30%">
+<col width="29%">
+<col width="29%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">plant_id</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">PL1</td>
+<td align="right">1683.19</td>
+<td align="right">207.935</td>
+<td align="right">115.8160</td>
+</tr>
+<tr class="even">
+<td align="left">PL2</td>
+<td align="right">2026.72</td>
+<td align="right">325.806</td>
+<td align="right">66.0552</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="estimate-emission-reductions">Estimate Emission Reductions<a class="anchor" aria-label="anchor" href="#estimate-emission-reductions"></a>
@@ -163,15 +211,39 @@ with tidyverse data structures and composable helpers.</p>
 <span>  group_cols <span class="op">=</span> <span class="st">"plant_id"</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">reductions</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
-<span><span class="co">#&gt;   plant_id baseline_emissions_tc…¹ project_emissions_tc…² leakage_emissions_tc…³</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                      <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> PL1                        <span style="text-decoration: underline;">1</span>683.                   208.                  116. </span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> PL2                        <span style="text-decoration: underline;">2</span>027.                   326.                   66.1</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ abbreviated names: ¹​baseline_emissions_tco2e, ²​project_emissions_tco2e,</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;">#   ³​leakage_emissions_tco2e</span></span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: net_emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="va">reductions</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="8%">
+<col width="22%">
+<col width="21%">
+<col width="21%">
+<col width="26%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">plant_id</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+<th align="right">net_emission_reductions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">PL1</td>
+<td align="right">1683.19</td>
+<td align="right">207.935</td>
+<td align="right">115.8160</td>
+<td align="right">1359.44</td>
+</tr>
+<tr class="even">
+<td align="left">PL2</td>
+<td align="right">2026.72</td>
+<td align="right">325.806</td>
+<td align="right">66.0552</td>
+<td align="right">1634.86</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="aggregate-monitoring-periods">Aggregate Monitoring Periods<a class="anchor" aria-label="anchor" href="#aggregate-monitoring-periods"></a>
@@ -190,13 +262,39 @@ with tidyverse data structures and composable helpers.</p>
 <span>    <span class="op">)</span><span class="op">$</span><span class="va">leakage_emissions_tco2e</span> <span class="op">/</span> <span class="fu"><a href="https://dplyr.tidyverse.org/reference/context.html" class="external-link">n</a></span><span class="op">(</span><span class="op">)</span></span>
 <span>  <span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="../reference/aggregate_monitoring_periods_iiie.html">aggregate_monitoring_periods_iiie</a></span><span class="op">(</span><span class="va">period_results</span>, group_cols <span class="op">=</span> <span class="st">"plant_id"</span>, monitoring_col <span class="op">=</span> <span class="st">"period"</span><span class="op">)</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># A tibble: 2 × 5</span></span></span>
-<span><span class="co">#&gt;   plant_id monitoring_periods baseline_emissions_tco2e project_emissions_tco2e</span></span>
-<span><span class="co">#&gt;   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                 <span style="color: #949494; font-style: italic;">&lt;int&gt;</span>                    <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                   <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">1</span> PL1                       2                    <span style="text-decoration: underline;">1</span>855.                    267.</span></span>
-<span><span class="co">#&gt; <span style="color: #BCBCBC;">2</span> PL2                       2                    <span style="text-decoration: underline;">1</span>855.                    267.</span></span>
-<span><span class="co">#&gt; <span style="color: #949494;"># ℹ 1 more variable: leakage_emissions_tco2e &lt;dbl&gt;</span></span></span></code></pre></div>
+<span><span class="fu"><a href="../reference/aggregate_monitoring_periods_iiie.html">aggregate_monitoring_periods_iiie</a></span><span class="op">(</span><span class="va">period_results</span>, group_cols <span class="op">=</span> <span class="st">"plant_id"</span>, monitoring_col <span class="op">=</span> <span class="st">"period"</span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<colgroup>
+<col width="8%">
+<col width="18%">
+<col width="24%">
+<col width="23%">
+<col width="23%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">plant_id</th>
+<th align="right">monitoring_periods</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">leakage_emissions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">PL1</td>
+<td align="right">2</td>
+<td align="right">1854.95</td>
+<td align="right">266.871</td>
+<td align="right">90.9358</td>
+</tr>
+<tr class="even">
+<td align="left">PL2</td>
+<td align="right">2</td>
+<td align="right">1854.95</td>
+<td align="right">266.871</td>
+<td align="right">90.9358</td>
+</tr>
+</tbody>
+</table>
 <p>The helpers and workflow wrapper simplify reproducing AMS-III.E
 calculations with tidy inputs while providing traceable applicability
 evidence.</p>

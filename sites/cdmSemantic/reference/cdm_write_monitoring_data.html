@@ -26,6 +26,9 @@ direct insert."><!-- mathjax --><script src="https://cdnjs.cloudflare.com/ajax/l
 
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav"><li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
       </ul><ul class="nav navbar-nav navbar-right"></ul></div><!--/.nav-collapse -->
@@ -55,7 +58,8 @@ direct insert.</p>
 <span>  <span class="va">registry</span>,</span>
 <span>  <span class="va">activity_iri</span>,</span>
 <span>  <span class="va">fluree_conn</span>,</span>
-<span>  period_col <span class="op">=</span> <span class="st">"period"</span></span>
+<span>  period_col <span class="op">=</span> <span class="st">"period"</span>,</span>
+<span>  table <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -69,7 +73,8 @@ direct insert.</p>
 
 <dt id="arg-registry">registry<a class="anchor" aria-label="anchor" href="#arg-registry"></a></dt>
 <dd><p>Variable registry: a data frame with columns <code>r_name</code> and
-<code>ontology_iri</code>, as returned by a package's <code>variable_registry_*()</code>.</p></dd>
+<code>ontology_iri</code>, and optionally <code>datatype</code>, as returned by a package's
+<code>variable_registry_*()</code>.</p></dd>
 
 
 <dt id="arg-activity-iri">activity_iri<a class="anchor" aria-label="anchor" href="#arg-activity-iri"></a></dt>
@@ -81,7 +86,15 @@ direct insert.</p>
 
 
 <dt id="arg-period-col">period_col<a class="anchor" aria-label="anchor" href="#arg-period-col"></a></dt>
-<dd><p>Name of the column holding the monitoring period label.</p></dd>
+<dd><p>Name of the column holding the monitoring period label,
+written under <code>cdm:monitoringPeriod</code>, or <code>NULL</code> when the data has no such
+label or carries its period in registry variables.</p></dd>
+
+
+<dt id="arg-table">table<a class="anchor" aria-label="anchor" href="#arg-table"></a></dt>
+<dd><p>Name of the table the records belong to, for activities whose
+monitoring data comes as several tables (for example <code>"baseline"</code> and
+<code>"project"</code>), or <code>NULL</code> for a single table.</p></dd>
 
 </dl></div>
     <div id="value">
@@ -103,8 +116,8 @@ activity.</p>
     <div id="ref-examples">
     <h2>Examples</h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="kw">if</span> <span class="op">(</span><span class="cn">FALSE</span><span class="op">)</span> <span class="op">{</span> <span class="co"># \dontrun{</span></span></span>
-<span class="r-in"><span><span class="va">fluree</span> <span class="op">&lt;-</span> <span class="fu">novaRush</span><span class="fu">::</span><span class="va">FlureeInstance</span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span></span>
-<span class="r-in"><span>  <span class="fu">novaRush</span><span class="fu">::</span><span class="fu">setConfig</span><span class="op">(</span>baseUrl <span class="op">=</span> <span class="st">"http://127.0.0.1:8095"</span>,</span></span>
+<span class="r-in"><span><span class="va">fluree</span> <span class="op">&lt;-</span> <span class="fu">novaRush</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/novaRush/man/FlureeInstance.html" class="external-link">FlureeInstance</a></span><span class="op">$</span><span class="fu">new</span><span class="op">(</span></span></span>
+<span class="r-in"><span>  <span class="fu">novaRush</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/novaRush/man/setConfig.html" class="external-link">setConfig</a></span><span class="op">(</span>baseUrl <span class="op">=</span> <span class="st">"http://127.0.0.1:8095"</span>,</span></span>
 <span class="r-in"><span>                      ledger <span class="op">=</span> <span class="st">"cdm/demo"</span>, create <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">$</span><span class="fu">connect</span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu">cdm_write_monitoring_data</span><span class="op">(</span><span class="va">data</span>, <span class="va">registry</span>, <span class="st">"http://example.org/activity/1"</span>, <span class="va">fluree</span><span class="op">)</span></span></span>

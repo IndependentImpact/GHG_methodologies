@@ -38,6 +38,9 @@
     <div id="navbar" class="navbar-collapse collapse">
       <ul class="nav navbar-nav">
 <li>
+  <a href="../../../index.html">All packages</a>
+</li>
+<li>
   <a href="../reference/index.html">Reference</a>
 </li>
 <li class="dropdown">
@@ -48,6 +51,9 @@
   </a>
   <ul class="dropdown-menu" role="menu">
 <li>
+      <a href="../articles/cdmAmsIe-fluree.html">AMS-I.E from a Fluree Ledger</a>
+    </li>
+    <li>
       <a href="../articles/cdmAmsIe-methodology.html">AMS-I.E Methodology Walkthrough</a>
     </li>
   </ul>
@@ -692,21 +698,69 @@ user-1
 <span>  project_energy_col <span class="op">=</span> <span class="st">"project_energy_mj"</span>,</span>
 <span>  project_emission_factor <span class="op">=</span> <span class="va">example_data</span><span class="op">$</span><span class="va">project_emission_factor</span><span class="op">[</span><span class="fl">1</span><span class="op">]</span></span>
 <span><span class="op">)</span></span></code></pre></div>
-<pre><code><span><span class="co">## <span style="color: #949494;"># A tibble: 4 × 7</span></span></span>
-<span><span class="co">##   user_id non_renewable_biomass_tonnes baseline_energy_mj baseline_emissions_t…¹</span></span>
-<span><span class="co">##   <span style="color: #949494; font-style: italic;">&lt;chr&gt;</span>                          <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>              <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span>                  <span style="color: #949494; font-style: italic;">&lt;dbl&gt;</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">1</span> user-1                          58.9               884.                 0.088<span style="text-decoration: underline;">4</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">2</span> user-2                          64.1               961.                 0.096<span style="text-decoration: underline;">1</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">3</span> user-3                          54.6               818.                 0.081<span style="text-decoration: underline;">8</span></span></span>
-<span><span class="co">## <span style="color: #BCBCBC;">4</span> user-4                          67.1              <span style="text-decoration: underline;">1</span>006.                 0.101 </span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ abbreviated name: ¹​baseline_emissions_tco2e</span></span></span>
-<span><span class="co">## <span style="color: #949494;"># ℹ 3 more variables: project_energy_mj &lt;dbl&gt;, project_emissions_tco2e &lt;dbl&gt;,</span></span></span>
-<span><span class="co">## <span style="color: #949494;">#   emission_reductions_tco2e &lt;dbl&gt;</span></span></span></code></pre>
+<table class="table">
+<colgroup>
+<col width="5%">
+<col width="19%">
+<col width="12%">
+<col width="16%">
+<col width="12%">
+<col width="16%">
+<col width="17%">
+</colgroup>
+<thead><tr class="header">
+<th align="left">user_id</th>
+<th align="right">non_renewable_biomass_tonnes</th>
+<th align="right">baseline_energy_mj</th>
+<th align="right">baseline_emissions_tco2e</th>
+<th align="right">project_energy_mj</th>
+<th align="right">project_emissions_tco2e</th>
+<th align="right">emission_reductions_tco2e</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td align="left">user-1</td>
+<td align="right">58.9265</td>
+<td align="right">883.898</td>
+<td align="right">0.0883898</td>
+<td align="right">845.879</td>
+<td align="right">0.0761291</td>
+<td align="right">0.0122606</td>
+</tr>
+<tr class="even">
+<td align="left">user-2</td>
+<td align="right">64.0955</td>
+<td align="right">961.433</td>
+<td align="right">0.0961433</td>
+<td align="right">851.416</td>
+<td align="right">0.0766275</td>
+<td align="right">0.0195158</td>
+</tr>
+<tr class="odd">
+<td align="left">user-3</td>
+<td align="right">54.5605</td>
+<td align="right">818.407</td>
+<td align="right">0.0818407</td>
+<td align="right">947.172</td>
+<td align="right">0.0852454</td>
+<td align="right">-0.0034047</td>
+</tr>
+<tr class="even">
+<td align="left">user-4</td>
+<td align="right">67.0528</td>
+<td align="right">1005.790</td>
+<td align="right">0.1005790</td>
+<td align="right">813.799</td>
+<td align="right">0.0732419</td>
+<td align="right">0.0273373</td>
+</tr>
+</tbody>
+</table>
 </div>
 <div class="section level2">
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
-<div class="sourceCode" id="cb12"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
 <span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
 <span>    <span class="st">"`calculate_non_renewable_biomass()`"</span>,</span>
