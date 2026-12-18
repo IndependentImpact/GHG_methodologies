@@ -763,7 +763,7 @@ cdm_workflow_trace <- function(expr, package) {
   row <- if (is.null(registry)) integer() else which(registry$r_name == column)
   if (!length(row)) return("")
   unit <- registry$unit_qudt[[row[[1L]]]]
-  if (is.na(unit) || !nzchar(unit)) "" else sub("^.*[/#:]", "", unit)
+  if (is.na(unit) || !nzchar(unit)) "" else .unit_symbol(unit)
 }
 
 .viewer_cell <- function(x) {
