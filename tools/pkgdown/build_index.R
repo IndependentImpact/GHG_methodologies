@@ -34,7 +34,9 @@ index_entry <- function(root, pkg_dir) {
   title <- gsub("\\s+", " ", fields[1, "Title"])
   description <- gsub("\\s+", " ", fields[1, "Description"])
 
-  scale <- if (grepl("CDMLargeScale", pkg_dir, fixed = TRUE)) {
+  scale <- if (grepl("^PACM", pkg_dir) || grepl("^a64", name)) {
+    "pacm"
+  } else if (grepl("CDMLargeScale", pkg_dir, fixed = TRUE)) {
     "large-scale"
   } else if (grepl("CDMSmallScale", pkg_dir, fixed = TRUE)) {
     "small-scale"
@@ -42,10 +44,10 @@ index_entry <- function(root, pkg_dir) {
     "other"
   }
 
-  code <- index_first_match("ACM[0-9]{4}|AMS-[IVX]+\\.[A-Z]+", c(title, description))
+  code <- index_first_match("A6\\.4-AM[MT]-[0-9]{3}|ACM[0-9]{4}|AMS-[IVX]+\\.[A-Z]+", c(title, description))
   label <- gsub("\"", "", index_first_match("\"[^\"]+\"", description), fixed = TRUE)
 
-  summary <- if (scale == "other" || is.na(code)) {
+  summary <- if (scale %in% c("other", "pacm") || is.na(code)) {
     paste0(index_escape_html(sub("\\.$", "", title)), ".")
   } else {
     methodology <- if (is.na(label)) code else paste(code, sub("\\.$", "", label))
@@ -63,14 +65,22 @@ build_index_html <- function(root, pkg_dirs, now = Sys.time()) {
   entries <- entries[order(tolower(vapply(entries, `[[`, "", "name")))]
 
   section_titles <- c(
-    "large-scale" = "Large-scale methodologies (ACM)",
-    "small-scale" = "Small-scale methodologies (AMS)",
+    "pacm" = "Paris Agreement Crediting Mechanism (PACM)",
+    "large-scale" = "CDM large-scale methodologies (ACM)",
+    "small-scale" = "CDM small-scale methodologies (AMS)",
     "other" = "Shared packages"
+  )
+  # A section shown even when it has no package yet, with what to say then.
+  section_empty <- c(
+    "pacm" = "Packages for the Article 6.4 methodologies and tools are planned; none is published yet."
   )
 
   sections <- unlist(lapply(names(section_titles), function(section) {
     in_section <- Filter(function(entry) entry$scale == section, entries)
-    if (length(in_section) == 0) return(NULL)
+    if (length(in_section) == 0 && !section %in% names(section_empty)) return(NULL)
+    count <- if (length(in_section) == 0) "none yet" else {
+      sprintf("%d package%s", length(in_section), if (length(in_section) == 1) "" else "s")
+    }
     items <- unlist(lapply(in_section, function(entry) {
       c(
         "<li>",
@@ -86,12 +96,15 @@ build_index_html <- function(root, pkg_dirs, now = Sys.time()) {
       )
     }))
     c(
-      "    <section>",
-      sprintf("      <h2>%s</h2>", section_titles[[section]]),
-      "      <ul>",
-      items,
-      "      </ul>",
-      "    </section>"
+      "    <details>",
+      sprintf("      <summary><h2>%s</h2><span class=\"count\">%s</span></summary>",
+              section_titles[[section]], count),
+      if (length(in_section) == 0) {
+        sprintf("      <p class=\"empty\">%s</p>", section_empty[[section]])
+      } else {
+        c("      <ul>", items, "      </ul>")
+      },
+      "    </details>"
     )
   }))
 
@@ -106,9 +119,19 @@ build_index_html <- function(root, pkg_dirs, now = Sys.time()) {
     "    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 2rem; background: #f7f7f7; color: #222; }",
     "    main { max-width: 1024px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }",
     "    h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }",
-    "    h2 { margin-top: 2.5rem; font-size: 1.5rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.5rem; }",
+    "    details { border-bottom: 1px solid #e5e5e5; }",
+    "    details:first-of-type { margin-top: 1.5rem; border-top: 1px solid #e5e5e5; }",
+    "    summary { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0; cursor: pointer; list-style: none; }",
+    "    summary::-webkit-details-marker { display: none; }",
+    "    summary::before { content: '\\25B8'; color: #005a9c; font-size: 1.5rem; width: 1rem; transition: transform 0.15s ease; }",
+    "    details[open] > summary::before { transform: rotate(90deg); }",
+    "    summary:hover h2, summary:focus-visible h2 { color: #005a9c; }",
+    "    h2 { margin: 0; font-size: 1.5rem; flex-grow: 1; }",
+    "    .count { color: #555; font-size: 0.95rem; white-space: nowrap; }",
+    "    details > ul { margin: 0.25rem 0 1.5rem; }",
+    "    p.empty { color: #555; margin: 0 0 1.25rem 1.75rem; }",
+    "    details ~ p.meta { margin-top: 1.5rem; }",
     "    p.meta { color: #555; margin-top: 0; }",
-    "    section:first-of-type h2 { margin-top: 2rem; }",
     "    ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }",
     "    li { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 10px; padding: 1.1rem 1.35rem; transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; gap: 0.75rem; }",
     "    li:hover { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08); }",
@@ -124,7 +147,7 @@ build_index_html <- function(root, pkg_dirs, now = Sys.time()) {
     "  <main>",
     "    <h1>GHG Methodology package documentation</h1>",
     sprintf(
-      "    <p class=\"meta\">Last updated %s. Links point to each package's pkgdown site on GitHub Pages.</p>",
+      "    <p class=\"meta\">Last updated %s. Open a group to see its packages; each links to the package's documentation site.</p>",
       format(now, "%Y-%m-%d %H:%M:%S %Z")
     ),
     sections,
