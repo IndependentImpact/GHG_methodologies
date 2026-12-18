@@ -8,9 +8,19 @@
     body { font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; padding: 2rem; background: #f7f7f7; color: #222; }
     main { max-width: 1024px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 12px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08); }
     h1 { font-size: 2.25rem; margin-bottom: 0.5rem; }
-    h2 { margin-top: 2.5rem; font-size: 1.5rem; border-bottom: 1px solid #e5e5e5; padding-bottom: 0.5rem; }
+    details { border-bottom: 1px solid #e5e5e5; }
+    details:first-of-type { margin-top: 1.5rem; border-top: 1px solid #e5e5e5; }
+    summary { display: flex; align-items: center; gap: 0.75rem; padding: 1rem 0; cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: '\25B8'; color: #005a9c; font-size: 1.5rem; width: 1rem; transition: transform 0.15s ease; }
+    details[open] > summary::before { transform: rotate(90deg); }
+    summary:hover h2, summary:focus-visible h2 { color: #005a9c; }
+    h2 { margin: 0; font-size: 1.5rem; flex-grow: 1; }
+    .count { color: #555; font-size: 0.95rem; white-space: nowrap; }
+    details > ul { margin: 0.25rem 0 1.5rem; }
+    p.empty { color: #555; margin: 0 0 1.25rem 1.75rem; }
+    details ~ p.meta { margin-top: 1.5rem; }
     p.meta { color: #555; margin-top: 0; }
-    section:first-of-type h2 { margin-top: 2rem; }
     ul { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
     li { background: #fafafa; border: 1px solid #e5e5e5; border-radius: 10px; padding: 1.1rem 1.35rem; transition: transform 0.2s ease, box-shadow 0.2s ease; display: flex; flex-direction: column; gap: 0.75rem; }
     li:hover { transform: translateY(-3px); box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08); }
@@ -25,9 +35,13 @@
 <body>
   <main>
     <h1>GHG Methodology package documentation</h1>
-    <p class="meta">Last updated 2026-12-18 14:02:54 UTC. Links point to each package's pkgdown site on GitHub Pages.</p>
-    <section>
-      <h2>Large-scale methodologies (ACM)</h2>
+    <p class="meta">Last updated 2026-12-18 14:06:18 UTC. Open a group to see its packages; each links to the package's documentation site.</p>
+    <details>
+      <summary><h2>Paris Agreement Crediting Mechanism (PACM)</h2><span class="count">none yet</span></summary>
+      <p class="empty">Packages for the Article 6.4 methodologies and tools are planned; none is published yet.</p>
+    </details>
+    <details>
+      <summary><h2>CDM large-scale methodologies (ACM)</h2><span class="count">10 packages</span></summary>
       <ul>
 <li>
   <div class="package-header">
@@ -110,9 +124,9 @@
   <span class="package-path">CDMLargeScale/cdmAcm0019</span>
 </li>
       </ul>
-    </section>
-    <section>
-      <h2>Small-scale methodologies (AMS)</h2>
+    </details>
+    <details>
+      <summary><h2>CDM small-scale methodologies (AMS)</h2><span class="count">21 packages</span></summary>
       <ul>
 <li>
   <div class="package-header">
@@ -283,9 +297,9 @@
   <span class="package-path">CDMSmallScale/cdmAmsIj</span>
 </li>
       </ul>
-    </section>
-    <section>
-      <h2>Shared packages</h2>
+    </details>
+    <details>
+      <summary><h2>Shared packages</h2><span class="count">1 package</span></summary>
       <ul>
 <li>
   <div class="package-header">
@@ -295,7 +309,7 @@
   <span class="package-path">CDMSemantic/cdmSemantic</span>
 </li>
       </ul>
-    </section>
+    </details>
     <p class="meta">&copy; Nova Institute NPC. Licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
   </main>
 </body>
