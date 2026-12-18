@@ -42,6 +42,26 @@ methodology covers solar water heating systems that displace fossil or electric 
 The core steps include summing useful solar thermal output, applying baseline emission factors,
 and accounting for auxiliary energy use.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIj)
+  simulated <- suppressWarnings(simulate_ams_ij_dataset())
+  baseline_emission_factor <- simulated$baseline_emission_factor[1]
+  auxiliary_emission_factor <- simulated$auxiliary_emission_factor[1]
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_ij(simulated, baseline_emission_factor = baseline_emission_factor,
+        auxiliary_emission_factor = auxiliary_emission_factor, group_cols = "site_id"),
+    "cdmAmsIj"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

@@ -43,6 +43,26 @@ systems, geothermal heat) that displaces fossil-fuel-based heat generation. The 
 involve calculating baseline thermal output, estimating emissions using fossil heat factors,
 and incorporating any residual project emissions.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIc)
+  simulated <- suppressWarnings(simulate_ams_ic_dataset())
+  baseline_emission_factor <- simulated$baseline_emission_factor[1]
+  project_emission_factor <- simulated$project_emission_factor[1]
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_ic(simulated, baseline_emission_factor = baseline_emission_factor,
+        project_emission_factor = project_emission_factor, group_cols = "facility_id"),
+    "cdmAmsIc"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

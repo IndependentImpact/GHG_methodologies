@@ -43,6 +43,23 @@ methodology covers on-site renewable electricity systems that displace fossil el
 consumption by the end user. The core steps involve calculating baseline generation, estimating
 emissions using a grid factor, and confirming negligible project emissions.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIa)
+  simulated <- suppressWarnings(simulate_ams_ia_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_ia(simulated, grid_emission_factor = 0.75, group_cols = "user_id"),
+    "cdmAmsIa"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

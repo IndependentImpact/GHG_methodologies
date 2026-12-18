@@ -39,6 +39,23 @@ registerS3method(
 
 This vignette demonstrates how `cdmAcm0008` operationalises the CDM large-scale methodology **ACM0008 Consolidated methodology for coal mine methane projects**. The package translates the methodology's numbered equations into tidyverse-friendly helpers, enabling analysts to reproduce baseline, project, leakage, and net emission reduction estimates for methane capture, utilisation, and oxidation systems.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0008)
+  simulated <- suppressWarnings(simulate_acm0008_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0008(simulated),
+    "cdmAcm0008"
+  ))
+})
+```
+
 ## Applicability Checks
 
 The package exposes helpers to test key applicability conditions.

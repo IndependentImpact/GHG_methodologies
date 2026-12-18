@@ -44,6 +44,24 @@ stand-alone units. The workflow contrasts decentralized baseline emissions with
 the centralized project's fuel and auxiliary electricity demand, applies leakage
 adjustments, and reports the resulting emission reductions.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIh)
+  simulated <- suppressWarnings(simulate_ams_iih_inputs())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_iih(baseline_data = simulated$baseline_data, project_data = simulated$project_data,
+        leakage_data = simulated$leakage_data, group_cols = "facility"),
+    "cdmAmsIIh"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

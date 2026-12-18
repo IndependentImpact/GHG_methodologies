@@ -38,6 +38,23 @@ registerS3method(
 
 ACM0001 covers methane capture, flaring, and utilisation at landfill sites. This vignette walks through the core workflow implemented in `cdmAcm0001` using the package's simulation helpers.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0001)
+  simulated <- suppressWarnings(simulate_acm0001_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0001(simulated),
+    "cdmAcm0001"
+  ))
+})
+```
+
 ## Applicability Checks
 
 ```{r}

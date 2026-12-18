@@ -44,6 +44,23 @@ grid-connected renewable electricity generation projects and provides tools to
 run applicability checks, calculate baseline and project emissions, and summarise
 monitoring periods.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0002)
+  simulated <- simulate_acm0002_dataset(6, seed = 2024)
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0002(simulated),
+    "cdmAcm0002"
+  ))
+})
+```
+
 ## Applicability Checks
 
 The checks read a description of the project as RDF triples: either a data

@@ -45,6 +45,24 @@ quiet_kable <- function(...) suppressWarnings(knitr::kable(...))
 
 AMS-III.A quantifies emission reductions from replacing synthetic nitrogen fertilizer with biological inoculants on leguminous crops. The `cdmAmsIIIa` package implements the methodology using tidyverse-friendly helpers for applicability diagnostics, equation-level calculations, monitoring aggregation, and the end-to-end workflow.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIIa)
+  simulated <- suppressWarnings(simulate_ams_iiia_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_iiia(baseline_data = simulated, project_data = simulated,
+        leakage_data = simulated, group_cols = "farm_id", leakage_col = "leakage_emissions_tco2e"),
+    "cdmAmsIIIa"
+  ))
+})
+```
+
 ## Applicability Checks
 
 Projects must demonstrate that legumes are a significant portion of the cropping system, inoculants meet regulatory requirements, and monitoring spans at least three periods per management unit.
@@ -76,8 +94,8 @@ check_applicability_monitoring_practices_iiia(
 The package provides a simulation utility to prototype workflows and tests.
 
 ```{r simulation}
-monitoring |> 
-  select(farm_id, monitoring_period, baseline_synthetic_n_kg, project_synthetic_n_kg, inoculant_rate_kg_per_ha, legume_area_ha, leakage_emissions_tco2e) |> 
+monitoring |>
+  select(farm_id, monitoring_period, baseline_synthetic_n_kg, project_synthetic_n_kg, inoculant_rate_kg_per_ha, legume_area_ha, leakage_emissions_tco2e) |>
   quiet_kable()
 ```
 

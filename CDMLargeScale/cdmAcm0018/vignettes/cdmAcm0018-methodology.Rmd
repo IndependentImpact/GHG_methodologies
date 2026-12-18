@@ -42,6 +42,23 @@ core helpers in `cdmAcm0018` for checking applicability, simulating monitoring
 data, walking through the emissions equations, and aggregating monitoring
 periods.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0018)
+  simulated <- suppressWarnings(simulate_acm0018_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0018(simulated),
+    "cdmAcm0018"
+  ))
+})
+```
+
 ## Applicability Checks
 
 The methodology requires renewable biomass feedstock, a power-only plant

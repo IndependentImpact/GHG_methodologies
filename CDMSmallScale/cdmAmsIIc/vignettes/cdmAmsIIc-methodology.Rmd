@@ -44,6 +44,25 @@ efficient alternatives. The core steps include aggregating baseline and project
 energy, computing energy savings, and converting the savings into emission
 reductions with the appropriate grid or fuel emission factor.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIc)
+  simulated <- suppressWarnings(simulate_ams_iic_dataset())
+  emission_factor <- simulated$emission_factor_tco2e_mwh[1]
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_iic(baseline_data = simulated, project_data = simulated,
+        emission_factor = emission_factor, group_cols = "site_id"),
+    "cdmAmsIIc"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

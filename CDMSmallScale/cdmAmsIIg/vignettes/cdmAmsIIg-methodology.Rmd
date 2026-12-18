@@ -44,6 +44,24 @@ applies non-renewable biomass fractions, converts resulting quantities to
 thermal energy, multiplies by emission factors, and accounts for any leakage to
 produce emission reductions.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIg)
+  simulated <- suppressWarnings(simulate_ams_iig_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_iig(baseline_data = simulated, project_data = simulated,
+        leakage_data = simulated, group_cols = c("site_id", "monitoring_label")),
+    "cdmAmsIIg"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

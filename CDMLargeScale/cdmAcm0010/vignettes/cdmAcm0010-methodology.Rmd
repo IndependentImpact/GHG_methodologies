@@ -39,6 +39,23 @@ registerS3method(
 
 This vignette documents the workflow implemented by `cdmAcm0010` for the Clean Development Mechanism (CDM) methodology ACM0010. The methodology targets methane emission reductions from manure management systems that install anaerobic digestion to capture and combust biogas.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0010)
+  simulated <- suppressWarnings(simulate_acm0010_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0010(simulated),
+    "cdmAcm0010"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r}

@@ -43,7 +43,9 @@ This repository hosts a collection of R packages implementing CDM methodologies.
 ## 7. Vignettes
 - Create a vignette (`vignettes/<package>-methodology.Rmd`) that mirrors the AMS-I.A example. The structure must include, in
   order:
-  1. **Introduction** — narrative description of the methodology and its data requirements.
+  1. **Introduction** — narrative description of the methodology and its data requirements. It ends with an overview
+     graph: a hidden chunk (`workflow-orientation`, copy it from an existing vignette) that runs the estimator on simulated
+     data inside `cdmSemantic::cdm_workflow_trace()` and draws the result with `cdmSemantic::cdm_workflow_widget()`.
   2. **Applicability Checks** — runnable examples for each applicability helper.
   3. **Simulated Dataset** — generation of the package's simulated data with `knitr::kable()` output.
   4. **Equation Walkthrough** — sequential execution of the equation-level helpers.

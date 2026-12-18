@@ -45,6 +45,24 @@ quiet_kable <- function(...) suppressWarnings(knitr::kable(...))
 
 AMS-III.D covers methane recovery from animal manure management systems. This vignette demonstrates how `cdmAmsIIId` operationalises the methodology with tidyverse data structures. We simulate digesters, verify applicability, walk through equation-level helpers, and complete the monitoring workflow.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIId)
+  simulated <- suppressWarnings(simulate_ams_iiid_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_iiid(baseline_data = simulated, project_data = simulated,
+        recovery_data = simulated, leakage_data = simulated, group_cols = "farm_id"),
+    "cdmAmsIIId"
+  ))
+})
+```
+
 ## Applicability Checks
 
 We begin by simulating monitoring data and running the three applicability helpers.

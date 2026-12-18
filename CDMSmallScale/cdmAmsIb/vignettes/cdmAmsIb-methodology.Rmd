@@ -43,6 +43,23 @@ that displace fossil fuel-based equipment. The core steps involve quantifying ba
 consumption, converting it to energy, applying fossil emission factors, and accounting for any
 residual project fossil use.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIb)
+  simulated <- suppressWarnings(simulate_ams_ib_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_ib(simulated, emission_factor = 7e-05, group_cols = "machine_id"),
+    "cdmAmsIb"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}

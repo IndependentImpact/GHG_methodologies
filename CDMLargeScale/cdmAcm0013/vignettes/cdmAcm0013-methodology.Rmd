@@ -39,6 +39,23 @@ registerS3method(
 
 This vignette documents the workflow implemented by `cdmAcm0013` for the Clean Development Mechanism (CDM) methodology ACM0013. The methodology covers new grid-connected fossil fuel power plants that employ a less greenhouse gas intensive technology than the baseline grid generation they displace.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0013)
+  simulated <- suppressWarnings(simulate_acm0013_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0013(simulated),
+    "cdmAcm0013"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r}

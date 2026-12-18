@@ -43,6 +43,23 @@ monitoring <- simulate_acm0006_dataset(6, seed = 2024)
 head(monitoring)
 ```
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAcm0006)
+  simulated <- suppressWarnings(simulate_acm0006_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_acm0006(simulated),
+    "cdmAcm0006"
+  ))
+})
+```
+
 ## Applicability checks
 
 ```{r}

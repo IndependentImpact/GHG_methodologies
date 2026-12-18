@@ -40,6 +40,25 @@ registerS3method(
 
 AMS-III.F covers project activities that avoid methane emissions from organic waste by implementing controlled aerobic composting. This vignette demonstrates how `cdmAmsIIIf` operationalises the methodology with tidyverse data structures and composable helpers.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Hover over a node for
+its columns or purpose, drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIIf)
+  simulated <- suppressWarnings(simulate_ams_iiif_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_iiif(baseline_data = simulated$baseline, project_data = simulated$project,
+        leakage_data = simulated$leakage, group_cols = "site_id", baseline_args = list(oxidation_factor_col = "baseline_oxidation_fraction"),
+        project_args = list(compost_oxidation_col = "compost_oxidation_fraction")),
+    "cdmAmsIIIf"
+  ))
+})
+```
+
 # Simulate Monitoring Data
 
 ```{r simulate}
