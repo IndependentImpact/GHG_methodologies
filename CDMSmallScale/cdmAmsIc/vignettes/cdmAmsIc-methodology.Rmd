@@ -117,3 +117,15 @@ knitr::kable(
   format = "html", escape = FALSE
 )
 ```
+
+# Workflow Overview
+
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
+
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIc"))
+```

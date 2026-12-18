@@ -92,14 +92,12 @@ knitr::kable(
 
 ## Workflow Overview
 
-```{r}
-workflow <- tibble::tribble(
-  ~Step, ~Description,
-  1, "Validate landfill management and gas collection applicability.",
-  2, "Collect monitoring data on methane generation, capture, and auxiliary energy.",
-  3, "Translate methane volumes to baseline and project emissions.",
-  4, "Aggregate monitoring periods and compute emission reductions.",
-  5, "Summarise totals for reporting and verification."
-)
-knitr::kable(workflow)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
+
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAcm0001"))
 ```

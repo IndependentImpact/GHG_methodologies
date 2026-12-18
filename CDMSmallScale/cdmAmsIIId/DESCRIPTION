@@ -26,7 +26,8 @@ Suggests: testthat (>= 3.0.0),
     rmarkdown,
     DeclareDesign,
     purrr,
-    tidyr
+    tidyr,
+    visNetwork
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)

@@ -738,7 +738,8 @@ cdm_workflow_trace <- function(expr, package) {
 #'
 #' @param graph A `cdm_workflow` object from [cdm_workflow_static()] or
 #'   [cdm_workflow_trace()].
-#' @param height,width Size of the widget.
+#' @param height,width Size of the widget. With `height = NULL` the height
+#'   grows with the number of nodes, between 420 and 800 pixels.
 #'
 #' @return A `visNetwork` HTML widget.
 #' @examples
@@ -746,7 +747,10 @@ cdm_workflow_trace <- function(expr, package) {
 #' cdm_workflow_widget(cdm_workflow_static("cdmAmsIa"))
 #' }
 #' @export
-cdm_workflow_widget <- function(graph, height = "520px", width = "100%") {
+cdm_workflow_widget <- function(graph, height = NULL, width = "100%") {
+  if (is.null(height)) {
+    height <- sprintf("%dpx", min(max(420L, 300L + 14L * nrow(graph$nodes)), 800L))
+  }
   if (!requireNamespace("visNetwork", quietly = TRUE)) {
     stop("Package 'visNetwork' is needed to draw a workflow graph.", call. = FALSE)
   }
@@ -825,6 +829,10 @@ cdm_workflow_widget <- function(graph, height = "520px", width = "100%") {
 #' @param graph A `cdm_workflow` object from [cdm_workflow_static()] or
 #'   [cdm_workflow_trace()].
 #' @param file Path to write to. If `NULL`, nothing is written.
+#' @param plan Whether to state the plan and that every step and variable
+#'   belongs to it. `FALSE` leaves only the links between steps and
+#'   variables, which is what a graph drawing needs: the plan would otherwise
+#'   sit in the middle with a link to every node.
 #'
 #' @return The Turtle document as a character vector of lines, invisibly when
 #'   written to `file`.
@@ -833,22 +841,24 @@ cdm_workflow_widget <- function(graph, height = "520px", width = "100%") {
 #' cat(cdm_workflow_ttl(cdm_workflow_static("cdmAmsIa")), sep = "\n")
 #' }
 #' @export
-cdm_workflow_ttl <- function(graph, file = NULL) {
+cdm_workflow_ttl <- function(graph, file = NULL, plan = TRUE) {
   base <- paste0(.methodology_iri(graph$package), "workflow")
   nodes <- graph$nodes
   local <- make.unique(gsub("[^A-Za-z0-9]+", "-", sub("^[a-z]+:", "", nodes$id)), sep = "-")
   local <- gsub("^-+|-+$", "", local)
   iri <- sprintf("<%s/%s/%s>", base, ifelse(nodes$kind == "function", "step", "variable"), local)
   names(iri) <- nodes$id
-  plan <- sprintf("<%s>", base)
+  plan_iri <- sprintf("<%s>", base)
 
   lines <- c(
     "@prefix p-plan: <http://purl.org/net/p-plan#> .",
     "@prefix prov: <http://www.w3.org/ns/prov#> .",
     "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .",
-    "",
-    sprintf("%s a p-plan:Plan, prov:Plan ;", plan),
-    sprintf("    rdfs:label %s .", .ttl_string(sprintf("Workflow of %s", graph$package)))
+    if (plan) c(
+      "",
+      sprintf("%s a p-plan:Plan, prov:Plan ;", plan_iri),
+      sprintf("    rdfs:label %s .", .ttl_string(sprintf("Workflow of %s", graph$package)))
+    )
   )
   for (i in seq_len(nrow(nodes))) {
     id <- nodes$id[[i]]
@@ -857,7 +867,7 @@ cdm_workflow_ttl <- function(graph, file = NULL) {
       sprintf("a %s", if (is_step) "p-plan:Step" else "p-plan:Variable"),
       sprintf("rdfs:label %s", .ttl_string(gsub("\n", ", ", nodes$label[[i]], fixed = TRUE))),
       if (nzchar(nodes$detail[[i]])) sprintf("rdfs:comment %s", .ttl_string(nodes$detail[[i]])),
-      sprintf("%s %s", if (is_step) "p-plan:isStepOfPlan" else "p-plan:isVariableOfPlan", plan)
+      if (plan) sprintf("%s %s", if (is_step) "p-plan:isStepOfPlan" else "p-plan:isVariableOfPlan", plan_iri)
     )
     if (is_step) {
       inputs <- graph$edges$from[graph$edges$to == id]

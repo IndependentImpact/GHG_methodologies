@@ -130,15 +130,12 @@ knitr::kable(
 
 ## Workflow Overview
 
-```{r workflow-overview}
-overview <- tibble::tribble(
-  ~Step, ~Description, ~Function,
-  "1", "Generate or collect monitoring data by period.", "simulate_ams_iiid_dataset()",
-  "2", "Confirm system eligibility, monitoring frequency, and leakage controls.", "check_applicability_*_iiid()",
-  "3", "Aggregate monitoring periods to the reporting unit.", "aggregate_monitoring_periods_iiid()",
-  "4", "Apply equation helpers to compute baseline, project, recovered, and leakage emissions.", "calculate_*_iiid()",
-  "5", "Compose results into emission reductions.", "estimate_emission_reductions_ams_iiid()"
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
 
-quiet_kable(overview, caption = "High-level AMS-III.D workflow")
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIIId"))
 ```

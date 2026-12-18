@@ -175,29 +175,12 @@ knitr::kable(
 
 # Workflow Overview
 
-```{r workflow-overview, echo = FALSE}
-workflow_steps <- tibble::tibble(
-  Step = c(
-    "Input biomass monitoring data",
-    "calculate_baseline_non_renewable_biomass_iig",
-    "calculate_project_non_renewable_biomass_iig",
-    "calculate_baseline_thermal_energy_iig",
-    "calculate_project_thermal_energy_iig",
-    "calculate_emissions_from_energy_iig",
-    "calculate_emission_reductions_iig",
-    "estimate_emission_reductions_ams_iig"
-  ),
-  Purpose = c(
-    "Collect baseline, project, and leakage parameters for each site-period.",
-    "Translate baseline biomass use into non-renewable quantities.",
-    "Translate project biomass use into non-renewable quantities.",
-    "Convert baseline non-renewable biomass into thermal energy.",
-    "Convert project non-renewable biomass into thermal energy.",
-    "Multiply energy terms by emission factors to obtain emissions.",
-    "Combine baseline, project, and leakage emissions into reductions.",
-    "Return a tidy tibble with emission reductions and supporting diagnostics."
-  )
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
 
-quiet_kable(workflow_steps, format = "html", escape = FALSE)
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIIg"))
 ```

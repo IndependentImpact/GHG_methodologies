@@ -69,6 +69,7 @@ gh workflow run pkgdown-matrix --ref main
 - Tests live in `tests/testthat/` and must cover equation functions (with numerical tolerances), applicability helpers with valid and invalid inputs, and simulation output shape/statistics.
 - Vignettes never print a tibble raw: the setup chunk's `knit_print` method shows short data frames as plain `kable` tables and long ones (over 10 rows) as `DT` interactive tables (template §7).
 - Each package needs a vignette at `vignettes/<package>-methodology.Rmd` with a fixed seven-section structure (see template §7).
+- The vignette's Function Reference and Workflow Overview are generated from the package (`cdmSemantic::cdm_function_reference()`, `cdmSemantic::cdm_workflow_static()`), never written by hand. The workflow graph is read from the estimator's code, so the estimator must reach every equation function and name each intermediate result (`cdmSemantic::cdm_workflow_lint()` reports gaps).
 - Package names: lowercase, no hyphens, `cdm` prefix, camelCase (e.g. `cdmAmsIa`, `cdmAcm0002`).
 - Default author email for `DESCRIPTION`: `independentimpact.org` domain.
 

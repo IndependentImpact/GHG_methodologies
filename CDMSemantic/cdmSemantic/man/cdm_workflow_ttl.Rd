@@ -4,13 +4,18 @@
 \alias{cdm_workflow_ttl}
 \title{Export a workflow graph as Turtle}
 \usage{
-cdm_workflow_ttl(graph, file = NULL)
+cdm_workflow_ttl(graph, file = NULL, plan = TRUE)
 }
 \arguments{
 \item{graph}{A \code{cdm_workflow} object from \code{\link[=cdm_workflow_static]{cdm_workflow_static()}} or
 \code{\link[=cdm_workflow_trace]{cdm_workflow_trace()}}.}
 
 \item{file}{Path to write to. If \code{NULL}, nothing is written.}
+
+\item{plan}{Whether to state the plan and that every step and variable
+belongs to it. \code{FALSE} leaves only the links between steps and
+variables, which is what a graph drawing needs: the plan would otherwise
+sit in the middle with a link to every node.}
 }
 \value{
 The Turtle document as a character vector of lines, invisibly when

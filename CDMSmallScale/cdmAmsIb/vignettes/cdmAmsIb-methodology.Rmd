@@ -115,25 +115,12 @@ knitr::kable(
 
 # Workflow Overview
 
-```{r workflow-overview, echo = FALSE}
-workflow_steps <- tibble::tibble(
-  Step = c(
-    "Input fuel consumption data",
-    "calculate_baseline_energy_content",
-    "calculate_baseline_emissions",
-    "calculate_project_emissions",
-    "calculate_emission_reductions",
-    "estimate_emission_reductions_ams_ib"
-  ),
-  Purpose = c(
-    "Collect machine-level fuel data and monitoring metadata.",
-    "Aggregate fossil fuel energy content per machine or period.",
-    "Apply emission factors to quantify baseline emissions.",
-    "Account for any residual project fossil energy consumption.",
-    "Compute emission reductions by differencing baseline and project emissions.",
-    "Provide a single wrapper returning reductions and supporting columns."
-  )
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
 
-quiet_kable(workflow_steps, format = "html", escape = FALSE)
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIb"))
 ```

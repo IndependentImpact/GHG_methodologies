@@ -136,11 +136,12 @@ knitr::kable(
 
 ## Workflow Overview
 
-| Step | Description | Functions |
-|------|-------------|-----------|
-| 1 | Run ACM0002 applicability checks | `check_applicability_grid_connection()`, `check_applicability_renewable_technology()` |
-| 2 | Simulate or load monitoring data | `simulate_acm0002_dataset()` |
-| 3 | Calculate net generation and emissions | `calculate_net_electricity_generation()`, `calculate_baseline_emissions()`, `calculate_project_emissions()` |
-| 4 | Derive emission reductions | `calculate_emission_reductions()` |
-| 5 | Aggregate monitoring periods | `aggregate_monitoring_periods()` |
-| 6 | Produce project totals | `estimate_emission_reductions_acm0002()` |
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
+
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAcm0002"))
+```

@@ -123,25 +123,12 @@ knitr::kable(
 
 # Workflow Overview
 
-```{r workflow-overview, echo = FALSE}
-workflow_steps <- tibble::tibble(
-  Step = c(
-    "Input solar thermal monitoring data",
-    "calculate_useful_thermal_output",
-    "calculate_baseline_emissions",
-    "calculate_project_emissions_auxiliary",
-    "calculate_emission_reductions",
-    "estimate_emission_reductions_ams_ij"
-  ),
-  Purpose = c(
-    "Collect monitoring period, useful heat, auxiliary energy, and emission factor metrics.",
-    "Summarise useful solar thermal output for each site or reporting period.",
-    "Apply baseline emission factors to displaced conventional energy use.",
-    "Convert auxiliary energy consumption into project emissions.",
-    "Compare baseline and project totals to obtain emission reductions.",
-    "Return a tidy tibble with reductions and supporting diagnostics."
-  )
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
 
-quiet_kable(workflow_steps, format = "html", escape = FALSE)
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIj"))
 ```

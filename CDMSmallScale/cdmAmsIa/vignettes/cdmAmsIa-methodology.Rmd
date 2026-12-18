@@ -109,25 +109,12 @@ knitr::kable(
 
 # Workflow Overview
 
-```{r workflow-overview, echo = FALSE}
-workflow_steps <- tibble::tibble(
-  Step = c(
-    "Input generation data",
-    "calculate_baseline_generation",
-    "calculate_baseline_emissions",
-    "calculate_project_emissions",
-    "calculate_emission_reductions",
-    "estimate_emission_reductions_ams_ia"
-  ),
-  Purpose = c(
-    "Collect user-level generation and monitoring metadata.",
-    "Aggregate electricity delivered to each user or period.",
-    "Apply the grid emission factor to baseline generation.",
-    "Account for any residual project emissions (often zero).",
-    "Compute emission reductions by differencing baselines and project values.",
-    "Provide a single wrapper returning reductions and supporting columns."
-  )
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
 
-quiet_kable(workflow_steps, format = "html", escape = FALSE)
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIa"))
 ```

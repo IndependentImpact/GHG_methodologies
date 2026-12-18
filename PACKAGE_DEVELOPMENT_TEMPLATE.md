@@ -53,7 +53,12 @@ This repository hosts a collection of R packages implementing CDM methodologies.
      `knitr::kable(format = "html", escape = FALSE)`. It lists every exported function with its signature and, as its
      purpose, the title of its help page. Never write this table out by hand. To show a function's equation in the table,
      put it in the function's Roxygen block as `@section Equation:` followed by `\deqn{...}`.
-  8. **Workflow Overview** — a tabular summary of the end-to-end steps.
+  8. **Workflow Overview** — the graph drawn by
+     `cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("<package>"))`: the functions the estimator
+     calls and the data that flows between them. It is read from the package's code, so never write the steps out by
+     hand. Write the estimator so that the graph is complete: every equation function is reached from it and every
+     intermediate result is given a name. `cdmSemantic::cdm_workflow_lint("<package>")` lists what the graph cannot
+     follow. Add `visNetwork` to `Suggests`.
 - Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
   (copy it from an existing vignette) that renders every data frame a chunk returns: a short one (10 rows or fewer, typically
   a result) as a plain `knitr::kable()` table, a long one as an interactive `DT::datatable()` with a search box and a rows-per-page selector. A chunk therefore only has to
@@ -69,8 +74,6 @@ This repository hosts a collection of R packages implementing CDM methodologies.
   and runs the estimator on it, with a matching `tests/testthat/test_fluree_roundtrip.R`. Copy both from an existing
   package. Their Fluree steps run only when `CDM_FLUREE_URL` is set (`tools/fluree_demo.sh start`); add `novaRush` to
   `Suggests`.
-- Optional diagrams (e.g. Mermaid flowcharts) can be included in the workflow section but should not replace the required
-  subsections.
 
 ## 8. Workflow Checklist
 1. Generate the package skeleton with `usethis::create_package()`.

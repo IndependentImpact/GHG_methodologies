@@ -4,13 +4,14 @@
 \alias{cdm_workflow_widget}
 \title{Draw a workflow graph as a layered network}
 \usage{
-cdm_workflow_widget(graph, height = "520px", width = "100\%")
+cdm_workflow_widget(graph, height = NULL, width = "100\%")
 }
 \arguments{
 \item{graph}{A \code{cdm_workflow} object from \code{\link[=cdm_workflow_static]{cdm_workflow_static()}} or
 \code{\link[=cdm_workflow_trace]{cdm_workflow_trace()}}.}
 
-\item{height, width}{Size of the widget.}
+\item{height, width}{Size of the widget. With \code{height = NULL} the height
+grows with the number of nodes, between 420 and 800 pixels.}
 }
 \value{
 A \code{visNetwork} HTML widget.

@@ -167,25 +167,12 @@ knitr::kable(
 
 # Workflow Overview
 
-```{r workflow-overview, echo = FALSE}
-workflow_steps <- tibble::tibble(
-  Step = c(
-    "Input decentralized and centralized monitoring data",
-    "calculate_baseline_decentralized_emissions_iih",
-    "calculate_project_central_emissions_iih",
-    "calculate_project_auxiliary_electricity_iih",
-    "calculate_emission_reductions_iih",
-    "estimate_emission_reductions_ams_iih"
-  ),
-  Purpose = c(
-    "Collect fuel, emission factor, useful output, and leakage metrics for each facility.",
-    "Translate baseline decentralized operation into emissions and diagnostics.",
-    "Summarise centralized project fuel emissions and optional specific energy.",
-    "Quantify auxiliary electricity emissions associated with distribution equipment.",
-    "Subtract project and leakage emissions from the baseline totals to obtain reductions.",
-    "Return a tidy tibble combining baseline, project, leakage, and reduction metrics."
-  )
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Hover over a node or
+an arrow for detail, drag to move and scroll to zoom.
 
-quiet_kable(workflow_steps, format = "html", escape = FALSE)
+```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIIh"))
 ```
