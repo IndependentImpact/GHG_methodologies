@@ -6,7 +6,8 @@ Description: Provides tidyverse-aligned tooling for the Clean Development Mechan
     small-scale methodology AMS-III.AJ "Recovery and recycling of materials from solid wastes".
     Functions translate key equations, applicability conditions, simulation utilities,
     and workflow orchestration helpers into reproducible R code for recycling programmes.
-License: MIT + file LICENSE
+License: CC BY-NC-ND 4.0
+Copyright: Nova Institute NPC
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.1.0)
