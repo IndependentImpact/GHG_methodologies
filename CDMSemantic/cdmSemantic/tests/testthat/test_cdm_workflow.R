@@ -141,4 +141,13 @@ test_that("a graph is drawn and exported", {
   expect_s3_class(widget, "visNetwork")
   expect_equal(nrow(widget$x$nodes), nrow(graph$nodes))
   expect_equal(nrow(widget$x$edges), nrow(graph$edges))
+
+  viewer <- stats::setNames(widget$x$nodes$viewer, graph$nodes$kind)
+  expect_true(all(grepl("<table", viewer[names(viewer) == "dataset"], fixed = TRUE)))
+
+  static <- cdm_workflow_static("wfdemo")
+  expect_false(any(nzchar(cdm_workflow_widget(static)$x$nodes$viewer[static$nodes$kind != "function"])))
+  input <- static$nodes$label[static$nodes$kind == "dataset"][[1L]]
+  shown <- cdm_workflow_widget(static, data = stats::setNames(list(list(days_col = "days")), input))
+  expect_match(shown$x$nodes$viewer[static$nodes$label == input], "days_col", fixed = TRUE)
 })

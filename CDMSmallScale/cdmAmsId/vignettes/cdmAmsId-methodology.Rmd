@@ -46,8 +46,8 @@ for any residual project emissions.
 The graph below is an overview of what this vignette walks through. It was
 recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
 simulated data: boxes are the data sets and results, ellipses the package
-functions that were called, and plain text a parameter. Hover over a node for
-its columns or purpose, drag to move and scroll to zoom.
+functions that were called, and plain text a parameter. Click a node to see the
+data it held or the function's purpose; drag to move and scroll to zoom.
 
 ```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
 local({
@@ -143,9 +143,27 @@ knitr::kable(
 The graph below is read from the package's code by
 `cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
 ellipses are functions and plain text is a parameter. An arrow into a function
-is one of its arguments; an arrow out of it is its result. Hover over a node or
-an arrow for detail, drag to move and scroll to zoom.
+is one of its arguments; an arrow out of it is its result. Click a node to see
+what it holds: for an argument the simulated data or the values the estimator
+was called with here, for a result what the function produced, and for a
+function its purpose and signature. Drag to move and scroll to zoom.
 
-```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
-cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsId"))
+```{r workflow-overview, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsId)
+  simulated <- suppressWarnings(simulate_ams_id_dataset())
+  baseline_emission_factor <- simulated$baseline_emission_factor[1]
+  project_emission_factor <- simulated$project_emission_factor[1]
+  arguments <- list(
+    supply_data = simulated,
+    baseline_emission_factor = baseline_emission_factor,
+    project_emission_factor = project_emission_factor,
+    group_cols = "grid_id"
+  )
+  cdmSemantic::cdm_workflow_widget(
+    cdmSemantic::cdm_workflow_static("cdmAmsId"),
+    data = arguments,
+    run = cdmSemantic::cdm_workflow_trace(do.call(estimate_emission_reductions_ams_id, arguments), "cdmAmsId")
+  )
+})
 ```

@@ -60,7 +60,9 @@ This repository hosts a collection of R packages implementing CDM methodologies.
      calls and the data that flows between them. It is read from the package's code, so never write the steps out by
      hand. Write the estimator so that the graph is complete: every equation function is reached from it and every
      intermediate result is given a name. `cdmSemantic::cdm_workflow_lint("<package>")` lists what the graph cannot
-     follow. Add `visNetwork` to `Suggests`.
+     follow. Clicking a node opens a viewer; give the widget the arguments the estimator is called with (`data`) and a
+     recorded run (`run`) so that the viewer shows the simulated tables, the argument values and what each function
+     produced. Copy the `workflow-overview` chunk from an existing vignette. Add `visNetwork` to `Suggests`.
 - Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
   (copy it from an existing vignette) that renders every data frame a chunk returns: a short one (10 rows or fewer, typically
   a result) as a plain `knitr::kable()` table, a long one as an interactive `DT::datatable()` with a search box and a rows-per-page selector. A chunk therefore only has to

@@ -3,7 +3,7 @@
 # obtaining a graph (from the code, from a run) return this structure, so the
 # renderers do not care where it came from.
 
-.workflow_graph <- function(nodes, edges, package) {
+.workflow_graph <- function(nodes, edges, package, values = list()) {
   nodes <- if (length(nodes)) do.call(rbind, lapply(nodes, tibble::as_tibble)) else {
     tibble::tibble(id = character(), label = character(), kind = character(),
                    detail = character(), group = character())
@@ -23,7 +23,9 @@
     edges <- do.call(rbind, merged)
   }
   nodes <- nodes[nodes$id %in% c(edges$from, edges$to), ]
-  structure(list(nodes = nodes, edges = edges, package = package), class = "cdm_workflow")
+  structure(list(nodes = nodes, edges = edges, package = package,
+                 values = values[names(values) %in% nodes$id]),
+            class = "cdm_workflow")
 }
 
 #' @export
@@ -669,7 +671,25 @@ cdm_workflow_lint <- function(package) {
     }
     nodes[[id]]$detail <- .column_detail(columns, registry)
   }
-  .workflow_graph(nodes, edges, package)
+  # What each data node held, for the viewer: its columns as a table where
+  # they line up, else the values as they are.
+  values <- list()
+  for (id in names(nodes)) {
+    held <- Filter(function(entry) identical(entry$node, id), known)
+    if (!length(held)) next
+    names(held) <- vapply(seq_along(held), function(i) {
+      name <- held[[i]]$name
+      if (!is.na(name)) return(name)
+      columns <- node_columns[[id]]
+      if (length(columns) >= i) columns[[i]] else "value"
+    }, character(1L))
+    held <- lapply(held[!duplicated(names(held), fromLast = TRUE)], function(entry) entry$value)
+    atomic <- vapply(held, is.atomic, logical(1L))
+    values[[id]] <- if (all(atomic) && length(unique(lengths(held))) == 1L) {
+      tibble::as_tibble(held, .name_repair = "minimal")
+    } else if (length(held) == 1L) held[[1L]] else held
+  }
+  .workflow_graph(nodes, edges, package, values)
 }
 
 #' Workflow graph of a methodology package, recorded from a run
@@ -730,14 +750,120 @@ cdm_workflow_trace <- function(expr, package) {
 
 # ---- Drawing and export ----------------------------------------------------
 
+# ---- Viewer -----------------------------------------------------------------
+
+.viewer_rows <- 25L
+
+.type_label <- function(x) {
+  if (is.factor(x)) "fct" else if (inherits(x, "Date")) "date" else if (inherits(x, "POSIXt")) "dttm"
+  else switch(typeof(x), integer = "int", double = "dbl", character = "chr", logical = "lgl", typeof(x))
+}
+
+.unit_label <- function(column, registry) {
+  row <- if (is.null(registry)) integer() else which(registry$r_name == column)
+  if (!length(row)) return("")
+  unit <- registry$unit_qudt[[row[[1L]]]]
+  if (is.na(unit) || !nzchar(unit)) "" else sub("^.*[/#:]", "", unit)
+}
+
+.viewer_cell <- function(x) {
+  if (is.numeric(x)) x <- signif(x, 5)
+  text <- if (is.list(x)) vapply(x, function(item) paste(deparse(item), collapse = " "), character(1L))
+          else format(x, trim = TRUE)
+  .html_escape(text)
+}
+
+.viewer_table <- function(header, columns, align) {
+  cell <- "padding:3px 10px;border-bottom:1px solid #ddd;white-space:nowrap;"
+  head <- sprintf("<th style=\"%stext-align:%s;vertical-align:bottom;background:#f4f1e8;position:sticky;top:0\">%s</th>",
+                  cell, align, header)
+  body <- vapply(seq_along(columns[[1L]]), function(i) {
+    cells <- vapply(seq_along(columns), function(j) columns[[j]][[i]], character(1L))
+    sprintf("<tr>%s</tr>", paste(sprintf("<td style=\"%stext-align:%s\">%s</td>", cell, align, cells),
+                                 collapse = ""))
+  }, character(1L))
+  sprintf("<table style=\"border-collapse:collapse;font-size:13px\"><thead><tr>%s</tr></thead><tbody>%s</tbody></table>",
+          paste(head, collapse = ""), paste(body, collapse = ""))
+}
+
+# What a click on a node shows: a table with each column's type and unit, the
+# entries of a list of arguments, or the value itself.
+.viewer_html <- function(label, value, registry = NULL) {
+  heading <- sprintf("<h4 style=\"margin:0 0 6px 0\">%s</h4>", .html_escape(gsub("\n", ", ", label, fixed = TRUE)))
+  note <- function(text) sprintf("<p style=\"margin:0 0 8px 0;color:#555\">%s</p>", text)
+  if (is.data.frame(value)) {
+    shown <- utils::head(value, .viewer_rows)
+    header <- vapply(names(value), function(column) {
+      about <- c(.type_label(value[[column]]), .unit_label(column, registry))
+      sprintf("%s<br><span style=\"font-weight:normal;color:#666\">%s</span>", .html_escape(column),
+              .html_escape(paste(about[nzchar(about)], collapse = ", ")))
+    }, character(1L))
+    align <- ifelse(vapply(value, is.numeric, logical(1L)), "right", "left")
+    size <- sprintf("A table of %d rows and %d columns%s.", nrow(value), ncol(value),
+                    if (nrow(value) > nrow(shown)) sprintf("; the first %d rows are shown", nrow(shown)) else "")
+    return(paste0(heading, note(size), .viewer_table(header, lapply(shown, .viewer_cell), align)))
+  }
+  if (is.list(value) && length(value) && !is.null(names(value))) {
+    entries <- vapply(value, function(item) {
+      .html_escape(paste(deparse(item, width.cutoff = 80L), collapse = " "))
+    }, character(1L))
+    return(paste0(heading, note(sprintf("A list of %d named value%s.", length(value), if (length(value) == 1L) "" else "s")),
+                  .viewer_table(c("name", "value"), list(.html_escape(names(value)), entries), "left")))
+  }
+  if (is.atomic(value) && length(value) > 1L) {
+    shown <- utils::head(value, .viewer_rows)
+    about <- sprintf("%d values (%s)%s.", length(value), .type_label(value),
+                     if (length(value) > length(shown)) sprintf("; the first %d are shown", length(shown)) else "")
+    return(paste0(heading, note(about), .viewer_table("value", list(.viewer_cell(shown)), "left")))
+  }
+  text <- if (is.atomic(value)) format(value, digits = 6L) else paste(deparse(value), collapse = "\n")
+  paste0(heading, sprintf("<pre style=\"margin:0\">%s</pre>", .html_escape(text)))
+}
+
+.viewer_click <- "function(params) {
+  if (!params.nodes.length) return;
+  var node = this.body.data.nodes.get(params.nodes[0]);
+  if (!node || !node.viewer) return;
+  var old = document.getElementById('cdm-workflow-viewer');
+  if (old) old.remove();
+  var back = document.createElement('div');
+  back.id = 'cdm-workflow-viewer';
+  back.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.45);z-index:10000;display:flex;align-items:center;justify-content:center;';
+  var box = document.createElement('div');
+  box.setAttribute('role', 'dialog');
+  box.style.cssText = 'background:#fff;color:#222;max-width:90vw;max-height:85vh;overflow:auto;padding:16px 20px;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,0.3);font-size:14px;text-align:left;';
+  box.innerHTML = '<button type=\"button\" aria-label=\"Close\" style=\"float:right;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;margin-left:16px\">&times;</button>' + node.viewer;
+  back.appendChild(box);
+  document.body.appendChild(back);
+  var key = function(e) { if (e.key === 'Escape') close(); };
+  var close = function() { back.remove(); document.removeEventListener('keydown', key); };
+  document.addEventListener('keydown', key);
+  back.addEventListener('click', function(e) { if (e.target === back) close(); });
+  box.querySelector('button').addEventListener('click', close);
+}"
+
 #' Draw a workflow graph as a layered network
 #'
 #' Draws a workflow graph from left to right: data sets as boxes, functions
 #' as ellipses, parameters as plain text. Hovering over a node shows its
 #' columns or its purpose.
 #'
+#' Clicking a node opens a viewer. For a function it shows the purpose and
+#' signature. For data it shows the table itself, each column headed by its
+#' type and its unit from the package's variable registry, or the entries of a
+#' list of arguments. A recorded graph knows what every data node held; a
+#' graph read from the code holds no data, so name the values to show in
+#' `data` and give a recorded graph as `run` for the results. An argument of
+#' the estimator that is not in `data` shows its default.
+#'
 #' @param graph A `cdm_workflow` object from [cdm_workflow_static()] or
 #'   [cdm_workflow_trace()].
+#' @param data A named list of values to show when a data or parameter node of
+#'   that name is clicked, typically the arguments the estimator is called
+#'   with. Takes precedence over what a recorded graph holds.
+#' @param run A recorded graph of the same package, from
+#'   [cdm_workflow_trace()]. In a graph read from the code, the result of each
+#'   function then shows the columns that function added in the run.
 #' @param height,width Size of the widget. With `height = NULL` the height
 #'   grows with the number of nodes, between 420 and 800 pixels.
 #'
@@ -747,7 +873,7 @@ cdm_workflow_trace <- function(expr, package) {
 #' cdm_workflow_widget(cdm_workflow_static("cdmAmsIa"))
 #' }
 #' @export
-cdm_workflow_widget <- function(graph, height = NULL, width = "100%") {
+cdm_workflow_widget <- function(graph, data = NULL, run = NULL, height = NULL, width = "100%") {
   if (is.null(height)) {
     height <- sprintf("%dpx", min(max(420L, 300L + 14L * nrow(graph$nodes)), 800L))
   }
@@ -767,6 +893,58 @@ cdm_workflow_widget <- function(graph, height = NULL, width = "100%") {
     paste(.html_escape(c(nodes$label[[i]], text[nzchar(text)], within)), collapse = "<br>")
   }, character(1L))
   title <- gsub("\n", "<br>", title, fixed = TRUE)
+  registry <- tryCatch(cdm_variable_registry(graph$package), error = function(e) NULL)
+  # What a run produced, for the results of the same functions in a graph
+  # read from the code: the n-th call of a function in the code is the n-th
+  # call of it in the run, where both have as many. The run's overall result
+  # is the result of the graph.
+  nth_call <- function(ids) {
+    step <- sub("^out:(.*)#[0-9]+$", "\\1", ids)
+    order <- as.integer(sub("^.*#", "", ids))
+    nth <- stats::ave(order, step, FUN = rank)
+    count <- stats::ave(order, step, FUN = length)
+    stats::setNames(sprintf("%s|%d|%d", step, nth, count), ids)
+  }
+  step_of <- function(id) {
+    made <- grep("^out:.*#[0-9]+$", nodes$id, value = TRUE)
+    if (id %in% made) nth_call(made)[[id]] else if (identical(id, "out:result")) "result" else ""
+  }
+  produced <- list()
+  if (!is.null(run)) {
+    made <- grep("^out:.*#[0-9]+$", names(run$values), value = TRUE)
+    if (length(made)) produced <- stats::setNames(run$values[made], nth_call(made))
+    overall <- grep("^res:", names(run$values), value = TRUE)
+    if (length(overall) == 1L) produced$result <- run$values[[overall]]
+  }
+  defaults <- tryCatch(as.list(formals(get(.estimator(graph$package), envir = asNamespace(graph$package)))),
+                       error = function(e) list())
+  viewer <- vapply(seq_len(nrow(nodes)), function(i) {
+    id <- nodes$id[[i]]
+    label <- nodes$label[[i]]
+    if (nodes$kind[[i]] == "function") {
+      row <- if (is.null(reference)) integer() else which(reference$Function == label)
+      if (!length(row)) return("")
+      return(sprintf("<h4 style=\"margin:0 0 6px 0\">%s()</h4><p style=\"margin:0 0 8px 0\">%s</p><pre style=\"margin:0;white-space:pre-wrap\">%s</pre>",
+                     .html_escape(label), .html_escape(reference$Purpose[[row[[1L]]]]),
+                     .html_escape(reference$Signature[[row[[1L]]]])))
+    }
+    value <- if (label %in% names(data)) data[[label]] else graph$values[[id]]
+    if (is.null(value)) value <- produced[[step_of(id)]]
+    if (is.null(value) && startsWith(id, "data:")) {
+      # A column of the input data: shown from the table that has it.
+      holder <- Filter(function(table) is.data.frame(table) && label %in% names(table), data)
+      if (length(holder)) value <- holder[[1L]][label]
+    }
+    if (!is.null(value)) return(.viewer_html(label, value, registry))
+    if (!startsWith(id, "in:") || !label %in% names(defaults) ||
+        identical(defaults[[label]], quote(expr = ))) {
+      return("")
+    }
+    sprintf("%s<p style=\"margin:0\">Not given here; the default is <code>%s</code>.</p>",
+            sprintf("<h4 style=\"margin:0 0 6px 0\">%s</h4>", .html_escape(label)),
+            .html_escape(paste(deparse(defaults[[label]]), collapse = " ")))
+  }, character(1L))
+  title <- ifelse(nzchar(viewer), paste0(title, "<br><i>Click to view</i>"), title)
   style <- list(
     `function` = list(shape = "ellipse", background = "#DCEBFA", border = "#2B6CB0"),
     dataset = list(shape = "box", background = "#F4F1E8", border = "#8A7F5C"),
@@ -793,7 +971,7 @@ cdm_workflow_widget <- function(graph, height = NULL, width = "100%") {
     shape = vapply(nodes$kind, function(kind) style[[kind]]$shape, character(1L)),
     color.background = vapply(nodes$kind, function(kind) style[[kind]]$background, character(1L)),
     color.border = vapply(nodes$kind, function(kind) style[[kind]]$border, character(1L)),
-    stringsAsFactors = FALSE
+    viewer = viewer, stringsAsFactors = FALSE
   )
   vis_edges <- data.frame(from = graph$edges$from, to = graph$edges$to,
                           label = unname(edge_label), title = graph$edges$label,
@@ -805,7 +983,8 @@ cdm_workflow_widget <- function(graph, height = NULL, width = "100%") {
   network <- visNetwork::visHierarchicalLayout(network, direction = "LR", sortMethod = "directed",
                                                levelSeparation = 300, nodeSpacing = 80)
   network <- visNetwork::visPhysics(network, enabled = FALSE)
-  visNetwork::visInteraction(network, dragNodes = TRUE, zoomView = TRUE, hover = TRUE)
+  network <- visNetwork::visInteraction(network, dragNodes = TRUE, zoomView = TRUE, hover = TRUE)
+  visNetwork::visEvents(network, click = .viewer_click)
 }
 
 .methodology_iri <- function(package) {

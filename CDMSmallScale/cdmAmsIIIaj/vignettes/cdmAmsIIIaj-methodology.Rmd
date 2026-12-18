@@ -49,8 +49,8 @@ quiet_kable <- function(...) suppressWarnings(knitr::kable(...))
 The graph below is an overview of what this vignette walks through. It was
 recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
 simulated data: boxes are the data sets and results, ellipses the package
-functions that were called, and plain text a parameter. Hover over a node for
-its columns or purpose, drag to move and scroll to zoom.
+functions that were called, and plain text a parameter. Click a node to see the
+data it held or the function's purpose; drag to move and scroll to zoom.
 
 ```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
 local({
@@ -208,9 +208,27 @@ knitr::kable(
 The graph below is read from the package's code by
 `cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
 ellipses are functions and plain text is a parameter. An arrow into a function
-is one of its arguments; an arrow out of it is its result. Hover over a node or
-an arrow for detail, drag to move and scroll to zoom.
+is one of its arguments; an arrow out of it is its result. Click a node to see
+what it holds: for an argument the simulated data or the values the estimator
+was called with here, for a result what the function produced, and for a
+function its purpose and signature. Drag to move and scroll to zoom.
 
-```{r workflow-overview, echo = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
-cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("cdmAmsIIIaj"))
+```{r workflow-overview, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIIIaj)
+  simulated <- suppressWarnings(simulate_ams_iiiaj_dataset())
+  arguments <- list(
+    baseline_data = simulated$baseline,
+    project_data = simulated$project,
+    leakage_data = simulated$leakage,
+    group_cols = "facility_id",
+    baseline_args = list(days_col = "days_in_period"),
+    project_args = list(days_col = "days_in_period")
+  )
+  cdmSemantic::cdm_workflow_widget(
+    cdmSemantic::cdm_workflow_static("cdmAmsIIIaj"),
+    data = arguments,
+    run = cdmSemantic::cdm_workflow_trace(do.call(estimate_emission_reductions_ams_iiiaj, arguments), "cdmAmsIIIaj")
+  )
+})
 ```
