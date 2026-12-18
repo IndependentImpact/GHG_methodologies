@@ -89,8 +89,8 @@ names(simulated)
 ```
 
 The simulation returns four tables. Each is shown in full below, in a table that
-can be searched and paged, followed for the three monitoring tables by the mean
-of every variable per facility.
+can be searched and paged; the three monitoring tables are each followed by a
+summary.
 
 ## Baseline data
 
@@ -98,14 +98,12 @@ of every variable per facility.
 data_table(simulated$baseline)
 ```
 
+The table below gives the mean of each baseline variable per facility over the
+monitoring periods, with its unit where the variable registry records one.
+
 ```{r simulated-baseline-summary}
-simulated$baseline |>
-  group_by(facility_id) |>
-  summarise(across(where(is.numeric) & !period, mean)) |>
-  tidyr::pivot_longer(-facility_id, names_to = "variable", values_to = "mean") |>
-  mutate(mean = signif(mean, 4)) |>
-  tidyr::pivot_wider(names_from = facility_id, values_from = mean) |>
-  knitr::kable()
+cdmSemantic::cdm_variable_means(simulated$baseline, variable_registry_ams_iiiaj(), by = "facility_id") |>
+  knitr::kable(align = "llrr")
 ```
 
 ## Project data
@@ -114,14 +112,12 @@ simulated$baseline |>
 data_table(simulated$project)
 ```
 
+The table below gives the mean of each project variable per facility over the
+monitoring periods, with its unit where the variable registry records one.
+
 ```{r simulated-project-summary}
-simulated$project |>
-  group_by(facility_id) |>
-  summarise(across(where(is.numeric) & !period, mean)) |>
-  tidyr::pivot_longer(-facility_id, names_to = "variable", values_to = "mean") |>
-  mutate(mean = signif(mean, 4)) |>
-  tidyr::pivot_wider(names_from = facility_id, values_from = mean) |>
-  knitr::kable()
+cdmSemantic::cdm_variable_means(simulated$project, variable_registry_ams_iiiaj(), by = "facility_id") |>
+  knitr::kable(align = "llrr")
 ```
 
 ## Leakage data
@@ -130,14 +126,12 @@ simulated$project |>
 data_table(simulated$leakage)
 ```
 
+The table below gives the mean of each leakage variable per facility over the
+monitoring periods, with its unit where the variable registry records one.
+
 ```{r simulated-leakage-summary}
-simulated$leakage |>
-  group_by(facility_id) |>
-  summarise(across(where(is.numeric) & !period, mean)) |>
-  tidyr::pivot_longer(-facility_id, names_to = "variable", values_to = "mean") |>
-  mutate(mean = signif(mean, 4)) |>
-  tidyr::pivot_wider(names_from = facility_id, values_from = mean) |>
-  knitr::kable()
+cdmSemantic::cdm_variable_means(simulated$leakage, variable_registry_ams_iiiaj(), by = "facility_id") |>
+  knitr::kable(align = "llrr")
 ```
 
 ## Applicability data

@@ -355,3 +355,61 @@ cdm_variable_registry <- function(package) {
   .check_registry(registry)
   tibble::as_tibble(registry)
 }
+
+# Symbols for the QUDT units the registries use; a unit not listed is shown
+# by the last part of its IRI.
+.unit_symbols <- c(
+  FRACTION = "fraction", PERCENT = "%", DAY = "d", HR = "h", YR = "a",
+  TONNE = "t", KiloGM = "kg", KiloM = "km", L = "L", M3 = "m\u00b3",
+  "MegaW-HR" = "MWh", "KiloW-HR" = "kWh", MegaJ = "MJ", GigaJ = "GJ", TeraJ = "TJ",
+  TonneCO2e = "tCO\u2082e",
+  TonneCO2ePerMegawattHour = "tCO\u2082e/MWh",
+  TonneCO2ePerGigajoule = "tCO\u2082e/GJ",
+  TonneCO2ePerTerajoule = "tCO\u2082e/TJ"
+)
+
+.unit_symbol <- function(unit) {
+  code <- sub("^.*[/#:]", "", unit)
+  known <- code %in% names(.unit_symbols)
+  code[known] <- unname(.unit_symbols[code[known]])
+  code[is.na(unit)] <- ""
+  code
+}
+
+#' Mean of each monitored variable per group
+#'
+#' Summarises a monitoring table for display: one row per numeric variable,
+#' with its unit from the variable registry and its mean in each group. The
+#' means are rounded to four significant digits and written out in full, so
+#' that a table of variables of very different sizes stays readable.
+#'
+#' @param data A monitoring table.
+#' @param registry The package's variable registry, as returned by
+#'   [cdm_variable_registry()].
+#' @param by Name of the column that identifies the groups, such as the site.
+#' @param drop Numeric columns that are not variables, such as the period
+#'   index.
+#'
+#' @return A tibble with the columns `Variable` and `Unit` and one character
+#'   column of formatted means per group. `Unit` is empty where the registry
+#'   records no unit.
+#' @examples
+#' \dontrun{
+#' simulated <- cdmAmsIIIh::simulate_ams_iiih_dataset()
+#' cdm_variable_means(simulated$baseline, cdmAmsIIIh::variable_registry_ams_iiih(), by = "site_id")
+#' }
+#' @export
+cdm_variable_means <- function(data, registry, by, drop = "period") {
+  variables <- setdiff(names(data)[vapply(data, is.numeric, logical(1L))], c(by, drop))
+  groups <- unique(as.character(data[[by]]))
+  out <- tibble::tibble(
+    Variable = variables,
+    Unit = .unit_symbol(registry$unit_qudt[match(variables, registry$r_name)])
+  )
+  for (group in groups) {
+    rows <- as.character(data[[by]]) == group
+    means <- vapply(variables, function(variable) mean(data[[variable]][rows], na.rm = TRUE), numeric(1L))
+    out[[group]] <- trimws(formatC(signif(unname(means), 4L), digits = 4L, format = "fg", big.mark = ","))
+  }
+  out
+}
