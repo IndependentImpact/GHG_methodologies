@@ -1,0 +1,179 @@
+---
+title: "Workflow Graphs: Two Ways to Obtain Them (Prototype)"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Workflow Graphs: Two Ways to Obtain Them (Prototype)}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include=FALSE}
+packages <- c("cdmAmsIa", "cdmAcm0012", "cdmAmsIIIh")
+has_packages <- all(vapply(c(packages, "visNetwork"), requireNamespace, logical(1), quietly = TRUE))
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>", eval = has_packages, warning = FALSE)
+library(cdmSemantic)
+
+# Data frames never print as console output: short ones become a plain table,
+# long ones an interactive table.
+registerS3method(
+  "knit_print", "data.frame",
+  function(x, ...) {
+    x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
+    table <- if (nrow(x) > 10) {
+      DT::datatable(
+        x,
+        rownames = FALSE,
+        options = list(pageLength = 10, lengthMenu = c(10, 25, 50, 100), scrollX = TRUE)
+      )
+    } else {
+      knitr::kable(x)
+    }
+    knitr::knit_print(table, ...)
+  },
+  envir = asNamespace("knitr")
+)
+```
+
+```{r unavailable, eval = !has_packages, echo = FALSE, results = "asis"}
+cat("> This article needs the packages `cdmAmsIa`, `cdmAcm0012`, `cdmAmsIIIh` and",
+    "`visNetwork`. They were not available when it was built, so its graphs are not shown.\n")
+```
+
+The "Workflow Overview" of a methodology vignette is a table of steps written
+by hand. This article tries two ways of producing instead a network of the
+functions and the data that flows between them, on three packages that are
+written in three different styles.
+
+- **From the code** (`cdm_workflow_static()`): the estimator's source is read
+  and followed. Nothing is run. What the graph shows is what the code says.
+- **From a run** (`cdm_workflow_trace()`): the estimator is run on simulated
+  data while every call to a package function is recorded. What the graph
+  shows is what happened.
+
+Both return the same structure, drawn by `cdm_workflow_widget()` and exported
+as Turtle by `cdm_workflow_ttl()`. In the graphs, boxes are data, ellipses are
+functions and plain text is a parameter. Hover over a node for its columns or
+purpose, and over an arrow for the argument it feeds. The graphs can be
+dragged and zoomed.
+
+# AMS-I.A: a chain of named results
+
+The estimator calls one function after another and gives each result a name.
+
+## From the code
+
+```{r ia-static}
+ia_static <- cdm_workflow_static("cdmAmsIa")
+cdm_workflow_widget(ia_static)
+```
+
+## From a run
+
+```{r ia-trace}
+ia_trace <- cdm_workflow_trace(
+  {
+    simulated <- cdmAmsIa::simulate_ams_ia_dataset()
+    cdmAmsIa::estimate_emission_reductions_ams_ia(
+      simulated, grid_emission_factor = 0.75, group_cols = "user_id"
+    )
+  },
+  "cdmAmsIa"
+)
+cdm_workflow_widget(ia_trace)
+```
+
+# ACM0012: equations inside an aggregation
+
+The estimator hands the data to `aggregate_monitoring_periods()`, which applies
+the equation functions to columns inside one `mutate()` call.
+
+## From the code
+
+```{r acm0012-static}
+acm0012_static <- cdm_workflow_static("cdmAcm0012")
+cdm_workflow_widget(acm0012_static, height = "640px")
+```
+
+## From a run
+
+```{r acm0012-trace}
+acm0012_trace <- cdm_workflow_trace(
+  cdmAcm0012::estimate_emission_reductions_acm0012(cdmAcm0012::simulate_acm0012_dataset()),
+  "cdmAcm0012"
+)
+cdm_workflow_widget(acm0012_trace)
+```
+
+# AMS-III.H: several input tables
+
+The estimator takes a baseline, a project and a leakage table and calls each
+equation function through `do.call()`.
+
+## From the code
+
+```{r iiih-static}
+iiih_static <- cdm_workflow_static("cdmAmsIIIh")
+cdm_workflow_widget(iiih_static)
+```
+
+## From a run
+
+```{r iiih-trace}
+tables <- cdmAmsIIIh::simulate_ams_iiih_dataset()
+iiih_trace <- cdm_workflow_trace(
+  cdmAmsIIIh::estimate_emission_reductions_ams_iiih(
+    baseline_data = tables$baseline,
+    project_data = tables$project,
+    leakage_data = tables$leakage,
+    group_cols = "site_id",
+    baseline_args = list(days_col = "days_in_period"),
+    project_args = list(days_col = "days_in_period")
+  ),
+  "cdmAmsIIIh"
+)
+cdm_workflow_widget(iiih_trace)
+```
+
+# What each approach found
+
+For every methodology package installed when this article was built: the
+number of exported equation functions, how many of them the graph read from
+the code shows as a step, and the number of points at which the code hides its
+workflow from that reading (`cdm_workflow_lint()`).
+
+```{r coverage}
+installed <- sort(grep("^cdmA", rownames(utils::installed.packages()), value = TRUE))
+coverage <- do.call(rbind, lapply(installed, function(package) {
+  graph <- cdm_workflow_static(package)
+  equations <- grep("^calculate_", getNamespaceExports(package), value = TRUE)
+  data.frame(
+    Package = package,
+    Equations = length(equations),
+    `Shown as a step` = sum(equations %in% graph$nodes$label),
+    Links = nrow(graph$edges),
+    `Lint findings` = nrow(cdm_workflow_lint(package)),
+    check.names = FALSE
+  )
+}))
+coverage
+```
+
+An equation that is not shown as a step is one that is itself built from other
+equation functions: it is opened up, and its parts are shown.
+
+The lint findings are the discipline the code-reading approach asks of a
+package:
+
+```{r lint}
+do.call(rbind, lapply(installed, cdm_workflow_lint))
+```
+
+# The same graph as Turtle
+
+The export uses P-Plan, an extension of PROV-O for plans: the workflow is a
+`p-plan:Plan`, each function call a `p-plan:Step`, and each data set or
+parameter a `p-plan:Variable`.
+
+```{r ttl, comment = ""}
+cat(utils::head(cdm_workflow_ttl(ia_static), 24), sep = "\n")
+```

@@ -77,6 +77,21 @@ jobs:
         run: |
           tools/fluree_demo.sh start
           echo "CDM_FLUREE_URL=http://127.0.0.1:8095" >> "$GITHUB_ENV"
+      # cdmSemantic's workflow-graph article draws the workflows of three
+      # methodology packages, which are not among its dependencies.
+      - name: Install the packages the workflow-graph article uses
+        if: ${{ steps.name.outputs.name == 'cdmSemantic' }}
+        run: |
+          pak::pkg_install(c(
+            "local::CDMSemantic/cdmSemantic",
+            "local::CDMSmallScale/cdmAmsIa",
+            "local::CDMLargeScale/cdmAcm0012",
+            "local::CDMSmallScale/cdmAmsIIIh",
+            "shaclR=github::NovaInstitute/shapeR",
+            "novaRush=github::NovaInstitute/novaRush",
+            "semanticModelR=?ignore"
+          ))
+        shell: Rscript {0}
       - name: Build pkgdown site
         run: Rscript tools/pkgdown/build_single_pkgdown.R --pkg "${{ matrix.package }}" --out "${{ runner.temp }}/site"
       - uses: actions/upload-artifact@v4
