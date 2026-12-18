@@ -15,21 +15,24 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 
+# An interactive table with a search box and a rows-per-page selector, also
+# called directly to show a data set in full whatever its length.
+data_table <- function(x) {
+  x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
+  DT::datatable(
+    x,
+    rownames = FALSE,
+    options = list(pageLength = 10, lengthMenu = c(10, 25, 50, 100), scrollX = TRUE)
+  )
+}
+
 # Data frames never print as console output: short ones become a plain table,
 # long ones an interactive table.
 registerS3method(
   "knit_print", "data.frame",
   function(x, ...) {
     x[] <- lapply(x, function(column) if (is.numeric(column)) signif(column, 6) else column)
-    table <- if (nrow(x) > 10) {
-      DT::datatable(
-        x,
-        rownames = FALSE,
-        options = list(pageLength = 10, lengthMenu = c(10, 25, 50, 100), scrollX = TRUE)
-      )
-    } else {
-      knitr::kable(x)
-    }
+    table <- if (nrow(x) > 10) data_table(x) else knitr::kable(x)
     knitr::knit_print(table, ...)
   },
   envir = asNamespace("knitr")
@@ -65,7 +68,65 @@ library(cdmAmsIIIe)
 library(dplyr)
 
 simulated <- simulate_ams_iiie_dataset(n_plants = 2, n_periods = 2, seed = 2024)
-str(simulated, max.level = 1)
+names(simulated)
+```
+
+The simulation returns four tables. Each is shown in full below, in a table that
+can be searched and paged, followed for the three monitoring tables by the mean
+of every variable per plant.
+
+## Baseline data
+
+```{r simulated-baseline}
+data_table(simulated$baseline)
+```
+
+```{r simulated-baseline-summary}
+simulated$baseline |>
+  group_by(plant_id) |>
+  summarise(across(where(is.numeric) & !period, mean)) |>
+  tidyr::pivot_longer(-plant_id, names_to = "variable", values_to = "mean") |>
+  mutate(mean = signif(mean, 4)) |>
+  tidyr::pivot_wider(names_from = plant_id, values_from = mean) |>
+  knitr::kable()
+```
+
+## Project data
+
+```{r simulated-project}
+data_table(simulated$project)
+```
+
+```{r simulated-project-summary}
+simulated$project |>
+  group_by(plant_id) |>
+  summarise(across(where(is.numeric) & !period, mean)) |>
+  tidyr::pivot_longer(-plant_id, names_to = "variable", values_to = "mean") |>
+  mutate(mean = signif(mean, 4)) |>
+  tidyr::pivot_wider(names_from = plant_id, values_from = mean) |>
+  knitr::kable()
+```
+
+## Leakage data
+
+```{r simulated-leakage}
+data_table(simulated$leakage)
+```
+
+```{r simulated-leakage-summary}
+simulated$leakage |>
+  group_by(plant_id) |>
+  summarise(across(where(is.numeric) & !period, mean)) |>
+  tidyr::pivot_longer(-plant_id, names_to = "variable", values_to = "mean") |>
+  mutate(mean = signif(mean, 4)) |>
+  tidyr::pivot_wider(names_from = plant_id, values_from = mean) |>
+  knitr::kable()
+```
+
+## Applicability data
+
+```{r simulated-applicability}
+data_table(simulated$applicability)
 ```
 
 # Check Applicability
