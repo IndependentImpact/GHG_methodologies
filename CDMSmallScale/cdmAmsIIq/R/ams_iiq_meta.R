@@ -53,6 +53,8 @@
 #'   group_cols = "building_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)}
 estimate_emission_reductions_ams_iiq <- function(baseline_data,
                                                 project_data,
                                                 leakage_data = NULL,

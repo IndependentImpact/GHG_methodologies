@@ -23,6 +23,11 @@ Tibble with the project emission column.
 \description{
 Estimates project emissions associated with auxiliary fossil fuel use or backup boilers.
 }
+\section{Equation}{
+
+\deqn{PE_y = Q^{BL}_y \times EF^{PR}}
+}
+
 \examples{
 output <- tibble::tibble(baseline_thermal_output_mwh = c(500, 620))
 calculate_project_emissions(output, project_emission_factor = 0.02)

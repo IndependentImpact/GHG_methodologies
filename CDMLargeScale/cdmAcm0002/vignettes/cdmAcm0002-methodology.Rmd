@@ -127,43 +127,11 @@ knitr::kable(totals)
 
 ## Function Reference
 
-```{r reference}
-reference_table <- tibble::tibble(
-  Function = c(
-    "check_applicability_grid_connection",
-    "check_applicability_renewable_technology",
-    "calculate_net_electricity_generation",
-    "calculate_baseline_emissions",
-    "calculate_project_emissions",
-    "calculate_emission_reductions",
-    "aggregate_monitoring_periods",
-    "estimate_emission_reductions_acm0002",
-    "simulate_acm0002_dataset"
-  ),
-  Signature = c(
-    "(connection_status, export_share = 1, minimum_export = 0.9)",
-    "(technology, allowed = c('wind', 'solar', 'hydro', 'geothermal', 'biomass'))",
-    "(gross_generation_mwh, auxiliary_consumption_mwh)",
-    "(net_electricity_mwh, combined_margin_ef)",
-    "(fossil_fuel_tj, fossil_emission_factor, electricity_import_mwh = 0, import_emission_factor = 0)",
-    "(baseline_emissions, project_emissions, leakage_emissions = 0)",
-    "(monitoring_data)",
-    "(monitoring_data)",
-    "(n_periods = 12, seed = NULL)"
-  ),
-  Purpose = c(
-    "Verify that the plant exports renewable electricity to the grid.",
-    "Ensure the generation technology is eligible under ACM0002.",
-    "Compute net electricity delivered to the grid.",
-    "Apply the combined margin emission factor to net electricity.",
-    "Estimate project emissions from fossil back-up systems and imports.",
-    "Derive emission reductions from baseline, project, and leakage values.",
-    "Summarise monitoring periods with emissions metrics.",
-    "Return project-level totals for reporting.",
-    "Generate synthetic monitoring datasets for testing and demos."
-  )
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0002"),
+  format = "html", escape = FALSE
 )
-knitr::kable(reference_table)
 ```
 
 ## Workflow Overview

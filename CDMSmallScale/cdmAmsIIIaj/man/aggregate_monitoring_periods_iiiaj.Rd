@@ -22,6 +22,11 @@ Aggregates monitoring data across reporting periods while preserving the
 specified grouping columns. Numeric measurement columns are summed while
 non-numeric columns are kept as distinct identifiers.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
+}
+
 \examples{
 monitoring <- tibble::tibble(
   facility_id = c("F1", "F1", "F2"),

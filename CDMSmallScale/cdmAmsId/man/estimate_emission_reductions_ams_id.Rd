@@ -15,3 +15,7 @@
 supply <- tibble::tibble(grid_id = c("A", "B"), electricity_mwh = c(900, 750))
 estimate_emission_reductions_ams_id(supply, baseline_emission_factor = 0.72)
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}

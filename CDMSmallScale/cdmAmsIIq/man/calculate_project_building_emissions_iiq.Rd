@@ -31,3 +31,7 @@ project <- tibble::tibble(
 )
 calculate_project_building_emissions_iiq(project, group_cols = "building_id")
 }
+\section{Equation}{
+
+\deqn{PE^{grid}_y = \sum_i EC^{PR}_{i,y} \times EF^{PR}_{i,y}}
+}

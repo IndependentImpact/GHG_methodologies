@@ -52,6 +52,11 @@ A tibble containing baseline energy, baseline emissions, project energy, project
 Composes the AMS-I.B equation helpers to estimate emission reductions for a dataset describing
 fossil fuel consumption displaced by a renewable mechanical energy system.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}
+
 \examples{
 fuel <- tibble::tibble(machine_id = c("pump-1", "pump-1", "mill-3"),
                        fuel_consumption = c(200, 180, 150),

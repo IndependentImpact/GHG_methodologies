@@ -33,6 +33,11 @@ Converts the project non-renewable biomass quantities into thermal energy
 using the project net calorific value. Mirrors
 \code{\link[=calculate_baseline_thermal_energy_iig]{calculate_baseline_thermal_energy_iig()}} with project-specific defaults.
 }
+\section{Equation}{
+
+\deqn{E^{PR}_y = NRB^{PR}_y \times NCV^{PR}_y}
+}
+
 \examples{
 project_nrb <- tibble::tibble(
   site_id = c("cookstove-1", "cookstove-2"),

@@ -31,6 +31,11 @@ Tibble with baseline thermal energy in MJ.
 Converts the non-renewable biomass consumption calculated under Equation (1)
 into useful thermal energy by applying the net calorific value (NCV).
 }
+\section{Equation}{
+
+\deqn{E^{BL}_y = NRB_y \times NCV_y}
+}
+
 \examples{
 biomass <- tibble::tibble(non_renewable_biomass_tonnes = c(10, 12))
 calculate_baseline_energy_content(biomass, ncv = 15)

@@ -35,6 +35,8 @@
 #' )
 #' calculate_baseline_emissions_iiiaj(baseline, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = \sum_i M^{proc}_{i,y} (EF^{vir}_{i} + f^{res}_{i,y} \times EF^{disp}_{i})}
 calculate_baseline_emissions_iiiaj <- function(data,
                                               material_processed_col = "material_processed_tonnes",
                                               virgin_emission_factor_col = "virgin_material_ef_tco2_per_tonne",
@@ -103,6 +105,8 @@ calculate_baseline_emissions_iiiaj <- function(data,
 #' )
 #' calculate_project_emissions_iiiaj(project, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i (E^{el}_{i,y} \times EF^{el}_{i} + F^{th}_{i,y} \times EF^{th}_{i} + S_{i,y} \times EF^{supp}_{i})}
 calculate_project_emissions_iiiaj <- function(data,
                                               electricity_consumption_col = "electricity_consumption_mwh",
                                               electricity_emission_factor_col = "electricity_ef_tco2_per_mwh",
@@ -185,6 +189,8 @@ calculate_project_emissions_iiiaj <- function(data,
 #' )
 #' calculate_leakage_emissions_iiiaj(leakage)
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i (M^{col}_{i,y} \times D_{i,y} \times EF^{trans}_{i} + R_{i,y} \times EF^{disp}_{i} + M^{out}_{i,y} \times f^{market}_{i,y} \times EF^{market}_{i})}
 calculate_leakage_emissions_iiiaj <- function(data,
                                               collected_material_col = "material_collected_tonnes",
                                               transport_distance_col = "transport_distance_km",
@@ -246,6 +252,8 @@ calculate_leakage_emissions_iiiaj <- function(data,
 #' leakage <- tibble::tibble(facility_id = "F1", leakage_emissions_tco2e = 5)
 #' calculate_emission_reductions_iiiaj(baseline, project, leakage, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 calculate_emission_reductions_iiiaj <- function(baseline_emissions,
                                                project_emissions,
                                                leakage_emissions,
@@ -289,6 +297,8 @@ calculate_emission_reductions_iiiaj <- function(baseline_emissions,
 #' )
 #' aggregate_monitoring_periods_iiiaj(monitoring, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
 aggregate_monitoring_periods_iiiaj <- function(data,
                                               group_cols,
                                               sum_cols = NULL) {

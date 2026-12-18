@@ -52,3 +52,13 @@ data <- simulate_acm0009_dataset(periods = 3, seed = 12)
 results <- estimate_emission_reductions_acm0009(data)
 results$total_emission_reductions
 ```
+
+# Function Reference
+
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0009"),
+  format = "html", escape = FALSE
+)
+```
+

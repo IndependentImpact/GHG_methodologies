@@ -36,6 +36,11 @@ helper aggregates tidy monitoring records to the project reporting periods,
 typically annual. Aggregation sums all numeric columns, preserving grouping
 identifiers and ordered monitoring boundaries.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
+}
+
 \examples{
 monitoring <- tibble::tibble(
   unit = rep("Kiln", 3),

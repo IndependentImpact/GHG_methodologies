@@ -37,6 +37,11 @@ Equation 2 covers emissions attributable to producing, transporting, and
 applying the biological inoculant. Users provide the inoculant application rate
 per hectare, the planted legume area, and an aggregate emission factor.
 }
+\section{Equation}{
+
+\deqn{PE^{inoc}_y = \sum_i R_{i,y} \times A_{i,y} \times EF^{inoc}_{i,y}}
+}
+
 \examples{
 project <- tibble::tibble(
   farm_id = c("A", "B"),

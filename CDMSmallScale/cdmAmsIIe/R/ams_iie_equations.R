@@ -29,6 +29,8 @@
 #' )
 #' calculate_baseline_building_emissions(baseline, group_cols = "building_id")
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = \sum_i Q^{th,BL}_{i,y} \times EF^{th,BL}_{i,y} + \sum_i E^{el,BL}_{i,y} \times EF^{el,BL}_{i,y}}
 calculate_baseline_building_emissions <- function(baseline_data,
                                                   thermal_energy_col = "baseline_thermal_energy_gj",
                                                   thermal_emission_factor_col = "baseline_thermal_emission_factor_tco2_per_gj",
@@ -119,6 +121,8 @@ calculate_baseline_building_emissions <- function(baseline_data,
 #' )
 #' calculate_project_building_emissions(project, group_cols = "building_id")
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i Q^{th,PR}_{i,y} \times EF^{th,PR}_{i,y} + \sum_i E^{el,PR}_{i,y} \times EF^{el,PR}_{i,y}}
 calculate_project_building_emissions <- function(project_data,
                                                  thermal_energy_col = "project_thermal_energy_gj",
                                                  thermal_emission_factor_col = "project_thermal_emission_factor_tco2_per_gj",
@@ -196,6 +200,8 @@ calculate_project_building_emissions <- function(project_data,
 #'                           leakage_emissions_tco2e = c(2.1, 1.5))
 #' calculate_leakage_emissions(leakage, group_cols = "building_id")
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i LE_{i,y}}
 calculate_leakage_emissions <- function(leakage_data,
                                         leakage_col = "leakage_emissions_tco2e",
                                         group_cols = NULL,
@@ -247,6 +253,8 @@ calculate_leakage_emissions <- function(leakage_data,
 #' leakage <- tibble::tibble(building_id = "Office_A", leakage_emissions_tco2e = 2.5)
 #' estimate_emission_reductions(baseline, project, leakage, group_cols = "building_id")
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 estimate_emission_reductions <- function(baseline_emissions,
                                          project_emissions,
                                          leakage_emissions = NULL,

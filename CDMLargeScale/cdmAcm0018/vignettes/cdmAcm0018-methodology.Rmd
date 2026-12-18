@@ -128,3 +128,13 @@ total generation, emissions, and emission reductions.
 ```{r portfolio}
 estimate_emission_reductions_acm0018(monitoring)
 ```
+
+# Function Reference
+
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0018"),
+  format = "html", escape = FALSE
+)
+```
+

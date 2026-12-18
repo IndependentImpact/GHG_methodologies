@@ -25,6 +25,8 @@
 #'                        net_calorific_value = c(43, 43, 42))
 #' estimate_emission_reductions_ams_ib(fuel, emission_factor = 0.00007)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 estimate_emission_reductions_ams_ib <- function(fuel_data,
                                                 consumption_col = "fuel_consumption",
                                                 ncv_col = "net_calorific_value",
@@ -164,6 +166,8 @@ estimate_emission_reductions_ams_ib <- function(fuel_data,
 #' data <- simulate_ams_ib_dataset(n_machines = 2, n_periods = 3)
 #' aggregate_monitoring_periods(data)
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
 aggregate_monitoring_periods <- function(monitoring_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "machine_id",

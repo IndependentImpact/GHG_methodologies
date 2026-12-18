@@ -35,6 +35,11 @@ baseline emissions, project emissions, and emission reductions.
 Summarises simulated or observed thermal energy data for each monitoring period, returning
 baseline thermal output, baseline emissions, project emissions, and emission reductions.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
+}
+
 \examples{
 data <- simulate_ams_ic_dataset(n_facilities = 2, n_periods = 3)
 aggregate_monitoring_periods(data)

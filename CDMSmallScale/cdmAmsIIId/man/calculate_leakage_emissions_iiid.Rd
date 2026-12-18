@@ -25,3 +25,7 @@ leakage <- tibble::tibble(
 )
 calculate_leakage_emissions_iiid(leakage)
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i LE_{i,y}}
+}

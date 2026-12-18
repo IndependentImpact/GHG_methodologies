@@ -24,6 +24,11 @@ A tibble with grouping columns (if provided) and a column named \code{baseline_t
 Implements Equation (1) of AMS-I.C by summing the useful thermal energy supplied to
 end users during the baseline scenario.
 }
+\section{Equation}{
+
+\deqn{Q^{BL}_y = \sum_i Q_{i,y}}
+}
+
 \examples{
 thermal <- tibble::tibble(facility_id = c("A", "B"), thermal_energy_mwh = c(800, 620))
 calculate_baseline_thermal_output(thermal)

@@ -39,6 +39,11 @@ to leguminous crops by upstream production and field emission factors. The
 helper accepts tidy data with fertilizer application quantities and returns a
 tibble containing total baseline emissions in tCO2e.
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i N_{i,y} \times (EF^{prod}_{i,y} + EF^{field}_{i,y})}
+}
+
 \examples{
 baseline <- tibble::tibble(
   farm_id = c("A", "B"),

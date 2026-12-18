@@ -33,6 +33,11 @@ Tibble with net emission reductions in tCO2e.
 The helper merges baseline, project, and leakage emission tables using the
 supplied grouping columns and computes net emission reductions.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}
+
 \examples{
 baseline <- tibble::tibble(facility_id = "F1", baseline_emissions_tco2e = 100)
 project <- tibble::tibble(facility_id = "F1", project_emissions_tco2e = 35)

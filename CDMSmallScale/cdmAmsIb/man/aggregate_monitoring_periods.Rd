@@ -37,6 +37,11 @@ project energy, project emissions, and emission reductions.
 Summarises monitoring data across reporting periods, combining baseline fuel consumption and
 residual project fossil energy to return period-level emission reductions.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
+}
+
 \examples{
 data <- simulate_ams_ib_dataset(n_machines = 2, n_periods = 3)
 aggregate_monitoring_periods(data)

@@ -59,6 +59,11 @@ process collected waste, including electricity, thermal fuels, and optional
 supplementary material inputs. The helper aggregates energy consumption into
 tCO2e using supplied emission factors.
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i (E^{el}_{i,y} \times EF^{el}_{i} + F^{th}_{i,y} \times EF^{th}_{i} + S_{i,y} \times EF^{supp}_{i})}
+}
+
 \examples{
 project <- tibble::tibble(
   facility_id = c("F1", "F1", "F2"),

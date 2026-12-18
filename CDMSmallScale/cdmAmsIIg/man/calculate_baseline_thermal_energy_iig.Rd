@@ -37,6 +37,11 @@ useful thermal energy using the net calorific value (NCV) of the baseline
 biomass feedstock. The NCV is summarised from the supplied baseline dataset
 and assumed to be constant within each grouping structure.
 }
+\section{Equation}{
+
+\deqn{E^{BL}_y = NRB^{BL}_y \times NCV^{BL}_y}
+}
+
 \examples{
 non_renewable <- tibble::tibble(
   site_id = c("cookstove-1", "cookstove-2"),

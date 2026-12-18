@@ -128,3 +128,13 @@ aggregate_monitoring_periods_iiig(
 ```
 
 The helpers and workflow wrapper simplify reproducing AMS-III.G calculations with tidy inputs while providing traceable applicability evidence.
+
+# Function Reference
+
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAmsIIIg"),
+  format = "html", escape = FALSE
+)
+```
+

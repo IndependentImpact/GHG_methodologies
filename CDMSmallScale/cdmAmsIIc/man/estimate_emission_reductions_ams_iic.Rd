@@ -37,6 +37,11 @@ Chains the AMS-II.C equation helpers to compute emission reductions for demand
 side efficiency projects. Provide baseline and project energy observations (in
 MWh) along with the emission factor for the displaced electricity or fuel.
 }
+\section{Equation}{
+
+\deqn{ER_y = (E_{BL,y} - E_{PR,y}) \times EF_y}
+}
+
 \examples{
 baseline <- tibble::tibble(site = c("A", "B"), baseline_energy_mwh = c(46, 28))
 project <- tibble::tibble(site = c("A", "B"), project_energy_mwh = c(24, 18))

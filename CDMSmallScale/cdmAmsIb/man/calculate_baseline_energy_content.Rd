@@ -31,6 +31,11 @@ baseline energy in MJ.
 Implements Equation (1) of AMS-I.B by converting baseline fossil fuel
 consumption into energy delivered to the mechanical equipment.
 }
+\section{Equation}{
+
+\deqn{E^{BL}_y = \sum_i FC^{BL}_{i,y} \times NCV^{BL}_{i,y}}
+}
+
 \examples{
 data <- tibble::tibble(machine_id = c("pump-1", "pump-1", "mill-3"),
                        fuel_consumption = c(200, 180, 150),

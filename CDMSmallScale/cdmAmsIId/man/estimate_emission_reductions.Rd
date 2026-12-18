@@ -43,6 +43,11 @@ column.
 Equation (4) combines baseline emissions, project emissions, and leakage to
 produce annual emission reductions for AMS-II.D project activities.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}
+
 \examples{
 baseline <- tibble::tibble(unit = "Kiln", baseline_emissions_tco2e = 120)
 project <- tibble::tibble(unit = "Kiln", project_emissions_tco2e = 72)

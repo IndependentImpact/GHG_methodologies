@@ -14,6 +14,8 @@
 #' calculate_baseline_generation(generation)
 #' @seealso [calculate_baseline_emissions()]
 #' @export
+#' @section Equation:
+#' \deqn{E^{BL}_y = \sum_i E_{i,y}}
 calculate_baseline_generation <- function(generation_data,
                                           generation_col = "generation_kwh",
                                           group_cols = NULL) {
@@ -55,6 +57,8 @@ calculate_baseline_generation <- function(generation_data,
 #' calculate_baseline_emissions(baseline, grid_emission_factor = 0.8)
 #' @seealso [calculate_emission_reductions()]
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = E^{BL}_y \times EF^{grid}}
 calculate_baseline_emissions <- function(baseline_generation,
                                          grid_emission_factor,
                                          output_col = "baseline_emissions_tco2e") {
@@ -94,6 +98,8 @@ calculate_baseline_emissions <- function(baseline_generation,
 #' baseline <- tibble::tibble(baseline_generation_kwh = c(2000, 3000))
 #' calculate_project_emissions(baseline)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = E^{BL}_y \times EF^{PR}}
 calculate_project_emissions <- function(baseline_generation,
                                         project_emission_factor = 0,
                                         output_col = "project_emissions_tco2e") {
@@ -126,6 +132,8 @@ calculate_project_emissions <- function(baseline_generation,
 #' project <- tibble::tibble(system_id = c("A", "B"), project_emissions_tco2e = c(0, 0))
 #' calculate_emission_reductions(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 calculate_emission_reductions <- function(baseline_emissions,
                                           project_emissions,
                                           baseline_col = "baseline_emissions_tco2e",

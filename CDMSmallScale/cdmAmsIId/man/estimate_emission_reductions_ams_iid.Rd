@@ -53,6 +53,11 @@ together with leakage estimates. The function delegates to
 \code{\link[=calculate_leakage_emissions]{calculate_leakage_emissions()}} before combining results with
 \code{\link[=estimate_emission_reductions]{estimate_emission_reductions()}}.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}
+
 \examples{
 baseline <- tibble::tibble(unit = "Kiln",
                            baseline_fuel_quantity = 1200,

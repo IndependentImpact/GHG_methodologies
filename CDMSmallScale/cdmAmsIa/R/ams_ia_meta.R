@@ -34,6 +34,8 @@
 #' generation <- tibble::tibble(user_id = c("A", "B"), generation_kwh = c(1200, 1500))
 #' estimate_emission_reductions_ams_ia(generation, grid_emission_factor = 0.8)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 estimate_emission_reductions_ams_ia <- function(generation_data,
                                                 grid_emission_factor,
                                                 project_emission_factor = 0,
@@ -115,6 +117,8 @@ estimate_emission_reductions_ams_ia <- function(generation_data,
 #' data <- simulate_ams_ia_dataset(n_users = 2, n_periods = 3)
 #' aggregate_monitoring_periods(data)
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
 aggregate_monitoring_periods <- function(generation_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "user_id",

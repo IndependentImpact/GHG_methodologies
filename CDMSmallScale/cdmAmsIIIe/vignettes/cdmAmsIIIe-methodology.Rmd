@@ -107,3 +107,13 @@ aggregate_monitoring_periods_iiie(period_results, group_cols = "plant_id", monit
 ```
 
 The helpers and workflow wrapper simplify reproducing AMS-III.E calculations with tidy inputs while providing traceable applicability evidence.
+
+# Function Reference
+
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAmsIIIe"),
+  format = "html", escape = FALSE
+)
+```
+

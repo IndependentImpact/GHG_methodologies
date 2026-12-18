@@ -25,3 +25,7 @@ baseline <- tibble::tibble(site_id = c("A", "B"), baseline_emissions_tco2e = c(9
 project <- tibble::tibble(site_id = c("A", "B"), project_emissions_tco2e = c(5, 8))
 calculate_emission_reductions(baseline, project)
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}

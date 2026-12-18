@@ -20,6 +20,8 @@
 #' thermal <- tibble::tibble(facility_id = c("A", "B"), thermal_energy_mwh = c(800, 620))
 #' estimate_emission_reductions_ams_ic(thermal, baseline_emission_factor = 0.25)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 estimate_emission_reductions_ams_ic <- function(thermal_data,
                                                 baseline_emission_factor,
                                                 project_emission_factor = 0,
@@ -95,6 +97,8 @@ estimate_emission_reductions_ams_ic <- function(thermal_data,
 #' data <- simulate_ams_ic_dataset(n_facilities = 2, n_periods = 3)
 #' aggregate_monitoring_periods(data)
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
 aggregate_monitoring_periods <- function(thermal_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "facility_id",

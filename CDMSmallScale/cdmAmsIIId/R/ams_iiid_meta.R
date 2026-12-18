@@ -27,6 +27,8 @@
 #' )
 #' aggregate_monitoring_periods_iiid(monitoring, group_cols = "farm_id")
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = (BE_{p,y} - PE_{p,y}) - LE_{p,y}}
 aggregate_monitoring_periods_iiid <- function(data,
                                               group_cols,
                                               sum_cols = c(
@@ -142,6 +144,8 @@ aggregate_monitoring_periods_iiid <- function(data,
 #'   group_cols = "farm_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = (BE_y - PE_y) - LE_y}
 estimate_emission_reductions_ams_iiid <- function(baseline_data,
                                                   project_data,
                                                   recovery_data = NULL,

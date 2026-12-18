@@ -28,6 +28,11 @@ Tibble with project emissions in tCO2e.
 Converts residual fossil energy consumption under the project scenario into
 project emissions using the supplied emission factor.
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i E^{PR}_{i,y} \times EF^{PR}_{i,y}}
+}
+
 \examples{
 project <- tibble::tibble(project_energy_mj = c(1000, 2000))
 calculate_project_emissions(project, project_emission_factor = 0.0001)

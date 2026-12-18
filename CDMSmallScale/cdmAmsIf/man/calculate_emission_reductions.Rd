@@ -17,3 +17,7 @@ baseline <- tibble::tibble(grid_id = c("A", "B"), baseline_emissions_tco2e = c(2
 project <- tibble::tibble(grid_id = c("A", "B"), project_emissions_tco2e = c(10, 12))
 calculate_emission_reductions(baseline, project)
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}

@@ -29,6 +29,11 @@ Tibble with baseline emissions in tCO2e.
 Applies the baseline emission factor representing displaced non-renewable
 biomass combustion to the baseline energy content estimated in Equation (2).
 }
+\section{Equation}{
+
+\deqn{BE_y = E^{BL}_y \times EF^{BL}_y}
+}
+
 \examples{
 energy <- tibble::tibble(baseline_energy_mj = c(150000, 180000))
 calculate_baseline_emissions(energy, emission_factor = 0.0001)

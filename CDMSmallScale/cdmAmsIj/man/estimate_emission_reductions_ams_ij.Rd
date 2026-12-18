@@ -35,3 +35,7 @@ estimate_emission_reductions_ams_ij(
   group_cols = "site_id"
 )
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}

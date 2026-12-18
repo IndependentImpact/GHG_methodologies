@@ -26,3 +26,7 @@ monitoring <- tibble::tibble(
 )
 calculate_project_onsite_energy_emissions_iiq(monitoring, group_cols = "building_id")
 }
+\section{Equation}{
+
+\deqn{PE^{onsite}_y = \sum_i ONS_{i,y} \times EF^{onsite}_{i,y}}
+}

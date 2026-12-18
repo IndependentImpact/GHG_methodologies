@@ -19,6 +19,8 @@
 #' project <- tibble::tibble(site = c("A", "B"), project_energy_mwh = c(24, 18))
 #' estimate_emission_reductions_ams_iic(baseline, project, emission_factor = 0.68)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = (E_{BL,y} - E_{PR,y}) \times EF_y}
 estimate_emission_reductions_ams_iic <- function(baseline_data,
                                                  project_data,
                                                  emission_factor,
@@ -80,6 +82,8 @@ estimate_emission_reductions_ams_iic <- function(baseline_data,
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = (\sum_i E_{BL,i,p,y} - \sum_i E_{PR,i,p,y}) \times EF_{p,y}}
 aggregate_monitoring_periods <- function(efficiency_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "site_id",

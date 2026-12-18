@@ -15,3 +15,7 @@ displaced fossil fuel or electric water heating.}
 output <- tibble::tibble(useful_thermal_output_mwh = c(500, 620))
 calculate_baseline_emissions(output, baseline_emission_factor = 0.25)
 }
+\section{Equation}{
+
+\deqn{BE_y = Q^{useful}_y \times EF^{BL}}
+}

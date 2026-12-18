@@ -44,6 +44,11 @@ column.
 Equation (4) combines baseline emissions, project emissions, and leakage to
 derive annual emission reductions for AMS-II.E building activities.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}
+
 \examples{
 baseline <- tibble::tibble(building_id = "Office_A", baseline_emissions_tco2e = 120)
 project <- tibble::tibble(building_id = "Office_A", project_emissions_tco2e = 72)

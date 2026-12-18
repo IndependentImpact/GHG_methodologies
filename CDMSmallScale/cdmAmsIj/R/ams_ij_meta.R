@@ -39,6 +39,8 @@
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 estimate_emission_reductions_ams_ij <- function(thermal_data,
                                                 baseline_emission_factor,
                                                 auxiliary_emission_factor = 0,
@@ -159,6 +161,8 @@ estimate_emission_reductions_ams_ij <- function(thermal_data,
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
 aggregate_monitoring_periods <- function(thermal_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "site_id",

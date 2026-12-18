@@ -36,6 +36,11 @@ Summarises simulated or observed generation data for each monitoring period, ret
 baseline generation, emissions, and emission reductions. The helper leverages the
 equation-level functions to maintain consistency with AMS-I.A calculations.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
+}
+
 \examples{
 data <- simulate_ams_ia_dataset(n_users = 2, n_periods = 3)
 aggregate_monitoring_periods(data)

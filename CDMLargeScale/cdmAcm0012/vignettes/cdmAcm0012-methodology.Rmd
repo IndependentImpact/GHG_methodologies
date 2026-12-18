@@ -116,17 +116,11 @@ estimate_emission_reductions_acm0012(simulated)
 
 ## Function Reference
 
-```{r}
-reference <- tibble::tribble(
-  ~Function, ~Signature, ~Purpose,
-  "check_waste_energy_fraction_acm0012", "(waste_energy_fraction, threshold = 0.75)", "Validate waste energy share",
-  "check_baseline_continuation_acm0012", "(baseline_operating_hours, project_operating_hours)", "Confirm baseline continuity",
-  "check_metering_uncertainty_acm0012", "(measurement_uncertainty)", "Ensure metering accuracy",
-  "simulate_acm0012_dataset", "(n_periods = 12, observations_per_period = 30, seed = NULL)", "Generate demonstration monitoring data",
-  "aggregate_monitoring_periods", "(monitoring_data)", "Summarise monitoring periods",
-  "estimate_emission_reductions_acm0012", "(monitoring_data)", "Portfolio totals"
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0012"),
+  format = "html", escape = FALSE
 )
-knitr::kable(reference)
 ```
 
 ## Workflow Overview

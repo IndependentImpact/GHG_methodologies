@@ -25,6 +25,8 @@
 #' )
 #' calculate_baseline_fertilizer_emissions_iiia(baseline)
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = \sum_i N_{i,y} \times (EF^{prod}_{i,y} + EF^{field}_{i,y})}
 calculate_baseline_fertilizer_emissions_iiia <- function(data,
                                                         fertilizer_use_col = "synthetic_n_applied_kg",
                                                         production_emission_factor_col = "production_ef_tco2_per_kg",
@@ -76,6 +78,8 @@ calculate_baseline_fertilizer_emissions_iiia <- function(data,
 #' )
 #' calculate_project_residual_fertilizer_emissions_iiia(project)
 #' @export
+#' @section Equation:
+#' \deqn{PE^{fert}_y = \sum_i N^{proj}_{i,y} \times (EF^{prod}_{i,y} + EF^{field}_{i,y})}
 calculate_project_residual_fertilizer_emissions_iiia <- function(data,
                                                                  fertilizer_use_col = "synthetic_n_applied_kg",
                                                                  production_emission_factor_col = "production_ef_tco2_per_kg",
@@ -117,6 +121,8 @@ calculate_project_residual_fertilizer_emissions_iiia <- function(data,
 #' )
 #' calculate_project_inoculant_emissions_iiia(project)
 #' @export
+#' @section Equation:
+#' \deqn{PE^{inoc}_y = \sum_i R_{i,y} \times A_{i,y} \times EF^{inoc}_{i,y}}
 calculate_project_inoculant_emissions_iiia <- function(data,
                                                        inoculant_rate_col = "inoculant_rate_kg_per_ha",
                                                        area_planted_col = "legume_area_ha",
@@ -163,6 +169,8 @@ calculate_project_inoculant_emissions_iiia <- function(data,
 #' )
 #' calculate_leakage_emissions_iiia(leakage)
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i LE_{i,y}}
 calculate_leakage_emissions_iiia <- function(data,
                                              leakage_col = "leakage_emissions_tco2e",
                                              group_cols = NULL) {
@@ -205,6 +213,8 @@ calculate_leakage_emissions_iiia <- function(data,
 #' )
 #' aggregate_monitoring_periods_iiia(results, group_cols = "farm_id", monitoring_col = "season")
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
 aggregate_monitoring_periods_iiia <- function(data,
                                               group_cols,
                                               monitoring_col = "monitoring_period") {
@@ -247,6 +257,8 @@ aggregate_monitoring_periods_iiia <- function(data,
 #'   project_inoculant_emissions_tco2e = 0.2)
 #' calculate_emission_reductions_iiia(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE^{fert}_y + PE^{inoc}_y + LE_y)}
 calculate_emission_reductions_iiia <- function(baseline_emissions,
                                                project_emissions,
                                                leakage_emissions = NULL,

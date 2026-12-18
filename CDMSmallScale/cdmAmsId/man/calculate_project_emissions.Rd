@@ -14,3 +14,7 @@
 supply <- tibble::tibble(baseline_electricity_mwh = c(400, 520))
 calculate_project_emissions(supply, project_emission_factor = 0.05)
 }
+\section{Equation}{
+
+\deqn{PE_y = E^{BL}_y \times EF^{PR}}
+}

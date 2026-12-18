@@ -28,6 +28,11 @@ A tibble with baseline emissions in tCO2e.
 Implements Equation (2) of AMS-I.B by multiplying the baseline energy content by
 the appropriate emission factor representing fossil fuel combustion.
 }
+\section{Equation}{
+
+\deqn{BE_y = E^{BL}_y \times EF^{BL}_y}
+}
+
 \examples{
 baseline_energy <- tibble::tibble(baseline_energy_mj = c(10000, 12000))
 calculate_baseline_emissions(baseline_energy, emission_factor = 0.00007)

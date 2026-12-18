@@ -38,3 +38,7 @@ estimate_emission_reductions_ams_ie(
   project_emission_factor = 0.00009
 )
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}

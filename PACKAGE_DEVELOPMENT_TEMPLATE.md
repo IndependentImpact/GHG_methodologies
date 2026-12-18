@@ -49,14 +49,17 @@ This repository hosts a collection of R packages implementing CDM methodologies.
   4. **Equation Walkthrough** — sequential execution of the equation-level helpers.
   5. **Monitoring Period Aggregation** — demonstration of `aggregate_monitoring_periods()` or the package-specific wrapper.
   6. **Meta-Function** — call to the high-level estimator tying the helpers together.
-  7. **Function Reference** — a table with exactly three columns (`Function`, `Signature`, `Purpose`) rendered via
-     `knitr::kable()`.
+  7. **Function Reference** — the table returned by `cdmSemantic::cdm_function_reference("<package>")`, rendered with
+     `knitr::kable(format = "html", escape = FALSE)`. It lists every exported function with its signature and, as its
+     purpose, the title of its help page. Never write this table out by hand. To show a function's equation in the table,
+     put it in the function's Roxygen block as `@section Equation:` followed by `\deqn{...}`.
   8. **Workflow Overview** — a tabular summary of the end-to-end steps.
 - Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
   (copy it from an existing vignette) that renders every data frame a chunk returns: a short one (10 rows or fewer, typically
   a result) as a plain `knitr::kable()` table, a long one as an interactive `DT::datatable()` with a search box and a rows-per-page selector. A chunk therefore only has to
   return the data frame. Add `DT` to `Suggests`. Do not wrap data frames in `print()` or a `list()`, which bypass the
-  method, and do not pass a long table to `knitr::kable()` directly.
+  method, and do not pass a long table to `knitr::kable()` directly. The function reference is the exception: it stays a
+  plain table so that its equations are typeset.
 - Keep a variable registry in `inst/registry/variable-registry.csv` (columns `r_name`, `ontology_iri`, `role`, `unit_qudt`,
   `datatype`, `status`) covering every column of the simulated monitoring data, and export `variable_registry_<code>()`,
   which returns it through `cdmSemantic::cdm_variable_registry()`. `Rscript tools/registry/derive_variable_registry.R <dir>`

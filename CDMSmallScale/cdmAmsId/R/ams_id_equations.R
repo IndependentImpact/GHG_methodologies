@@ -16,6 +16,8 @@
 #' supply <- tibble::tibble(grid_id = c("A", "B"), electricity_mwh = c(900, 750))
 #' calculate_baseline_electricity_supply(supply)
 #' @export
+#' @section Equation:
+#' \deqn{E^{BL}_y = \sum_i E_{i,y}}
 calculate_baseline_electricity_supply <- function(supply_data,
                                                   electricity_col = "electricity_mwh",
                                                   group_cols = NULL) {
@@ -59,6 +61,8 @@ calculate_baseline_electricity_supply <- function(supply_data,
 #' calculate_baseline_emissions(supply, baseline_emission_factor = 0.72)
 #' @seealso [calculate_emission_reductions()]
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = E^{BL}_y \times EF^{BL}}
 calculate_baseline_emissions <- function(baseline_supply,
                                          baseline_emission_factor,
                                          output_col = "baseline_emissions_tco2e") {
@@ -98,6 +102,8 @@ calculate_baseline_emissions <- function(baseline_supply,
 #' supply <- tibble::tibble(baseline_electricity_mwh = c(400, 520))
 #' calculate_project_emissions(supply, project_emission_factor = 0.05)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = E^{BL}_y \times EF^{PR}}
 calculate_project_emissions <- function(baseline_supply,
                                         project_emission_factor = 0,
                                         output_col = "project_emissions_tco2e") {
@@ -131,6 +137,8 @@ calculate_project_emissions <- function(baseline_supply,
 #' project <- tibble::tibble(grid_id = c("A", "B"), project_emissions_tco2e = c(10, 12))
 #' calculate_emission_reductions(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 calculate_emission_reductions <- function(baseline_emissions,
                                           project_emissions,
                                           baseline_col = "baseline_emissions_tco2e",

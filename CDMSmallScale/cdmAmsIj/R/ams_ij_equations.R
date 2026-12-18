@@ -15,6 +15,8 @@
 #' thermal <- tibble::tibble(site_id = c("A", "B"), useful_heat_mwh = c(420, 380))
 #' calculate_useful_thermal_output(thermal)
 #' @export
+#' @section Equation:
+#' \deqn{Q^{useful}_y = \sum_i Q_{i,y}}
 calculate_useful_thermal_output <- function(thermal_data,
                                             energy_col = "useful_heat_mwh",
                                             group_cols = NULL) {
@@ -58,6 +60,8 @@ calculate_useful_thermal_output <- function(thermal_data,
 #' calculate_baseline_emissions(output, baseline_emission_factor = 0.25)
 #' @seealso [calculate_emission_reductions()]
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = Q^{useful}_y \times EF^{BL}}
 calculate_baseline_emissions <- function(useful_output,
                                          baseline_emission_factor,
                                          output_col = "baseline_emissions_tco2e") {
@@ -101,6 +105,8 @@ calculate_baseline_emissions <- function(useful_output,
 #' auxiliary <- tibble::tibble(site_id = c("A", "B"), auxiliary_energy_mwh = c(50, 80))
 #' calculate_project_emissions_auxiliary(auxiliary, emission_factor = 0.18)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i AUX_{i,y} \times EF^{aux}_{i,y}}
 calculate_project_emissions_auxiliary <- function(auxiliary_data,
                                                   energy_col = "auxiliary_energy_mwh",
                                                   emission_factor = 0,
@@ -164,6 +170,8 @@ calculate_project_emissions_auxiliary <- function(auxiliary_data,
 #' project <- tibble::tibble(site_id = c("A", "B"), project_emissions_tco2e = c(5, 8))
 #' calculate_emission_reductions(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 calculate_emission_reductions <- function(baseline_emissions,
                                           project_emissions,
                                           baseline_col = "baseline_emissions_tco2e",

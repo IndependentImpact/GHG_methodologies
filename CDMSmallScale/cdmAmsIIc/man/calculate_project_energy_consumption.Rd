@@ -28,6 +28,11 @@ Implements Equation (2) of AMS-II.C by aggregating the monitored project
 energy consumption for the efficient technology. Inputs mirror
 \code{\link[=calculate_baseline_energy_consumption]{calculate_baseline_energy_consumption()}} to ease piping workflows.
 }
+\section{Equation}{
+
+\deqn{E_{PR,y} = \sum_i E_{PR,i,y}}
+}
+
 \examples{
 project <- tibble::tibble(site = c("A", "A", "B"),
                           project_energy_mwh = c(8, 16, 18))

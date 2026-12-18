@@ -59,3 +59,13 @@ period_summary
 totals <- estimate_emission_reductions_acm0006(monitoring)
 totals
 ```
+
+# Function Reference
+
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0006"),
+  format = "html", escape = FALSE
+)
+```
+

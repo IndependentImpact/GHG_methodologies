@@ -17,3 +17,7 @@
 data <- simulate_ams_if_dataset(n_grids = 2, n_periods = 3)
 aggregate_monitoring_periods(data)
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
+}

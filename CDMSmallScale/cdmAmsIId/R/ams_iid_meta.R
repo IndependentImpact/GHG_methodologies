@@ -40,6 +40,8 @@
 #' leakage <- tibble::tibble(unit = "Kiln", leakage_emissions_tco2e = 5)
 #' estimate_emission_reductions_ams_iid(baseline, project, leakage, group_cols = "unit")
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 estimate_emission_reductions_ams_iid <- function(baseline_data,
                                                  project_data,
                                                  leakage_data = NULL,
@@ -102,6 +104,8 @@ estimate_emission_reductions_ams_iid <- function(baseline_data,
 #'   group_cols = "unit"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
 aggregate_monitoring_periods <- function(monitoring_data,
                                          period_col = "monitoring_period",
                                          group_cols = NULL,

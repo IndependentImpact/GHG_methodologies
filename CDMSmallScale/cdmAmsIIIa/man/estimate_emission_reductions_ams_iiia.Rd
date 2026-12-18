@@ -73,3 +73,7 @@ estimate_emission_reductions_ams_iiia(
   group_cols = "farm_id"
 )
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}

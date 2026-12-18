@@ -25,6 +25,11 @@ Leakage may arise when displaced fertilizer is used elsewhere or when inoculant
 production triggers upstream emissions outside the project boundary. Provide a
 tibble containing leakage emissions in tCO2e.
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i LE_{i,y}}
+}
+
 \examples{
 leakage <- tibble::tibble(
   farm_id = c("A", "B"),

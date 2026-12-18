@@ -38,3 +38,7 @@ aggregate_monitoring_periods_iig(
 data <- simulate_ams_iig_dataset(n_sites = 2, n_periods = 2, seed = 42)
 aggregate_monitoring_periods_iig(data)
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y} - LE_{p,y}}
+}

@@ -44,6 +44,11 @@ thermal fuels and electricity consumption in buildings. This function accepts
 tidy baseline data and multiplies each energy stream by its emission factor,
 returning grouped totals in tonnes of CO2e.
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i Q^{th,BL}_{i,y} \times EF^{th,BL}_{i,y} + \sum_i E^{el,BL}_{i,y} \times EF^{el,BL}_{i,y}}
+}
+
 \examples{
 baseline <- tibble::tibble(
   building_id = c("Office_A", "Office_B"),

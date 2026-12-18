@@ -26,6 +26,8 @@
 #'   project_args = list(days_col = "days_in_period")
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 estimate_emission_reductions_ams_iiiaj <- function(baseline_data,
                                                    project_data,
                                                    leakage_data,

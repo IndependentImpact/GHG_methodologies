@@ -27,6 +27,8 @@
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{NRB^{BL}_y = \sum_i FC^{BL}_{i,y} \times f^{NR}_{i,y}}
 calculate_baseline_non_renewable_biomass_iig <- function(baseline_data,
                                                         consumption_col = "baseline_biomass_consumption_tonnes",
                                                         fraction_col = "baseline_non_renewable_fraction",
@@ -86,6 +88,8 @@ calculate_baseline_non_renewable_biomass_iig <- function(baseline_data,
 #' )
 #' calculate_project_non_renewable_biomass_iig(project, group_cols = "site_id")
 #' @export
+#' @section Equation:
+#' \deqn{NRB^{PR}_y = \sum_i FC^{PR}_{i,y} \times f^{NR}_{i,y}}
 calculate_project_non_renewable_biomass_iig <- function(project_data,
                                                         project_consumption_col = "project_biomass_consumption_tonnes",
                                                         project_fraction_col = "project_non_renewable_fraction",
@@ -131,6 +135,8 @@ calculate_project_non_renewable_biomass_iig <- function(project_data,
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{E^{BL}_y = NRB^{BL}_y \times NCV^{BL}_y}
 calculate_baseline_thermal_energy_iig <- function(non_renewable_biomass,
                                                   biomass_col = "baseline_non_renewable_biomass_tonnes",
                                                   baseline_data,
@@ -171,6 +177,8 @@ calculate_baseline_thermal_energy_iig <- function(non_renewable_biomass,
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{E^{PR}_y = NRB^{PR}_y \times NCV^{PR}_y}
 calculate_project_thermal_energy_iig <- function(non_renewable_biomass,
                                                  biomass_col = "project_non_renewable_biomass_tonnes",
                                                  project_data,
@@ -270,6 +278,8 @@ calculate_thermal_energy_iig <- function(non_renewable_biomass,
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{EM_y = \sum_i E_{i,y} \times EF_{i,y}}
 calculate_emissions_from_energy_iig <- function(energy_data,
                                                 energy_col = "baseline_thermal_energy_mj",
                                                 factor_data,
@@ -346,6 +356,8 @@ calculate_emissions_from_energy_iig <- function(energy_data,
 #' )
 #' calculate_leakage_emissions_iig(leakage, group_cols = "site_id")
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i LE_{i,y}}
 calculate_leakage_emissions_iig <- function(leakage_data = NULL,
                                             leakage_col = "leakage_emissions_tco2e",
                                             group_cols = NULL,
@@ -401,6 +413,8 @@ calculate_leakage_emissions_iig <- function(leakage_data = NULL,
 #' project <- tibble::tibble(site_id = "cookstove-1", project_emissions_tco2e = 4.2)
 #' calculate_emission_reductions_iig(baseline, project, group_cols = "site_id")
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y - LE_y}
 calculate_emission_reductions_iig <- function(baseline_emissions,
                                               project_emissions,
                                               leakage_emissions = NULL,

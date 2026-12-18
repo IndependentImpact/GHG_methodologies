@@ -40,6 +40,11 @@ Implements Equation (1) of AMS-I.E by applying the fraction of non-renewable
 biomass to the observed biomass consumption and aggregating across the
 specified grouping variables.
 }
+\section{Equation}{
+
+\deqn{NRB_y = \sum_i B_{i,y} \times f^{NR}_{i,y}}
+}
+
 \examples{
 data <- tibble::tibble(
   user_id = c("cookstove-1", "cookstove-2"),

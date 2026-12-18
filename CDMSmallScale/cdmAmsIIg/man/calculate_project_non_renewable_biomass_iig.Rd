@@ -31,6 +31,11 @@ the monitored project biomass consumption. The helper mirrors
 \code{\link[=calculate_baseline_non_renewable_biomass_iig]{calculate_baseline_non_renewable_biomass_iig()}} but uses project-specific
 column defaults.
 }
+\section{Equation}{
+
+\deqn{NRB^{PR}_y = \sum_i FC^{PR}_{i,y} \times f^{NR}_{i,y}}
+}
+
 \examples{
 project <- tibble::tibble(
   site_id = c("cookstove-1", "cookstove-2"),

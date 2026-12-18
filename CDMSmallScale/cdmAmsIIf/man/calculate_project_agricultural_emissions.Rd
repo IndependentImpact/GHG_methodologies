@@ -39,3 +39,7 @@ project <- tibble::tibble(
 )
 calculate_project_agricultural_emissions(project, group_cols = "facility_id")
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i Fuel^{PR}_{i,y} \times EF^{fuel,PR}_{i,y} + \sum_i E^{el,PR}_{i,y} \times EF^{el,PR}_{i,y}}
+}
