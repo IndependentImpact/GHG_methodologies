@@ -1,5 +1,5 @@
 test_that("the reference lists every exported function with its signature and title", {
-  reference <- cdm_function_reference("cdmSemantic")
+  reference <- cdm_function_reference("cdmSemantic", html = FALSE)
   expect_named(reference, c("Function", "Signature", "Purpose"))
   exported <- getNamespaceExports("cdmSemantic")
   expect_setequal(reference$Function, exported)
@@ -37,4 +37,16 @@ test_that("a display equation on the help page is appended to the purpose", {
   expect_equal(.rd_text(.rd_tag(rd, "\\title")), "Baseline emissions")
   plain <- tools::parse_Rd(textConnection(c("\\name{g}", "\\alias{g}", "\\title{No equation}")))
   expect_true(is.na(.rd_equation(plain)))
+})
+
+test_that("the HTML form sets names and signatures as code", {
+  reference <- cdm_function_reference("cdmSemantic")
+  plain <- cdm_function_reference("cdmSemantic", html = FALSE)
+  expect_equal(reference$Function, paste0("<code>", plain$Function, "</code>"))
+  row <- reference[plain$Function == "cdm_monitoring_transaction", ]
+  expect_equal(
+    row$Signature,
+    "<code>(data, registry, activity_iri, period_col = &quot;period&quot;, table = NULL)</code>"
+  )
+  expect_equal(.html_escape("a < b & c > d"), "a &lt; b &amp; c &gt; d")
 })

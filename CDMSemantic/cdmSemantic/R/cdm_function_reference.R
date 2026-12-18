@@ -25,6 +25,15 @@
   NA_character_
 }
 
+.html_escape <- function(text) {
+  text <- gsub("&", "&amp;", text, fixed = TRUE)
+  text <- gsub("<", "&lt;", text, fixed = TRUE)
+  text <- gsub(">", "&gt;", text, fixed = TRUE)
+  # As entities, quotes survive renderers that would otherwise curl them.
+  text <- gsub("\"", "&quot;", text, fixed = TRUE)
+  gsub("'", "&#39;", text, fixed = TRUE)
+}
+
 .signature <- function(fn) {
   args <- formals(fn)
   if (is.null(args)) return("()")
@@ -54,9 +63,13 @@
 #' its documentation the way a table written out by hand does.
 #'
 #' @param package Name of an installed or loaded package.
-#' @param equations If `TRUE`, the first display equation of a function's help
-#'   page (a `\deqn{}` in its Roxygen block) is appended to its purpose as
-#'   inline LaTeX on a new line, for tables rendered to HTML without escaping.
+#' @param html If `TRUE` (the default), the table is marked up for an HTML
+#'   table rendered without escaping, such as
+#'   `knitr::kable(format = "html", escape = FALSE)`: function names and
+#'   signatures are set as code, and the first display equation of a
+#'   function's help page (a `\deqn{}` in its Roxygen block) is appended to its
+#'   purpose as inline LaTeX on a new line. If `FALSE`, every column is plain
+#'   text and equations are left out.
 #'
 #' @return A tibble with one row per exported function and the columns
 #'   `Function`, `Signature` and `Purpose`. Applicability checks come first,
@@ -65,7 +78,7 @@
 #' @examples
 #' cdm_function_reference("cdmSemantic")
 #' @export
-cdm_function_reference <- function(package, equations = TRUE) {
+cdm_function_reference <- function(package, html = TRUE) {
   namespace <- asNamespace(package)
   exports <- getNamespaceExports(namespace)
   exports <- exports[vapply(exports, function(name) {
@@ -86,15 +99,20 @@ cdm_function_reference <- function(package, equations = TRUE) {
     rd <- pages[[c(own, at)[[1L]]]]
     title <- .rd_text(.rd_tag(rd, "\\title"))
     single <- length(own) > 0L || length(aliases[[at[[1L]]]]) == 1L
-    equation <- if (equations && single) .rd_equation(rd) else NA_character_
+    equation <- if (html && single) .rd_equation(rd) else NA_character_
+    if (html) title <- .html_escape(title)
     if (is.na(equation)) title else paste0(title, "<br>\\(", equation, "\\)")
   }, character(1L))
 
+  signature <- unname(vapply(
+    exports, function(name) .signature(get(name, envir = namespace)), character(1L)
+  ))
+  # Set as code so that an HTML renderer leaves the quotes and underscores of
+  # names and default values as written.
+  as_code <- function(text) if (html) paste0("<code>", .html_escape(text), "</code>") else text
   tibble::tibble(
-    Function = exports,
-    Signature = unname(vapply(
-      exports, function(name) .signature(get(name, envir = namespace)), character(1L)
-    )),
+    Function = as_code(exports),
+    Signature = as_code(signature),
     Purpose = unname(purpose)
   )
 }

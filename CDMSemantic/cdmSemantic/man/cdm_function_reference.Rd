@@ -4,14 +4,18 @@
 \alias{cdm_function_reference}
 \title{Function reference of a methodology package}
 \usage{
-cdm_function_reference(package, equations = TRUE)
+cdm_function_reference(package, html = TRUE)
 }
 \arguments{
 \item{package}{Name of an installed or loaded package.}
 
-\item{equations}{If \code{TRUE}, the first display equation of a function's help
-page (a \verb{\deqn{}} in its Roxygen block) is appended to its purpose as
-inline LaTeX on a new line, for tables rendered to HTML without escaping.}
+\item{html}{If \code{TRUE} (the default), the table is marked up for an HTML
+table rendered without escaping, such as
+\code{knitr::kable(format = "html", escape = FALSE)}: function names and
+signatures are set as code, and the first display equation of a
+function's help page (a \verb{\deqn{}} in its Roxygen block) is appended to its
+purpose as inline LaTeX on a new line. If \code{FALSE}, every column is plain
+text and equations are left out.}
 }
 \value{
 A tibble with one row per exported function and the columns
