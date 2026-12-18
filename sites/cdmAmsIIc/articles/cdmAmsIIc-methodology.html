@@ -766,37 +766,10 @@ site_04
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_energy_consumption()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_energy_consumption()`"</span>,</span>
-<span>    <span class="st">"`calculate_energy_savings()`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions()`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods()`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iic()`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iic_dataset()`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_energy_consumption(baseline_data, energy_col = \"baseline_energy_mwh\", group_cols = NULL, output_col = \"baseline_energy_mwh\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_energy_consumption(project_data, energy_col = \"project_energy_mwh\", group_cols = NULL, output_col = \"project_energy_mwh\")`"</span>,</span>
-<span>    <span class="st">"`calculate_energy_savings(baseline_energy, project_energy, baseline_col = \"baseline_energy_mwh\", project_col = \"project_energy_mwh\", output_col = \"energy_savings_mwh\")`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions(energy_savings, emission_factor, savings_col = \"energy_savings_mwh\", output_col = \"emission_reductions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods(efficiency_data, monitoring_cols = c(\"year\", \"month\"), group_cols = \"site_id\", baseline_energy_col = \"baseline_energy_mwh\", project_energy_col = \"project_energy_mwh\", emission_factor_col = \"emission_factor_tco2e_mwh\")`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iic(baseline_data, project_data, emission_factor, group_cols = NULL, baseline_energy_col = \"baseline_energy_mwh\", project_energy_col = \"project_energy_mwh\")`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iic_dataset(n_sites = 8, n_periods = 12, start_year = 2023, start_month = 1, baseline_energy_mean = 120, project_energy_mean = 75, emission_factor = 0.62)`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Aggregates baseline energy consumption prior to efficiency upgrades.&lt;br&gt;\\(E_{BL,y} = \\sum_i E_{BL,i,y}\\)"</span>,</span>
-<span>    <span class="st">"Summarises monitored project energy use for efficient technologies.&lt;br&gt;\\(E_{PR,y} = \\sum_i E_{PR,i,y}\\)"</span>,</span>
-<span>    <span class="st">"Computes energy savings as the difference between baseline and project energy.&lt;br&gt;\\(ES_y = E_{BL,y} - E_{PR,y}\\)"</span>,</span>
-<span>    <span class="st">"Converts energy savings to emission reductions using emission factors.&lt;br&gt;\\(ER_y = ES_y \\times EF_y\\)"</span>,</span>
-<span>    <span class="st">"Rolls monitoring data to reporting periods with energy and emission summaries.&lt;br&gt;\\(ER_{p,y} = (\\sum_i E_{BL,i,p,y} - \\sum_i E_{PR,i,p,y}) \\times EF_{p,y}\\)"</span>,</span>
-<span>    <span class="st">"High-level wrapper composing baseline, project, and reduction helpers.&lt;br&gt;\\(ER_y = (E_{BL,y} - E_{PR,y}) \\times EF_y\\)"</span>,</span>
-<span>    <span class="st">"Generates representative efficiency datasets for demonstrations and tests."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">function_reference</span>, format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIc"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
 <th style="text-align:left;">
@@ -812,86 +785,184 @@ Purpose
 <tbody>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_baseline_energy_consumption.html">calculate_baseline_energy_consumption()</a></code>
+<code>check_applicability_energy_savings</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_baseline_energy_consumption(baseline_data, energy_col = "baseline_energy_mwh", group_cols = NULL, output_col = "baseline_energy_mwh")</code>
+<code>(annual_energy_savings_mwh, threshold_mwh = 60000)</code>
 </td>
 <td style="text-align:left;">
-Aggregates baseline energy consumption prior to efficiency
-upgrades.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{BL,y} = \sum_i E_{BL,i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_project_energy_consumption.html">calculate_project_energy_consumption()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_project_energy_consumption(project_data, energy_col = "project_energy_mwh", group_cols = NULL, output_col = "project_energy_mwh")</code>
-</td>
-<td style="text-align:left;">
-Summarises monitored project energy use for efficient
-technologies.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{PR,y} = \sum_i E_{PR,i,y}</annotation></semantics></math>
+Check AMS-II.C energy savings threshold
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_energy_savings.html">calculate_energy_savings()</a></code>
+<code>check_applicability_monitoring</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_energy_savings(baseline_energy, project_energy, baseline_col = "baseline_energy_mwh", project_col = "project_energy_mwh", output_col = "energy_savings_mwh")</code>
+<code>(monitoring_approach, allowed_approaches =
+c("continuous_metering", "periodic_sampling",
+"calibrated_nameplate"))</code>
 </td>
 <td style="text-align:left;">
-Computes energy savings as the difference between baseline and project
-energy.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>S</mi><mi>y</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ES_y = E_{BL,y} - E_{PR,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_emission_reductions.html">calculate_emission_reductions()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_emission_reductions(energy_savings, emission_factor, savings_col = "energy_savings_mwh", output_col = "emission_reductions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Converts energy savings to emission reductions using emission
-factors.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>E</mi><msub><mi>S</mi><mi>y</mi></msub><mo>×</mo><mi>E</mi><msub><mi>F</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = ES_y \times EF_y</annotation></semantics></math>
+Check AMS-II.C monitoring approach
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/aggregate_monitoring_periods.html">aggregate_monitoring_periods()</a></code>
+<code>check_applicability_technology</code>
 </td>
 <td style="text-align:left;">
-<code>aggregate_monitoring_periods(efficiency_data, monitoring_cols = c("year", "month"), group_cols = "site_id", baseline_energy_col = "baseline_energy_mwh", project_energy_col = "project_energy_mwh", emission_factor_col = "emission_factor_tco2e_mwh")</code>
+<code>(technology, allowed_technologies = c("efficient_lighting",
+"efficient_motors", "hvac_optimization", "refrigeration_efficiency",
+"variable_speed_drives", "compressed_air_improvement"))</code>
 </td>
 <td style="text-align:left;">
-Rolls monitoring data to reporting periods with energy and emission
-summaries.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>E</mi><msub><mi>F</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = (\sum_i E_{BL,i,p,y} - \sum_i E_{PR,i,p,y}) \times EF_{p,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/estimate_emission_reductions_ams_iic.html">estimate_emission_reductions_ams_iic()</a></code>
-</td>
-<td style="text-align:left;">
-<code>estimate_emission_reductions_ams_iic(baseline_data, project_data, emission_factor, group_cols = NULL, baseline_energy_col = "baseline_energy_mwh", project_energy_col = "project_energy_mwh")</code>
-</td>
-<td style="text-align:left;">
-High-level wrapper composing baseline, project, and reduction
-helpers.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>E</mi><msub><mi>F</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = (E_{BL,y} - E_{PR,y}) \times EF_y</annotation></semantics></math>
+Check AMS-II.C technology eligibility
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/simulate_ams_iic_dataset.html">simulate_ams_iic_dataset()</a></code>
+<code>check_applicability_technology_type</code>
 </td>
 <td style="text-align:left;">
-<code>simulate_ams_iic_dataset(n_sites = 8, n_periods = 12, start_year = 2023, start_month = 1, baseline_energy_mean = 120, project_energy_mean = 75, emission_factor = 0.62)</code>
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
 </td>
 <td style="text-align:left;">
-Generates representative efficiency datasets for demonstrations and
-tests.
+Check AMS-II.C energy efficiency technology applicability (semantic)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_energy_consumption</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, energy_col = "baseline_energy_mwh", group_cols =
+NULL, output_col = "baseline_energy_mwh")</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline energy consumption (Equation
+1)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{BL,y} = \sum_i E_{BL,i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions</code>
+</td>
+<td style="text-align:left;">
+<code>(energy_savings, savings_col = "energy_savings_mwh",
+emission_factor, output_col = "emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions (Equation
+4)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>E</mi><msub><mi>S</mi><mi>y</mi></msub><mo>×</mo><mi>E</mi><msub><mi>F</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = ES_y \times EF_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_energy_savings</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_energy, project_energy, baseline_col =
+"baseline_energy_mwh", project_col = "project_energy_mwh", output_col =
+"energy_savings_mwh")</code>
+</td>
+<td style="text-align:left;">
+Calculate energy savings (Equation
+3)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>S</mi><mi>y</mi></msub><mo>=</mo><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ES_y = E_{BL,y} - E_{PR,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_energy_consumption</code>
+</td>
+<td style="text-align:left;">
+<code>(project_data, energy_col = "project_energy_mwh", group_cols =
+NULL, output_col = "project_energy_mwh")</code>
+</td>
+<td style="text-align:left;">
+Calculate project energy consumption (Equation
+2)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E_{PR,y} = \sum_i E_{PR,i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods</code>
+</td>
+<td style="text-align:left;">
+<code>(efficiency_data, monitoring_cols = c("year", "month"), group_cols
+= "site_id", baseline_energy_col = "baseline_energy_mwh",
+project_energy_col = "project_energy_mwh", emission_factor_col =
+"emission_factor_tco2e_mwh")</code>
+</td>
+<td style="text-align:left;">
+Aggregate AMS-II.C monitoring data by
+period<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>i</mi><mo>,</mo><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>E</mi><msub><mi>F</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = (\sum_i E_{BL,i,p,y} - \sum_i E_{PR,i,p,y}) \times EF_{p,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iic</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, emission_factor, group_cols = NULL,
+baseline_energy_col = "baseline_energy_mwh", project_energy_col =
+"project_energy_mwh")</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions under
+AMS-II.C<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>E</mi><mrow><mi>B</mi><mi>L</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><msub><mi>E</mi><mrow><mi>P</mi><mi>R</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>×</mo><mi>E</mi><msub><mi>F</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = (E_{BL,y} - E_{PR,y}) \times EF_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iic_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_sites = 10, n_periods = 12, start_year = 2023, start_month = 1,
+mean_baseline_mwh = 1800, sd_baseline_mwh = 260, savings_fraction =
+0.35, emission_factor_tco2e_mwh = 0.68)</code>
+</td>
+<td style="text-align:left;">
+Simulate a dataset compliant with AMS-II.C
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>assess_ams_iic_applicability</code>
+</td>
+<td style="text-align:left;">
+<code>(annual_energy_savings_mwh, technologies, monitoring_approach,
+threshold_mwh = 60000, allowed_technologies = c("efficient_lighting",
+"efficient_motors", "hvac_optimization", "refrigeration_efficiency",
+"variable_speed_drives", "compressed_air_improvement"),
+allowed_approaches = c("continuous_metering", "periodic_sampling",
+"calibrated_nameplate"))</code>
+</td>
+<td style="text-align:left;">
+Assess combined AMS-II.C applicability conditions
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_ams_iic_technology_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load AMS-II.C technology applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iic</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-II.C
 </td>
 </tr>
 </tbody>

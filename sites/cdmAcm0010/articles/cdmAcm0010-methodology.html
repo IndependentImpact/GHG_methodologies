@@ -481,51 +481,157 @@ capture and combust biogas.</p>
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"check_applicability_feedstock_mix"</span>,</span>
-<span>    <span class="st">"calculate_baseline_emissions_acm0010"</span>,</span>
-<span>    <span class="st">"estimate_emission_reductions_acm0010"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"(feedstock, eligible = 0.7)"</span>,</span>
-<span>    <span class="st">"(cod_removed_kg, methane_conversion_factor, methane_fraction = 0.67, gwp_ch4 = 28)"</span>,</span>
-<span>    <span class="st">"(data, gwp_ch4 = 28, methane_density = 0.0007168)"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Validate eligible feedstock composition"</span>,</span>
-<span>    <span class="st">"Compute baseline emissions from COD removal"</span>,</span>
-<span>    <span class="st">"Run the end-to-end ACM0010 estimator"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">reference</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAcm0010"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
-<colgroup>
-<col width="22%">
-<col width="50%">
-<col width="26%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Function</th>
-<th align="left">Signature</th>
-<th align="left">Purpose</th>
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
-<td align="left">check_applicability_feedstock_mix</td>
-<td align="left">(feedstock, eligible = 0.7)</td>
-<td align="left">Validate eligible feedstock composition</td>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_baseline_system</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_system)</code>
+</td>
+<td style="text-align:left;">
+Validate ACM0010 baseline system applicability
+</td>
 </tr>
-<tr class="even">
-<td align="left">calculate_baseline_emissions_acm0010</td>
-<td align="left">(cod_removed_kg, methane_conversion_factor,
-methane_fraction = 0.67, gwp_ch4 = 28)</td>
-<td align="left">Compute baseline emissions from COD removal</td>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_feedstock_mix</code>
+</td>
+<td style="text-align:left;">
+<code>(feedstock, eligible = 0.7)</code>
+</td>
+<td style="text-align:left;">
+Validate ACM0010 feedstock mix applicability
+</td>
 </tr>
-<tr class="odd">
-<td align="left">estimate_emission_reductions_acm0010</td>
-<td align="left">(data, gwp_ch4 = 28, methane_density = 0.0007168)</td>
-<td align="left">Run the end-to-end ACM0010 estimator</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_emissions_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(cod_removed_kg, methane_conversion_factor, methane_fraction =
+0.67, gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Baseline methane emissions under ACM0010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_cod_removed_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(cod_in_mg_l, cod_out_mg_l, flow_m3)</code>
+</td>
+<td style="text-align:left;">
+Calculate COD removed under ACM0010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(electricity_consumed_mwh, grid_emission_factor,
+additional_leakage = 0)</code>
+</td>
+<td style="text-align:left;">
+Leakage emissions for ACM0010 projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_net_emission_reductions_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline, project, leakage)</code>
+</td>
+<td style="text-align:left;">
+Net emission reductions under ACM0010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(methane_recovered_m3, combustion_efficiency, methane_density =
+0.0007168, gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Project emissions for ACM0010 systems
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(data, period_col = "period")</code>
+</td>
+<td style="text-align:left;">
+Aggregate ACM0010 monitoring periods
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>(data, gwp_ch4 = 28, methane_density = 0.0007168)</code>
+</td>
+<td style="text-align:left;">
+Estimate ACM0010 emission reductions
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_acm0010_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(periods = 12, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate monitoring data for ACM0010
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>convert_methane_volume_to_mass</code>
+</td>
+<td style="text-align:left;">
+<code>(volume_m3, methane_density = 0.0007168)</code>
+</td>
+<td style="text-align:left;">
+Convert methane volume to mass
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_acm0010</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for ACM0010
+</td>
 </tr>
 </tbody>
 </table>

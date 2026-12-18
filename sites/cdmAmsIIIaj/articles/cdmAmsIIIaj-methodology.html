@@ -342,124 +342,178 @@ and aggregate monitoring periods.</p>
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"calculate_baseline_emissions_iiiaj"</span>,</span>
-<span>    <span class="st">"calculate_project_emissions_iiiaj"</span>,</span>
-<span>    <span class="st">"calculate_leakage_emissions_iiiaj"</span>,</span>
-<span>    <span class="st">"calculate_emission_reductions_iiiaj"</span>,</span>
-<span>    <span class="st">"aggregate_monitoring_periods_iiiaj"</span>,</span>
-<span>    <span class="st">"estimate_emission_reductions_ams_iiiaj"</span>,</span>
-<span>    <span class="st">"check_applicability_material_quality_iiiaj"</span>,</span>
-<span>    <span class="st">"check_applicability_collection_network_iiiaj"</span>,</span>
-<span>    <span class="st">"check_applicability_monitoring_plan_iiiaj"</span>,</span>
-<span>    <span class="st">"simulate_ams_iiiaj_dataset"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"(data, material_processed_col, ...)"</span>,</span>
-<span>    <span class="st">"(data, electricity_consumption_col, ...)"</span>,</span>
-<span>    <span class="st">"(data, collected_material_col, ...)"</span>,</span>
-<span>    <span class="st">"(baseline, project, leakage, ...)"</span>,</span>
-<span>    <span class="st">"(data, group_cols, sum_cols = NULL)"</span>,</span>
-<span>    <span class="st">"(baseline_data, project_data, leakage_data, ...)"</span>,</span>
-<span>    <span class="st">"(data, material_type_col, ...)"</span>,</span>
-<span>    <span class="st">"(data, segregation_rate_col, ...)"</span>,</span>
-<span>    <span class="st">"(data, throughput_monitoring_col, ...)"</span>,</span>
-<span>    <span class="st">"(n_facilities = 3, n_periods = 4, seed = NULL)"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Implements baseline equation (1) for avoided virgin and disposal emissions.&lt;br&gt;\\(BE_y = \\sum_i M^{proc}_{i,y} (EF^{vir}_{i} + f^{res}_{i,y} \\times EF^{disp}_{i})\\)"</span>,</span>
-<span>    <span class="st">"Implements project equation (2) for energy and auxiliary material emissions.&lt;br&gt;\\(PE_y = \\sum_i (E^{el}_{i,y} \\times EF^{el}_{i} + F^{th}_{i,y} \\times EF^{th}_{i} + S_{i,y} \\times EF^{supp}_{i})\\)"</span>,</span>
-<span>    <span class="st">"Implements leakage equation (3) covering logistics and market effects.&lt;br&gt;\\(LE_y = \\sum_i (M^{col}_{i,y} \\times D_{i,y} \\times EF^{trans}_{i} + R_{i,y} \\times EF^{disp}_{i} + M^{out}_{i,y} \\times f^{market}_{i,y} \\times EF^{market}_{i})\\)"</span>,</span>
-<span>    <span class="st">"Combines equations to deliver net emission reductions.&lt;br&gt;\\(ER_y = BE_y - (PE_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Aggregates monitoring data across reporting periods.&lt;br&gt;\\(ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})\\)"</span>,</span>
-<span>    <span class="st">"Runs the full AMS-III.AJ estimation workflow.&lt;br&gt;\\(ER_y = BE_y - (PE_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Tests recycled material quality applicability conditions."</span>,</span>
-<span>    <span class="st">"Evaluates collection network applicability conditions."</span>,</span>
-<span>    <span class="st">"Verifies monitoring plan applicability conditions."</span>,</span>
-<span>    <span class="st">"Generates simulated datasets for analysis and testing."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span> <span class="op"><a href="https://magrittr.tidyverse.org/reference/pipe.html" class="external-link">%&gt;%</a></span></span>
-<span>  <span class="fu">quiet_kable</span><span class="op">(</span>escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIIaj"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
-<colgroup>
-<col width="13%">
-<col width="14%">
-<col width="71%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Function</th>
-<th align="left">Signature</th>
-<th align="left">Purpose</th>
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
-<td align="left">calculate_baseline_emissions_iiiaj</td>
-<td align="left">(data, material_processed_col, …)</td>
-<td align="left">Implements baseline equation (1) for avoided virgin and
-disposal
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>c</mi></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>v</mi><mi>i</mi><mi>r</mi></mrow></msubsup><mo>+</mo><msubsup><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>r</mi><mi>e</mi><mi>s</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>p</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">BE_y = \sum_i M^{proc}_{i,y} (EF^{vir}_{i} + f^{res}_{i,y} \times EF^{disp}_{i})</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_collection_network_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, segregation_rate_col = "segregation_rate",
+coverage_rate_col = "coverage_rate", logistics_score_col =
+"logistics_score", min_segregation = 0.6, min_coverage = 0.7,
+min_logistics_score = 0.7, group_cols = NULL)</code>
+</td>
+<td style="text-align:left;">
+Check collection network applicability conditions
 </td>
 </tr>
-<tr class="even">
-<td align="left">calculate_project_emissions_iiiaj</td>
-<td align="left">(data, electricity_consumption_col, …)</td>
-<td align="left">Implements project equation (2) for energy and
-auxiliary material
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>e</mi><mi>l</mi></mrow></msubsup><mo>+</mo><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>t</mi><mi>h</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>t</mi><mi>h</mi></mrow></msubsup><mo>+</mo><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>s</mi><mi>u</mi><mi>p</mi><mi>p</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">PE_y = \sum_i (E^{el}_{i,y} \times EF^{el}_{i} + F^{th}_{i,y} \times EF^{th}_{i} + S_{i,y} \times EF^{supp}_{i})</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_material_quality_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, material_type_col = "material_type", contamination_rate_col
+= "contamination_rate", specification_met_col = "specification_met",
+max_contamination = 0.1, allowed_materials = c("paper", "cardboard",
+"plastics", "metals", "glass"), group_cols = NULL)</code>
+</td>
+<td style="text-align:left;">
+Check recycled material quality applicability conditions
 </td>
 </tr>
-<tr class="odd">
-<td align="left">calculate_leakage_emissions_iiiaj</td>
-<td align="left">(data, collected_material_col, …)</td>
-<td align="left">Implements leakage equation (3) covering logistics and
-market
-effects.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>c</mi><mi>o</mi><mi>l</mi></mrow></msubsup><mo>×</mo><msub><mi>D</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>t</mi><mi>r</mi><mi>a</mi><mi>n</mi><mi>s</mi></mrow></msubsup><mo>+</mo><msub><mi>R</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>p</mi></mrow></msubsup><mo>+</mo><msubsup><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msubsup><mo>×</mo><msubsup><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>k</mi><mi>e</mi><mi>t</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>k</mi><mi>e</mi><mi>t</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">LE_y = \sum_i (M^{col}_{i,y} \times D_{i,y} \times EF^{trans}_{i} + R_{i,y} \times EF^{disp}_{i} + M^{out}_{i,y} \times f^{market}_{i,y} \times EF^{market}_{i})</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_monitoring_plan_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, throughput_monitoring_col = "throughput_monitoring",
+residual_tracking_col = "residual_tracking", calibration_events_col =
+"calibration_events", min_calibration_events = 1, group_cols =
+NULL)</code>
+</td>
+<td style="text-align:left;">
+Check monitoring plan applicability conditions
 </td>
 </tr>
-<tr class="even">
-<td align="left">calculate_emission_reductions_iiiaj</td>
-<td align="left">(baseline, project, leakage, …)</td>
-<td align="left">Combines equations to deliver net emission
-reductions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_emissions_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, material_processed_col = "material_processed_tonnes",
+virgin_emission_factor_col = "virgin_material_ef_tco2_per_tonne",
+disposal_emission_factor_col = "baseline_disposal_ef_tco2_per_tonne",
+residual_fraction_col = "residual_fraction", days_col = NULL, group_cols
+= NULL, output_col = "baseline_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline emissions for AMS-III.AJ
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>p</mi><mi>r</mi><mi>o</mi><mi>c</mi></mrow></msubsup><mo stretchy="false" form="prefix">(</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>v</mi><mi>i</mi><mi>r</mi></mrow></msubsup><mo>+</mo><msubsup><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>r</mi><mi>e</mi><mi>s</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>p</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">BE_y = \sum_i M^{proc}_{i,y} (EF^{vir}_{i} + f^{res}_{i,y} \times EF^{disp}_{i})</annotation></semantics></math>
 </td>
 </tr>
-<tr class="odd">
-<td align="left">aggregate_monitoring_periods_iiiaj</td>
-<td align="left">(data, group_cols, sum_cols = NULL)</td>
-<td align="left">Aggregates monitoring data across reporting
-periods.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions,
+group_cols = NULL, output_col = "net_emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate net emission reductions for AMS-III.AJ
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
 </td>
 </tr>
-<tr class="even">
-<td align="left">estimate_emission_reductions_ams_iiiaj</td>
-<td align="left">(baseline_data, project_data, leakage_data, …)</td>
-<td align="left">Runs the full AMS-III.AJ estimation
-workflow.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, collected_material_col = "material_collected_tonnes",
+transport_distance_col = "transport_distance_km", transport_ef_col =
+"transport_ef_tco2_per_tkm", residual_disposal_col =
+"residual_disposal_tonnes", residual_disposal_ef_col =
+"residual_disposal_ef_tco2_per_tonne", market_leakage_fraction_col =
+"market_leakage_fraction", market_emission_factor_col =
+"market_emission_factor_tco2_per_tonne", group_cols = NULL, output_col =
+"leakage_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate leakage emissions for AMS-III.AJ
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>c</mi><mi>o</mi><mi>l</mi></mrow></msubsup><mo>×</mo><msub><mi>D</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>t</mi><mi>r</mi><mi>a</mi><mi>n</mi><mi>s</mi></mrow></msubsup><mo>+</mo><msub><mi>R</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>d</mi><mi>i</mi><mi>s</mi><mi>p</mi></mrow></msubsup><mo>+</mo><msubsup><mi>M</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msubsup><mo>×</mo><msubsup><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>k</mi><mi>e</mi><mi>t</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>m</mi><mi>a</mi><mi>r</mi><mi>k</mi><mi>e</mi><mi>t</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">LE_y = \sum_i (M^{col}_{i,y} \times D_{i,y} \times EF^{trans}_{i} + R_{i,y} \times EF^{disp}_{i} + M^{out}_{i,y} \times f^{market}_{i,y} \times EF^{market}_{i})</annotation></semantics></math>
 </td>
 </tr>
-<tr class="odd">
-<td align="left">check_applicability_material_quality_iiiaj</td>
-<td align="left">(data, material_type_col, …)</td>
-<td align="left">Tests recycled material quality applicability
-conditions.</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, electricity_consumption_col =
+"electricity_consumption_mwh", electricity_emission_factor_col =
+"electricity_ef_tco2_per_mwh", thermal_fuel_consumption_col =
+"thermal_fuel_consumption_gj", thermal_fuel_emission_factor_col =
+"thermal_fuel_ef_tco2_per_gj", supplementary_material_col =
+"supplementary_material_tonnes", supplementary_material_ef_col =
+"supplementary_material_ef_tco2_per_tonne", group_cols = NULL,
+output_col = "project_emissions_tco2e", days_col = NULL)</code>
+</td>
+<td style="text-align:left;">
+Calculate project emissions for AMS-III.AJ
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>e</mi><mi>l</mi></mrow></msubsup><mo>+</mo><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>t</mi><mi>h</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>t</mi><mi>h</mi></mrow></msubsup><mo>+</mo><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>i</mi><mrow><mi>s</mi><mi>u</mi><mi>p</mi><mi>p</mi></mrow></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">PE_y = \sum_i (E^{el}_{i,y} \times EF^{el}_{i} + F^{th}_{i,y} \times EF^{th}_{i} + S_{i,y} \times EF^{supp}_{i})</annotation></semantics></math>
+</td>
 </tr>
-<tr class="even">
-<td align="left">check_applicability_collection_network_iiiaj</td>
-<td align="left">(data, segregation_rate_col, …)</td>
-<td align="left">Evaluates collection network applicability
-conditions.</td>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(data, group_cols, sum_cols = NULL)</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring periods for AMS-III.AJ
+data<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})</annotation></semantics></math>
+</td>
 </tr>
-<tr class="odd">
-<td align="left">check_applicability_monitoring_plan_iiiaj</td>
-<td align="left">(data, throughput_monitoring_col, …)</td>
-<td align="left">Verifies monitoring plan applicability conditions.</td>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, leakage_data, group_cols,
+baseline_args = NULL, project_args = NULL, leakage_args = NULL)</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions for AMS-III.AJ recycling
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+</td>
 </tr>
-<tr class="even">
-<td align="left">simulate_ams_iiiaj_dataset</td>
-<td align="left">(n_facilities = 3, n_periods = 4, seed = NULL)</td>
-<td align="left">Generates simulated datasets for analysis and
-testing.</td>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iiiaj_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_facilities = 3, n_periods = 4, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate AMS-III.AJ monitoring datasets
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iiiaj</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-III.AJ
+</td>
 </tr>
 </tbody>
 </table>

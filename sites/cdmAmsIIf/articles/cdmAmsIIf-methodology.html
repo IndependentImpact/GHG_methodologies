@@ -979,37 +979,10 @@ facility_03
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_agricultural_emissions()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_agricultural_emissions()`"</span>,</span>
-<span>    <span class="st">"`calculate_leakage_emissions_iif()`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions_iif()`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods_iif()`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iif()`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iif_dataset()`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_agricultural_emissions(baseline_data, fuel_energy_col = \"baseline_fuel_energy_gj\", fuel_emission_factor_col = \"baseline_fuel_emission_factor_tco2_per_gj\", electricity_col = \"baseline_electricity_mwh\", electricity_emission_factor_col = \"baseline_electricity_emission_factor_tco2_per_mwh\", group_cols = NULL, output_col = \"baseline_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_agricultural_emissions(project_data, fuel_energy_col = \"project_fuel_energy_gj\", fuel_emission_factor_col = \"project_fuel_emission_factor_tco2_per_gj\", electricity_col = \"project_electricity_mwh\", electricity_emission_factor_col = \"project_electricity_emission_factor_tco2_per_mwh\", group_cols = NULL, output_col = \"project_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_leakage_emissions_iif(leakage_data, leakage_col = \"leakage_emissions_tco2e\", group_cols = NULL, output_col = \"leakage_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions_iif(baseline_emissions, project_emissions, leakage_emissions = NULL, baseline_col = \"baseline_emissions_tco2e\", project_col = \"project_emissions_tco2e\", leakage_col = \"leakage_emissions_tco2e\", output_col = \"emission_reductions_tco2e\", group_cols = NULL)`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods_iif(monitoring_data, period_col = \"monitoring_period\", group_cols = NULL, summarise_cols = NULL, output_col = \"monitoring_period\")`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iif(baseline_data, project_data, leakage_data = NULL, group_cols = NULL, baseline_args = list(), project_args = list(), leakage_args = list(), reduction_args = list())`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iif_dataset(n_facilities = 6, n_periods = 12, start_year = 2023, start_month = 1, baseline_electricity_mean = 140, baseline_fuel_mean = 420, electricity_savings = 0.22, fuel_savings = 0.38, fuel_switch_reduction = 0.35)`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Aggregates baseline fossil fuel and electricity use into emissions.&lt;br&gt;\\(BE_y = \\sum_i Fuel^{BL}_{i,y} \\times EF^{fuel,BL}_{i,y} + \\sum_i E^{el,BL}_{i,y} \\times EF^{el,BL}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Summarises project energy use into comparable emission totals.&lt;br&gt;\\(PE_y = \\sum_i Fuel^{PR}_{i,y} \\times EF^{fuel,PR}_{i,y} + \\sum_i E^{el,PR}_{i,y} \\times EF^{el,PR}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Collects leakage emissions associated with agricultural interventions.&lt;br&gt;\\(LE_y = \\sum_i LE_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Computes emission reductions from baseline, project, and leakage components.&lt;br&gt;\\(ER_y = BE_y - (PE_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Rolls monitoring data to reporting periods for downstream analysis.&lt;br&gt;\\(ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})\\)"</span>,</span>
-<span>    <span class="st">"Wrapper orchestrating the baseline, project, leakage, and reduction helpers.&lt;br&gt;\\(ER_y = BE_y - (PE_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Generates representative agricultural monitoring datasets for demos and tests."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">function_reference</span>, format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIf"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
 <th style="text-align:left;">
@@ -1025,86 +998,169 @@ Purpose
 <tbody>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_baseline_agricultural_emissions.html">calculate_baseline_agricultural_emissions()</a></code>
+<code>check_applicability_energy_intensity_iif</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_baseline_agricultural_emissions(baseline_data, fuel_energy_col = "baseline_fuel_energy_gj", fuel_emission_factor_col = "baseline_fuel_emission_factor_tco2_per_gj", electricity_col = "baseline_electricity_mwh", electricity_emission_factor_col = "baseline_electricity_emission_factor_tco2_per_mwh", group_cols = NULL, output_col = "baseline_emissions_tco2e")</code>
+<code>(baseline_data, project_data, energy_col =
+"baseline_total_energy_mwh", project_energy_col =
+"project_total_energy_mwh", output_col = "service_level_indicator",
+tolerance = 0.1)</code>
 </td>
 <td style="text-align:left;">
-Aggregates baseline fossil fuel and electricity use into
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><mi>u</mi><mi>e</mi><msubsup><mi>l</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>f</mi><mi>u</mi><mi>e</mi><mi>l</mi><mo>,</mo><mi>B</mi><mi>L</mi></mrow></msubsup><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = \sum_i Fuel^{BL}_{i,y} \times EF^{fuel,BL}_{i,y} + \sum_i E^{el,BL}_{i,y} \times EF^{el,BL}_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_project_agricultural_emissions.html">calculate_project_agricultural_emissions()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_project_agricultural_emissions(project_data, fuel_energy_col = "project_fuel_energy_gj", fuel_emission_factor_col = "project_fuel_emission_factor_tco2_per_gj", electricity_col = "project_electricity_mwh", electricity_emission_factor_col = "project_electricity_emission_factor_tco2_per_mwh", group_cols = NULL, output_col = "project_emissions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Summarises project energy use into comparable emission
-totals.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><mi>u</mi><mi>e</mi><msubsup><mi>l</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>f</mi><mi>u</mi><mi>e</mi><mi>l</mi><mo>,</mo><mi>P</mi><mi>R</mi></mrow></msubsup><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE_y = \sum_i Fuel^{PR}_{i,y} \times EF^{fuel,PR}_{i,y} + \sum_i E^{el,PR}_{i,y} \times EF^{el,PR}_{i,y}</annotation></semantics></math>
+Check AMS-II.F energy intensity criterion
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_leakage_emissions_iif.html">calculate_leakage_emissions_iif()</a></code>
+<code>check_applicability_fuel_switching_iif</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_leakage_emissions_iif(leakage_data, leakage_col = "leakage_emissions_tco2e", group_cols = NULL, output_col = "leakage_emissions_tco2e")</code>
+<code>(baseline_data, project_data, energy_col =
+"baseline_thermal_energy_gj", emission_factor_col =
+"baseline_thermal_emission_factor_tco2_per_gj", project_energy_col =
+"project_thermal_energy_gj", project_emission_factor_col =
+"project_thermal_emission_factor_tco2_per_gj")</code>
 </td>
 <td style="text-align:left;">
-Collects leakage emissions associated with agricultural
-interventions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>L</mi><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">LE_y = \sum_i LE_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_emission_reductions_iif.html">calculate_emission_reductions_iif()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_emission_reductions_iif(baseline_emissions, project_emissions, leakage_emissions = NULL, baseline_col = "baseline_emissions_tco2e", project_col = "project_emissions_tco2e", leakage_col = "leakage_emissions_tco2e", output_col = "emission_reductions_tco2e", group_cols = NULL)</code>
-</td>
-<td style="text-align:left;">
-Computes emission reductions from baseline, project, and leakage
-components.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+Check AMS-II.F fuel switching criterion
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/aggregate_monitoring_periods_iif.html">aggregate_monitoring_periods_iif()</a></code>
+<code>check_applicability_monitoring_iif</code>
 </td>
 <td style="text-align:left;">
-<code>aggregate_monitoring_periods_iif(monitoring_data, period_col = "monitoring_period", group_cols = NULL, summarise_cols = NULL, output_col = "monitoring_period")</code>
+<code>(monitoring_data, required_cols = c("project_total_energy_mwh",
+"service_level_indicator", "operating_hours"))</code>
 </td>
 <td style="text-align:left;">
-Rolls monitoring data to reporting periods for downstream
-analysis.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/estimate_emission_reductions_ams_iif.html">estimate_emission_reductions_ams_iif()</a></code>
-</td>
-<td style="text-align:left;">
-<code>estimate_emission_reductions_ams_iif(baseline_data, project_data, leakage_data = NULL, group_cols = NULL, baseline_args = list(), project_args = list(), leakage_args = list(), reduction_args = list())</code>
-</td>
-<td style="text-align:left;">
-Wrapper orchestrating the baseline, project, leakage, and reduction
-helpers.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+Check AMS-II.F monitoring readiness
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/simulate_ams_iif_dataset.html">simulate_ams_iif_dataset()</a></code>
+<code>calculate_baseline_agricultural_emissions</code>
 </td>
 <td style="text-align:left;">
-<code>simulate_ams_iif_dataset(n_facilities = 6, n_periods = 12, start_year = 2023, start_month = 1, baseline_electricity_mean = 140, baseline_fuel_mean = 420, electricity_savings = 0.22, fuel_savings = 0.38, fuel_switch_reduction = 0.35)</code>
+<code>(baseline_data, fuel_energy_col = "baseline_fuel_energy_gj",
+fuel_emission_factor_col = "baseline_fuel_emission_factor_tco2_per_gj",
+electricity_col = "baseline_electricity_mwh",
+electricity_emission_factor_col =
+"baseline_electricity_emission_factor_tco2_per_mwh", group_cols = NULL,
+output_col = "baseline_emissions_tco2e")</code>
 </td>
 <td style="text-align:left;">
-Generates representative agricultural monitoring datasets for demos and
-tests.
+Calculate baseline agricultural emissions (Equation
+1)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><mi>u</mi><mi>e</mi><msubsup><mi>l</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>f</mi><mi>u</mi><mi>e</mi><mi>l</mi><mo>,</mo><mi>B</mi><mi>L</mi></mrow></msubsup><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = \sum_i Fuel^{BL}_{i,y} \times EF^{fuel,BL}_{i,y} + \sum_i E^{el,BL}_{i,y} \times EF^{el,BL}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_iif</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions = NULL,
+baseline_col = "baseline_emissions_tco2e", project_col =
+"project_emissions_tco2e", leakage_col = "leakage_emissions_tco2e",
+output_col = "emission_reductions_tco2e", group_cols = NULL)</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions for AMS-II.F (Equation
+4)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_iif</code>
+</td>
+<td style="text-align:left;">
+<code>(leakage_data, leakage_col = "leakage_emissions_tco2e", group_cols
+= NULL, output_col = "leakage_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate leakage emissions for AMS-II.F (Equation
+3)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>L</mi><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">LE_y = \sum_i LE_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_agricultural_emissions</code>
+</td>
+<td style="text-align:left;">
+<code>(project_data, fuel_energy_col = "project_fuel_energy_gj",
+fuel_emission_factor_col = "project_fuel_emission_factor_tco2_per_gj",
+electricity_col = "project_electricity_mwh",
+electricity_emission_factor_col =
+"project_electricity_emission_factor_tco2_per_mwh", group_cols = NULL,
+output_col = "project_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate project agricultural emissions (Equation
+2)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><mi>u</mi><mi>e</mi><msubsup><mi>l</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>f</mi><mi>u</mi><mi>e</mi><mi>l</mi><mo>,</mo><mi>P</mi><mi>R</mi></mrow></msubsup><mo>+</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>e</mi><mi>l</mi><mo>,</mo><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE_y = \sum_i Fuel^{PR}_{i,y} \times EF^{fuel,PR}_{i,y} + \sum_i E^{el,PR}_{i,y} \times EF^{el,PR}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods_iif</code>
+</td>
+<td style="text-align:left;">
+<code>(monitoring_data, period_col = "monitoring_period", group_cols =
+NULL, summarise_cols = NULL, output_col = "monitoring_period")</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring periods for AMS-II.F
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iif</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, leakage_data = NULL, group_cols =
+NULL, baseline_args = list(), project_args = list(), leakage_args =
+list(), reduction_args = list())</code>
+</td>
+<td style="text-align:left;">
+Run the AMS-II.F emission reduction
+workflow<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE_y + LE_y)</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iif_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_facilities = 6, n_periods = 12, start_year = 2023, start_month
+= 1, baseline_electricity_mean = 140, baseline_fuel_mean = 420,
+electricity_savings = 0.22, fuel_savings = 0.38, fuel_switch_reduction =
+0.35)</code>
+</td>
+<td style="text-align:left;">
+Simulate a dataset compliant with AMS-II.F
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>assess_ams_iif_applicability</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, monitoring_data, intensity_args =
+list(), fuel_switch_args = list(), monitoring_args = list())</code>
+</td>
+<td style="text-align:left;">
+Assess AMS-II.F applicability conditions collectively
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iif</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-II.F
 </td>
 </tr>
 </tbody>

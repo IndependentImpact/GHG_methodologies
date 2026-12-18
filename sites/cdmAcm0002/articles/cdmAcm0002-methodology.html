@@ -487,109 +487,160 @@ period.</p>
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">reference_table</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"check_applicability_grid_connection"</span>,</span>
-<span>    <span class="st">"check_applicability_renewable_technology"</span>,</span>
-<span>    <span class="st">"calculate_net_electricity_generation"</span>,</span>
-<span>    <span class="st">"calculate_baseline_emissions"</span>,</span>
-<span>    <span class="st">"calculate_project_emissions"</span>,</span>
-<span>    <span class="st">"calculate_emission_reductions"</span>,</span>
-<span>    <span class="st">"aggregate_monitoring_periods"</span>,</span>
-<span>    <span class="st">"estimate_emission_reductions_acm0002"</span>,</span>
-<span>    <span class="st">"simulate_acm0002_dataset"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"(connection_status, export_share = 1, minimum_export = 0.9)"</span>,</span>
-<span>    <span class="st">"(technology, allowed = c('wind', 'solar', 'hydro', 'geothermal', 'biomass'))"</span>,</span>
-<span>    <span class="st">"(gross_generation_mwh, auxiliary_consumption_mwh)"</span>,</span>
-<span>    <span class="st">"(net_electricity_mwh, combined_margin_ef)"</span>,</span>
-<span>    <span class="st">"(fossil_fuel_tj, fossil_emission_factor, electricity_import_mwh = 0, import_emission_factor = 0)"</span>,</span>
-<span>    <span class="st">"(baseline_emissions, project_emissions, leakage_emissions = 0)"</span>,</span>
-<span>    <span class="st">"(monitoring_data)"</span>,</span>
-<span>    <span class="st">"(monitoring_data)"</span>,</span>
-<span>    <span class="st">"(n_periods = 12, seed = NULL)"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Verify that the plant exports renewable electricity to the grid."</span>,</span>
-<span>    <span class="st">"Ensure the generation technology is eligible under ACM0002."</span>,</span>
-<span>    <span class="st">"Compute net electricity delivered to the grid."</span>,</span>
-<span>    <span class="st">"Apply the combined margin emission factor to net electricity."</span>,</span>
-<span>    <span class="st">"Estimate project emissions from fossil back-up systems and imports."</span>,</span>
-<span>    <span class="st">"Derive emission reductions from baseline, project, and leakage values."</span>,</span>
-<span>    <span class="st">"Summarise monitoring periods with emissions metrics."</span>,</span>
-<span>    <span class="st">"Return project-level totals for reporting."</span>,</span>
-<span>    <span class="st">"Generate synthetic monitoring datasets for testing and demos."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">reference_table</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAcm0002"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
-<colgroup>
-<col width="19%">
-<col width="46%">
-<col width="33%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Function</th>
-<th align="left">Signature</th>
-<th align="left">Purpose</th>
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
-<td align="left">check_applicability_grid_connection</td>
-<td align="left">(connection_status, export_share = 1, minimum_export =
-0.9)</td>
-<td align="left">Verify that the plant exports renewable electricity to
-the grid.</td>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_grid_connection</code>
+</td>
+<td style="text-align:left;">
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes = NULL,
+export_share = NULL, minimum_export = 0.9)</code>
+</td>
+<td style="text-align:left;">
+Check ACM0002 grid connection applicability (semantic + optional
+quantitative)
+</td>
 </tr>
-<tr class="even">
-<td align="left">check_applicability_renewable_technology</td>
-<td align="left">(technology, allowed = c(‘wind’, ‘solar’, ‘hydro’,
-‘geothermal’, ‘biomass’))</td>
-<td align="left">Ensure the generation technology is eligible under
-ACM0002.</td>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_renewable_technology</code>
+</td>
+<td style="text-align:left;">
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
+</td>
+<td style="text-align:left;">
+Check ACM0002 renewable technology applicability (semantic)
+</td>
 </tr>
-<tr class="odd">
-<td align="left">calculate_net_electricity_generation</td>
-<td align="left">(gross_generation_mwh, auxiliary_consumption_mwh)</td>
-<td align="left">Compute net electricity delivered to the grid.</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_emissions</code>
+</td>
+<td style="text-align:left;">
+<code>(net_electricity_mwh, combined_margin_ef)</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline emissions for ACM0002
+</td>
 </tr>
-<tr class="even">
-<td align="left">calculate_baseline_emissions</td>
-<td align="left">(net_electricity_mwh, combined_margin_ef)</td>
-<td align="left">Apply the combined margin emission factor to net
-electricity.</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions =
+0)</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions for ACM0002
+</td>
 </tr>
-<tr class="odd">
-<td align="left">calculate_project_emissions</td>
-<td align="left">(fossil_fuel_tj, fossil_emission_factor,
-electricity_import_mwh = 0, import_emission_factor = 0)</td>
-<td align="left">Estimate project emissions from fossil back-up systems
-and imports.</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_net_electricity_generation</code>
+</td>
+<td style="text-align:left;">
+<code>(gross_generation_mwh, auxiliary_consumption_mwh)</code>
+</td>
+<td style="text-align:left;">
+Calculate net electricity generation for ACM0002
+</td>
 </tr>
-<tr class="even">
-<td align="left">calculate_emission_reductions</td>
-<td align="left">(baseline_emissions, project_emissions,
-leakage_emissions = 0)</td>
-<td align="left">Derive emission reductions from baseline, project, and
-leakage values.</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions</code>
+</td>
+<td style="text-align:left;">
+<code>(fossil_fuel_tj, fossil_emission_factor, electricity_import_mwh =
+0, import_emission_factor = 0)</code>
+</td>
+<td style="text-align:left;">
+Calculate project emissions for ACM0002
+</td>
 </tr>
-<tr class="odd">
-<td align="left">aggregate_monitoring_periods</td>
-<td align="left">(monitoring_data)</td>
-<td align="left">Summarise monitoring periods with emissions
-metrics.</td>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods</code>
+</td>
+<td style="text-align:left;">
+<code>(monitoring_data)</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring periods for ACM0002
+</td>
 </tr>
-<tr class="even">
-<td align="left">estimate_emission_reductions_acm0002</td>
-<td align="left">(monitoring_data)</td>
-<td align="left">Return project-level totals for reporting.</td>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_acm0002</code>
+</td>
+<td style="text-align:left;">
+<code>(monitoring_data, validate_applicability = FALSE, project_id =
+NULL, fluree_conn = NULL, concept_triples = NULL)</code>
+</td>
+<td style="text-align:left;">
+Estimate total emission reductions under ACM0002
+</td>
 </tr>
-<tr class="odd">
-<td align="left">simulate_acm0002_dataset</td>
-<td align="left">(n_periods = 12, seed = NULL)</td>
-<td align="left">Generate synthetic monitoring datasets for testing and
-demos.</td>
+<tr>
+<td style="text-align:left;">
+<code>simulate_acm0002_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_periods = 12, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate ACM0002 monitoring data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_acm0002_grid_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load ACM0002 grid connection applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_acm0002_technology_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load ACM0002 technology applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_acm0002</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for ACM0002
+</td>
 </tr>
 </tbody>
 </table>

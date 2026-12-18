@@ -575,34 +575,10 @@ B3
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_building_emissions_iiq()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_building_emissions_iiq()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_onsite_energy_emissions_iiq()`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions_iiq()`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iiq()`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iiq_inputs()`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_building_emissions_iiq(baseline_data, energy_consumption_col = \"baseline_energy_use_mwh\", emission_factor_col = \"baseline_emission_factor_tco2_per_mwh\", service_output_col = \"baseline_service_output_mwh\", group_cols = NULL, output_col = \"baseline_emissions_tco2e\", intensity_col = \"baseline_energy_intensity\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_building_emissions_iiq(project_data, energy_consumption_col = \"project_energy_use_mwh\", emission_factor_col = \"project_emission_factor_tco2_per_mwh\", service_output_col = \"project_service_output_mwh\", group_cols = NULL, output_col = \"project_emissions_tco2e\", intensity_col = \"project_energy_intensity\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_onsite_energy_emissions_iiq(project_data, onsite_energy_col = \"project_onsite_energy_gj\", emission_factor_col = \"project_onsite_emission_factor_tco2_per_gj\", group_cols = NULL, output_col = \"project_onsite_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions_iiq(baseline_emissions, project_emissions, leakage_emissions = NULL, group_cols = NULL, output_col = \"emission_reductions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iiq(baseline_data, project_data, leakage_data = NULL, group_cols = NULL, baseline_energy_consumption_col = \"baseline_energy_use_mwh\", baseline_emission_factor_col = \"baseline_emission_factor_tco2_per_mwh\", baseline_service_output_col = \"baseline_service_output_mwh\", project_energy_consumption_col = \"project_energy_use_mwh\", project_emission_factor_col = \"project_emission_factor_tco2_per_mwh\", project_service_output_col = \"project_service_output_mwh\", project_onsite_energy_col = \"project_onsite_energy_gj\", project_onsite_emission_factor_col = \"project_onsite_emission_factor_tco2_per_gj\", leakage_col = \"leakage_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iiq_inputs(n_buildings = 4, seed = NULL)`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Aggregates baseline commercial building energy use into emissions and intensity diagnostics.&lt;br&gt;\\(BE_y = \\sum_i EC^{BL}_{i,y} \\times EF^{BL}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Summarises post-retrofit grid energy emissions and energy intensity.&lt;br&gt;\\(PE^{grid}_y = \\sum_i EC^{PR}_{i,y} \\times EF^{PR}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Converts onsite energy supply into project emissions.&lt;br&gt;\\(PE^{onsite}_y = \\sum_i ONS_{i,y} \\times EF^{onsite}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Combines baseline, project, and leakage emissions to obtain net reductions.&lt;br&gt;\\(ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Meta-function chaining the AMS-II.Q equation helpers into a tidy workflow.&lt;br&gt;\\(ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Generates representative baseline, project, and leakage datasets for demonstrations and tests."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">function_reference</span>, format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIq"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
 <th style="text-align:left;">
@@ -618,75 +594,148 @@ Purpose
 <tbody>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_baseline_building_emissions_iiq.html">calculate_baseline_building_emissions_iiq()</a></code>
+<code>check_applicability_efficiency_gain_iiq</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_baseline_building_emissions_iiq(baseline_data, energy_consumption_col = "baseline_energy_use_mwh", emission_factor_col = "baseline_emission_factor_tco2_per_mwh", service_output_col = "baseline_service_output_mwh", group_cols = NULL, output_col = "baseline_emissions_tco2e", intensity_col = "baseline_energy_intensity")</code>
+<code>(baseline_data, project_data, group_cols = NULL,
+minimum_improvement = 0.05, baseline_energy_col =
+"baseline_energy_use_mwh", baseline_service_col =
+"baseline_service_output_mwh", project_energy_col =
+"project_energy_use_mwh", project_service_col =
+"project_service_output_mwh")</code>
 </td>
 <td style="text-align:left;">
-Aggregates baseline commercial building energy use into emissions and
-intensity
-diagnostics.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>E</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = \sum_i EC^{BL}_{i,y} \times EF^{BL}_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_project_building_emissions_iiq.html">calculate_project_building_emissions_iiq()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_project_building_emissions_iiq(project_data, energy_consumption_col = "project_energy_use_mwh", emission_factor_col = "project_emission_factor_tco2_per_mwh", service_output_col = "project_service_output_mwh", group_cols = NULL, output_col = "project_emissions_tco2e", intensity_col = "project_energy_intensity")</code>
-</td>
-<td style="text-align:left;">
-Summarises post-retrofit grid energy emissions and energy
-intensity.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>E</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{grid}_y = \sum_i EC^{PR}_{i,y} \times EF^{PR}_{i,y}</annotation></semantics></math>
+Check energy intensity improvement (Applicability Condition 3)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_project_onsite_energy_emissions_iiq.html">calculate_project_onsite_energy_emissions_iiq()</a></code>
+<code>check_applicability_monitoring_iiq</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_project_onsite_energy_emissions_iiq(project_data, onsite_energy_col = "project_onsite_energy_gj", emission_factor_col = "project_onsite_emission_factor_tco2_per_gj", group_cols = NULL, output_col = "project_onsite_emissions_tco2e")</code>
+<code>(monitoring_data, required_cols = c("baseline_energy_use_mwh",
+"baseline_emission_factor_tco2_per_mwh", "project_energy_use_mwh",
+"project_emission_factor_tco2_per_mwh"))</code>
 </td>
 <td style="text-align:left;">
-Converts onsite energy supply into project
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>O</mi><mi>N</mi><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{onsite}_y = \sum_i ONS_{i,y} \times EF^{onsite}_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_emission_reductions_iiq.html">calculate_emission_reductions_iiq()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_emission_reductions_iiq(baseline_emissions, project_emissions, leakage_emissions = NULL, group_cols = NULL, output_col = "emission_reductions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Combines baseline, project, and leakage emissions to obtain net
-reductions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)</annotation></semantics></math>
+Check monitoring completeness (Applicability Condition 2)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/estimate_emission_reductions_ams_iiq.html">estimate_emission_reductions_ams_iiq()</a></code>
+<code>check_applicability_service_scope_iiq</code>
 </td>
 <td style="text-align:left;">
-<code>estimate_emission_reductions_ams_iiq(baseline_data, project_data, leakage_data = NULL, group_cols = NULL, baseline_energy_consumption_col = "baseline_energy_use_mwh", baseline_emission_factor_col = "baseline_emission_factor_tco2_per_mwh", baseline_service_output_col = "baseline_service_output_mwh", project_energy_consumption_col = "project_energy_use_mwh", project_emission_factor_col = "project_emission_factor_tco2_per_mwh", project_service_output_col = "project_service_output_mwh", project_onsite_energy_col = "project_onsite_energy_gj", project_onsite_emission_factor_col = "project_onsite_emission_factor_tco2_per_gj", leakage_col = "leakage_emissions_tco2e")</code>
+<code>(baseline_summary, project_summary, service_col = "service",
+baseline_units_col = "baseline_units", project_units_col =
+"project_units")</code>
 </td>
 <td style="text-align:left;">
-Meta-function chaining the AMS-II.Q equation helpers into a tidy
-workflow.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)</annotation></semantics></math>
+Check commercial building service coverage (Applicability Condition 1)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/simulate_ams_iiq_inputs.html">simulate_ams_iiq_inputs()</a></code>
+<code>calculate_baseline_building_emissions_iiq</code>
 </td>
 <td style="text-align:left;">
-<code>simulate_ams_iiq_inputs(n_buildings = 4, seed = NULL)</code>
+<code>(baseline_data, energy_consumption_col =
+"baseline_energy_use_mwh", emission_factor_col =
+"baseline_emission_factor_tco2_per_mwh", service_output_col =
+"baseline_service_output_mwh", group_cols = NULL, output_col =
+"baseline_emissions_tco2e", intensity_col =
+"baseline_energy_intensity")</code>
 </td>
 <td style="text-align:left;">
-Generates representative baseline, project, and leakage datasets for
-demonstrations and tests.
+Calculate baseline building emissions (Equation
+1)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>E</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = \sum_i EC^{BL}_{i,y} \times EF^{BL}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_iiq</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions = NULL,
+group_cols = NULL, output_col = "emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions (Equation
+4)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_building_emissions_iiq</code>
+</td>
+<td style="text-align:left;">
+<code>(project_data, energy_consumption_col = "project_energy_use_mwh",
+emission_factor_col = "project_emission_factor_tco2_per_mwh",
+service_output_col = "project_service_output_mwh", group_cols = NULL,
+output_col = "project_emissions_tco2e", intensity_col =
+"project_energy_intensity")</code>
+</td>
+<td style="text-align:left;">
+Calculate project building emissions (Equation
+2)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>E</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{grid}_y = \sum_i EC^{PR}_{i,y} \times EF^{PR}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_onsite_energy_emissions_iiq</code>
+</td>
+<td style="text-align:left;">
+<code>(project_data, onsite_energy_col = "project_onsite_energy_gj",
+emission_factor_col = "project_onsite_emission_factor_tco2_per_gj",
+group_cols = NULL, output_col = "project_onsite_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate onsite energy supply emissions (Equation
+3)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>O</mi><mi>N</mi><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{onsite}_y = \sum_i ONS_{i,y} \times EF^{onsite}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iiq</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, leakage_data = NULL, group_cols =
+NULL, baseline_energy_consumption_col = "baseline_energy_use_mwh",
+baseline_emission_factor_col = "baseline_emission_factor_tco2_per_mwh",
+baseline_service_output_col = "baseline_service_output_mwh",
+project_energy_consumption_col = "project_energy_use_mwh",
+project_emission_factor_col = "project_emission_factor_tco2_per_mwh",
+project_service_output_col = "project_service_output_mwh",
+project_onsite_energy_col = "project_onsite_energy_gj",
+project_onsite_emission_factor_col =
+"project_onsite_emission_factor_tco2_per_gj", leakage_col =
+"leakage_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Run the AMS-II.Q emission reduction
+workflow<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>o</mi><mi>n</mi><mi>s</mi><mi>i</mi><mi>t</mi><mi>e</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iiq_inputs</code>
+</td>
+<td style="text-align:left;">
+<code>(n_buildings = 4, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate AMS-II.Q compliant monitoring datasets
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iiq</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-II.Q
 </td>
 </tr>
 </tbody>

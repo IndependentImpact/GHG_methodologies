@@ -135,6 +135,176 @@ reductions.</li>
 </tr></tbody>
 </table>
 </div>
+<div class="section level2">
+<h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
+</h2>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAcm0009"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_baseline_fuel</code>
+</td>
+<td style="text-align:left;">
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
+</td>
+<td style="text-align:left;">
+Check ACM0009 baseline fuel applicability (semantic)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_baseline_fuels</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_fuels, min_share = 0.9)</code>
+</td>
+<td style="text-align:left;">
+Check baseline fuel applicability for ACM0009
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_project_fuel</code>
+</td>
+<td style="text-align:left;">
+<code>(project_fuel)</code>
+</td>
+<td style="text-align:left;">
+Check project fuel applicability for ACM0009
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_emissions_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(fuel_quantity, net_calorific_value, emission_factor)</code>
+</td>
+<td style="text-align:left;">
+Energy and emission equations for ACM0009 fuel switching projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_energy_content_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(fuel_quantity, net_calorific_value)</code>
+</td>
+<td style="text-align:left;">
+Energy and emission equations for ACM0009 fuel switching projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(methane_slip_m3 = 0, methane_density = 0.0007168, gwp_ch4 = 28,
+additional_leakage_tco2e = 0)</code>
+</td>
+<td style="text-align:left;">
+Energy and emission equations for ACM0009 fuel switching projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_net_emission_reductions_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions_tco2e, project_emissions_tco2e,
+leakage_emissions_tco2e = 0)</code>
+</td>
+<td style="text-align:left;">
+Energy and emission equations for ACM0009 fuel switching projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(fuel_quantity, net_calorific_value, emission_factor)</code>
+</td>
+<td style="text-align:left;">
+Energy and emission equations for ACM0009 fuel switching projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(data, period_col = "period")</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring data for ACM0009
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>(data, methane_density = 0.0007168, gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions for ACM0009
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_acm0009_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(periods = 12, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate ACM0009 monitoring datasets
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_acm0009_baseline_fuel_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load ACM0009 baseline fuel applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_acm0009</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for ACM0009
+</td>
+</tr>
+</tbody>
+</table>
+</div>
   </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">

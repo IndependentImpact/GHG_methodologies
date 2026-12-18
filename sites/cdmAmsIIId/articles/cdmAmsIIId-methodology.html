@@ -512,101 +512,197 @@ reductions in a single call.</p>
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">Function</span>, <span class="op">~</span><span class="va">Signature</span>, <span class="op">~</span><span class="va">Purpose</span>,</span>
-<span>  <span class="st">"check_applicability_system_type_iiid"</span>, <span class="st">"(data, system_type_col, allowed_types, group_cols)"</span>, <span class="st">"Validate manure system eligibility."</span>,</span>
-<span>  <span class="st">"check_applicability_measurement_frequency_iiid"</span>, <span class="st">"(data, frequency_col, minimum_frequency, group_cols)"</span>, <span class="st">"Confirm monitoring frequency requirements."</span>,</span>
-<span>  <span class="st">"check_applicability_leakage_control_iiid"</span>, <span class="st">"(data, control_indicator_col, group_cols)"</span>, <span class="st">"Ensure leakage controls are documented."</span>,</span>
-<span>  <span class="st">"calculate_baseline_methane_emissions_iiid"</span>, <span class="st">"(data, volatile_solids_col, methane_potential_col, methane_conversion_factor_col)"</span>, <span class="st">"Baseline methane emissions.&lt;br&gt;\\(BE_y = \\sum_i VS_{i,y} \\times B0_{i,y} \\times MCF^{BL}_{i,y} \\times d_{i,y} \\times \\rho_{CH4} \\times GWP_{CH4}\\)"</span>,</span>
-<span>  <span class="st">"calculate_project_methane_emissions_iiid"</span>, <span class="st">"(data, project_methane_conversion_factor_col, capture_efficiency_col)"</span>, <span class="st">"Project methane emissions.&lt;br&gt;\\(PE_y = \\sum_i \\big(VS_{i,y} \\times B0_{i,y} \\times MCF^{PR}_{i,y} - DEST_{i,y}\\big) \\times \\rho_{CH4} \\times GWP_{CH4}\\)"</span>,</span>
-<span>  <span class="st">"calculate_recovered_methane_iiid"</span>, <span class="st">"(data, methane_recovered_col, destruction_efficiency_col)"</span>, <span class="st">"Destroyed methane from recovery.&lt;br&gt;\\(DEST_y = \\sum_i MREC_{i,y} \\times DE_{i,y} \\times \\rho_{CH4} \\times GWP_{CH4}\\)"</span>,</span>
-<span>  <span class="st">"calculate_leakage_emissions_iiid"</span>, <span class="st">"(data, leakage_col)"</span>, <span class="st">"Leakage totals.&lt;br&gt;\\(LE_y = \\sum_i LE_{i,y}\\)"</span>,</span>
-<span>  <span class="st">"calculate_emission_reductions_iiid"</span>, <span class="st">"(baseline, project, recovered, leakage, group_cols)"</span>, <span class="st">"Net emission reductions.&lt;br&gt;\\(ER_y = (BE_y - PE_y) - LE_y\\)"</span>,</span>
-<span>  <span class="st">"aggregate_monitoring_periods_iiid"</span>, <span class="st">"(data, group_cols, sum_cols, mean_cols)"</span>, <span class="st">"Roll up monitoring periods.&lt;br&gt;\\(ER_{p,y} = (BE_{p,y} - PE_{p,y}) - LE_{p,y}\\)"</span>,</span>
-<span>  <span class="st">"estimate_emission_reductions_ams_iiid"</span>, <span class="st">"(baseline_data, project_data, recovery_data, leakage_data, group_cols)"</span>, <span class="st">"Meta-estimator for AMS-III.D.&lt;br&gt;\\(ER_y = (BE_y - PE_y) - LE_y\\)"</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">reference</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
-<table style="width:100%;" class="table">
-<colgroup>
-<col width="16%">
-<col width="29%">
-<col width="54%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Function</th>
-<th align="left">Signature</th>
-<th align="left">Purpose</th>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIId"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
-<td align="left">check_applicability_system_type_iiid</td>
-<td align="left">(data, system_type_col, allowed_types, group_cols)</td>
-<td align="left">Validate manure system eligibility.</td>
-</tr>
-<tr class="even">
-<td align="left">check_applicability_measurement_frequency_iiid</td>
-<td align="left">(data, frequency_col, minimum_frequency,
-group_cols)</td>
-<td align="left">Confirm monitoring frequency requirements.</td>
-</tr>
-<tr class="odd">
-<td align="left">check_applicability_leakage_control_iiid</td>
-<td align="left">(data, control_indicator_col, group_cols)</td>
-<td align="left">Ensure leakage controls are documented.</td>
-</tr>
-<tr class="even">
-<td align="left">calculate_baseline_methane_emissions_iiid</td>
-<td align="left">(data, volatile_solids_col, methane_potential_col,
-methane_conversion_factor_col)</td>
-<td align="left">Baseline methane
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>V</mi><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>B</mi><msub><mn>0</mn><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>M</mi><mi>C</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><msub><mi>d</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><msub><mi>ρ</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub><mo>×</mo><mi>G</mi><mi>W</mi><msub><mi>P</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">BE_y = \sum_i VS_{i,y} \times B0_{i,y} \times MCF^{BL}_{i,y} \times d_{i,y} \times \rho_{CH4} \times GWP_{CH4}</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_leakage_control_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, control_indicator_col = "leakage_controls_in_place",
+group_cols = NULL, output_col = "leakage_controls_applicable")</code>
+</td>
+<td style="text-align:left;">
+Check methane leakage controls for AMS-III.D
 </td>
 </tr>
-<tr class="odd">
-<td align="left">calculate_project_methane_emissions_iiid</td>
-<td align="left">(data, project_methane_conversion_factor_col,
-capture_efficiency_col)</td>
-<td align="left">Project methane
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>V</mi><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>B</mi><msub><mn>0</mn><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>M</mi><mi>C</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>−</mo><mi>D</mi><mi>E</mi><mi>S</mi><msub><mi>T</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>×</mo><msub><mi>ρ</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub><mo>×</mo><mi>G</mi><mi>W</mi><msub><mi>P</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">PE_y = \sum_i \big(VS_{i,y} \times B0_{i,y} \times MCF^{PR}_{i,y} - DEST_{i,y}\big) \times \rho_{CH4} \times GWP_{CH4}</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_measurement_frequency_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, frequency_col = "measurements_per_month", minimum_frequency
+= 4, group_cols = NULL, output_col =
+"measurement_frequency_applicable")</code>
+</td>
+<td style="text-align:left;">
+Check methane monitoring frequency for AMS-III.D
 </td>
 </tr>
-<tr class="even">
-<td align="left">calculate_recovered_methane_iiid</td>
-<td align="left">(data, methane_recovered_col,
-destruction_efficiency_col)</td>
-<td align="left">Destroyed methane from
-recovery.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>E</mi><mi>S</mi><msub><mi>T</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>M</mi><mi>R</mi><mi>E</mi><msub><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>D</mi><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><msub><mi>ρ</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub><mo>×</mo><mi>G</mi><mi>W</mi><msub><mi>P</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">DEST_y = \sum_i MREC_{i,y} \times DE_{i,y} \times \rho_{CH4} \times GWP_{CH4}</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_system_type_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, system_type_col = "system_type", allowed_types =
+c("anaerobic lagoon", "uncovered digester", "liquid slurry store"),
+group_cols = NULL, output_col = "system_type_applicable")</code>
+</td>
+<td style="text-align:left;">
+Check manure management system eligibility for AMS-III.D
 </td>
 </tr>
-<tr class="odd">
-<td align="left">calculate_leakage_emissions_iiid</td>
-<td align="left">(data, leakage_col)</td>
-<td align="left">Leakage
-totals.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>L</mi><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">LE_y = \sum_i LE_{i,y}</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_methane_emissions_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, volatile_solids_col = "volatile_solids_kg_per_day",
+methane_potential_col = "methane_potential_m3_per_kg_vs",
+methane_conversion_factor_col = "baseline_mcf_fraction", days_col =
+"days_in_period", group_cols = NULL, output_col =
+"baseline_emissions_tco2e", methane_density_t_per_m3 = 0.00067, gwp_ch4
+= 28)</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline methane emissions from unmanaged manure
+systems<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>V</mi><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>B</mi><msub><mn>0</mn><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>M</mi><mi>C</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><msub><mi>d</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><msub><mi>ρ</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub><mo>×</mo><mi>G</mi><mi>W</mi><msub><mi>P</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">BE_y = \sum_i VS_{i,y} \times B0_{i,y} \times MCF^{BL}_{i,y} \times d_{i,y} \times \rho_{CH4} \times GWP_{CH4}</annotation></semantics></math>
 </td>
 </tr>
-<tr class="even">
-<td align="left">calculate_emission_reductions_iiid</td>
-<td align="left">(baseline, project, recovered, leakage,
-group_cols)</td>
-<td align="left">Net emission
-reductions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = (BE_y - PE_y) - LE_y</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline, project, recovered, leakage, group_cols = NULL,
+output_col = "emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate net emission reductions for
+AMS-III.D<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = (BE_y - PE_y) - LE_y</annotation></semantics></math>
 </td>
 </tr>
-<tr class="odd">
-<td align="left">aggregate_monitoring_periods_iiid</td>
-<td align="left">(data, group_cols, sum_cols, mean_cols)</td>
-<td align="left">Roll up monitoring
-periods.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = (BE_{p,y} - PE_{p,y}) - LE_{p,y}</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, leakage_col = "leakage_emissions_tco2e", group_cols = NULL,
+output_col = "leakage_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Aggregate leakage emissions for
+AMS-III.D<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>L</mi><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">LE_y = \sum_i LE_{i,y}</annotation></semantics></math>
 </td>
 </tr>
-<tr class="even">
-<td align="left">estimate_emission_reductions_ams_iiid</td>
-<td align="left">(baseline_data, project_data, recovery_data,
-leakage_data, group_cols)</td>
-<td align="left">Meta-estimator for
-AMS-III.D.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = (BE_y - PE_y) - LE_y</annotation></semantics></math>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_methane_emissions_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, volatile_solids_col = "volatile_solids_kg_per_day",
+methane_potential_col = "methane_potential_m3_per_kg_vs",
+project_methane_conversion_factor_col = "project_mcf_fraction",
+capture_efficiency_col = "capture_efficiency_fraction",
+destruction_efficiency_col = "destruction_efficiency_fraction", days_col
+= "days_in_period", group_cols = NULL, output_col =
+"project_emissions_tco2e", methane_density_t_per_m3 = 0.00067, gwp_ch4 =
+28)</code>
+</td>
+<td style="text-align:left;">
+Calculate project methane emissions after recovery and
+destruction<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="prefix">(</mo><mi>V</mi><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>B</mi><msub><mn>0</mn><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>M</mi><mi>C</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>−</mo><mi>D</mi><mi>E</mi><mi>S</mi><msub><mi>T</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo minsize="120%" maxsize="120%" stretchy="true" form="postfix">)</mo><mo>×</mo><msub><mi>ρ</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub><mo>×</mo><mi>G</mi><mi>W</mi><msub><mi>P</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">PE_y = \sum_i \big(VS_{i,y} \times B0_{i,y} \times MCF^{PR}_{i,y} - DEST_{i,y}\big) \times \rho_{CH4} \times GWP_{CH4}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_recovered_methane_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, methane_recovered_col = "methane_recovered_m3",
+destruction_efficiency_col = "destruction_efficiency_fraction",
+group_cols = NULL, output_col = "recovered_methane_tco2e",
+methane_density_t_per_m3 = 0.00067, gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Convert recovered methane volumes into destroyed
+emissions<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mi>E</mi><mi>S</mi><msub><mi>T</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>M</mi><mi>R</mi><mi>E</mi><msub><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><mi>D</mi><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><msub><mi>ρ</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub><mo>×</mo><mi>G</mi><mi>W</mi><msub><mi>P</mi><mrow><mi>C</mi><mi>H</mi><mn>4</mn></mrow></msub></mrow><annotation encoding="application/x-tex">DEST_y = \sum_i MREC_{i,y} \times DE_{i,y} \times \rho_{CH4} \times GWP_{CH4}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(data, group_cols, sum_cols = c("volatile_solids_kg_per_day",
+"methane_recovered_m3", "leakage_emissions_tco2e", "days_in_period"),
+mean_cols = c("methane_potential_m3_per_kg_vs", "baseline_mcf_fraction",
+"project_mcf_fraction", "capture_efficiency_fraction",
+"destruction_efficiency_fraction"), na_rm = TRUE)</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring periods for AMS-III.D
+datasets<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = (BE_{p,y} - PE_{p,y}) - LE_{p,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, recovery_data = NULL, leakage_data =
+NULL, group_cols = NULL, volatile_solids_col =
+"volatile_solids_kg_per_day", methane_potential_col =
+"methane_potential_m3_per_kg_vs", baseline_mcf_col =
+"baseline_mcf_fraction", project_mcf_col = "project_mcf_fraction",
+capture_efficiency_col = "capture_efficiency_fraction",
+destruction_efficiency_col = "destruction_efficiency_fraction", days_col
+= "days_in_period", methane_recovered_col = "methane_recovered_m3",
+leakage_col = "leakage_emissions_tco2e", methane_density_t_per_m3 =
+0.00067, gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions for AMS-III.D
+projects<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = (BE_y - PE_y) - LE_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iiid_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_farms = 5, n_periods = 6, start_year = 2024, seed = NULL,
+vs_mean = 35, methane_potential_mean = 0.24, baseline_mcf_mean = 0.8,
+project_mcf_mean = 0.6)</code>
+</td>
+<td style="text-align:left;">
+Simulate monitoring data for AMS-III.D methane recovery projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iiid</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-III.D
 </td>
 </tr>
 </tbody>

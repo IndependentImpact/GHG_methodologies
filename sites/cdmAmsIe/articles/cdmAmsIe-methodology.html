@@ -761,40 +761,10 @@ user-1
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_non_renewable_biomass()`"</span>,</span>
-<span>    <span class="st">"`calculate_baseline_energy_content()`"</span>,</span>
-<span>    <span class="st">"`calculate_baseline_emissions()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_emissions()`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions()`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods()`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_ie()`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_ie_dataset()`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_non_renewable_biomass(biomass_data, consumption_col = \"biomass_consumption_tonnes\", fraction = 1, fraction_col = \"non_renewable_fraction\", group_cols = NULL, output_col = \"non_renewable_biomass_tonnes\")`"</span>,</span>
-<span>    <span class="st">"`calculate_baseline_energy_content(non_renewable_biomass, biomass_col = \"non_renewable_biomass_tonnes\", ncv, output_col = \"baseline_energy_mj\")`"</span>,</span>
-<span>    <span class="st">"`calculate_baseline_emissions(baseline_energy, emission_factor, energy_col = \"baseline_energy_mj\", output_col = \"baseline_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_emissions(project_energy, project_emission_factor, energy_col = \"project_energy_mj\", output_col = \"project_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions(baseline_emissions, project_emissions, baseline_col = \"baseline_emissions_tco2e\", project_col = \"project_emissions_tco2e\", output_col = \"emission_reductions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods(biomass_data, monitoring_cols = c(\"year\", \"month\"), group_cols = \"user_id\", consumption_col = \"biomass_consumption_tonnes\", fraction_col = \"non_renewable_fraction\", ncv_col = \"net_calorific_value\", emission_factor_col = \"emission_factor\", project_energy_col = \"project_energy_mj\")`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_ie(biomass_data, group_cols = NULL, ncv = 15, emission_factor, project_energy_col = \"project_energy_mj\", project_emission_factor = 0, project_emission_factor_col = NULL)`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_ie_dataset(n_users = 20, n_periods = 12, start_year = 2023, start_month = 1, mean_biomass_tonnes = 22, sd_biomass_tonnes = 4, emission_factor = 0.00009)`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Applies the non-renewable fraction to baseline biomass consumption.&lt;br&gt;\\(NRB_y = \\sum_i B_{i,y} \\times f^{NR}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Converts non-renewable biomass into thermal energy using the NCV.&lt;br&gt;\\(E^{BL}_y = NRB_y \\times NCV_y\\)"</span>,</span>
-<span>    <span class="st">"Multiplies baseline energy by the baseline emission factor.&lt;br&gt;\\(BE_y = E^{BL}_y \\times EF^{BL}_y\\)"</span>,</span>
-<span>    <span class="st">"Converts residual fossil energy into project emissions.&lt;br&gt;\\(PE_y = \\sum_i E^{PR}_{i,y} \\times EF^{PR}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Subtracts project emissions from baseline emissions to obtain reductions.&lt;br&gt;\\(ER_y = BE_y - PE_y\\)"</span>,</span>
-<span>    <span class="st">"Aggregates monitoring data by entity and reporting period.&lt;br&gt;\\(ER_{p,y} = BE_{p,y} - PE_{p,y}\\)"</span>,</span>
-<span>    <span class="st">"Chains the equation helpers into a tidyverse-friendly workflow.&lt;br&gt;\\(ER_y = BE_y - PE_y\\)"</span>,</span>
-<span>    <span class="st">"Generates synthetic monitoring data for examples and tests."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">function_reference</span>, format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIe"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
 <th style="text-align:left;">
@@ -810,97 +780,194 @@ Purpose
 <tbody>
 <tr>
 <td style="text-align:left;">
-<code><a href="https://rdrr.io/pkg/cdmAmsIe/man/ams_ie_equations.html" class="external-link">calculate_non_renewable_biomass()</a></code>
+<code>check_applicability_capacity_limit</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_non_renewable_biomass(biomass_data, consumption_col = "biomass_consumption_tonnes", fraction = 1, fraction_col = "non_renewable_fraction", group_cols = NULL, output_col = "non_renewable_biomass_tonnes")</code>
+<code>(thermal_capacity_mw)</code>
 </td>
 <td style="text-align:left;">
-Applies the non-renewable fraction to baseline biomass
-consumption.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>R</mi><msub><mi>B</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>B</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><msubsup><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>N</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">NRB_y = \sum_i B_{i,y} \times f^{NR}_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="https://rdrr.io/pkg/cdmAmsIe/man/ams_ie_equations.html" class="external-link">calculate_baseline_energy_content()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_baseline_energy_content(non_renewable_biomass, biomass_col = "non_renewable_biomass_tonnes", ncv, output_col = "baseline_energy_mj")</code>
-</td>
-<td style="text-align:left;">
-Converts non-renewable biomass into thermal energy using the
-NCV.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>=</mo><mi>N</mi><mi>R</mi><msub><mi>B</mi><mi>y</mi></msub><mo>×</mo><mi>N</mi><mi>C</mi><msub><mi>V</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">E^{BL}_y = NRB_y \times NCV_y</annotation></semantics></math>
+Check that the activity remains within the Type I thermal capacity limit
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="https://rdrr.io/pkg/cdmAmsIe/man/ams_ie_equations.html" class="external-link">calculate_baseline_emissions()</a></code>
+<code>check_applicability_non_renewable_fraction</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_baseline_emissions(baseline_energy, emission_factor, energy_col = "baseline_energy_mj", output_col = "baseline_emissions_tco2e")</code>
+<code>(non_renewable_fraction)</code>
 </td>
 <td style="text-align:left;">
-Multiplies baseline energy by the baseline emission
-factor.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = E^{BL}_y \times EF^{BL}_y</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="https://rdrr.io/pkg/cdmAmsIe/man/ams_ie_equations.html" class="external-link">calculate_project_emissions()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_project_emissions(project_energy, project_emission_factor, energy_col = "project_energy_mj", output_col = "project_emissions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Converts residual fossil energy into project
-emissions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE_y = \sum_i E^{PR}_{i,y} \times EF^{PR}_{i,y}</annotation></semantics></math>
+Check that non-renewable biomass is present in the baseline
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="https://rdrr.io/pkg/cdmAmsIe/man/ams_ie_equations.html" class="external-link">calculate_emission_reductions()</a></code>
+<code>check_applicability_project_renewable_fraction</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_emission_reductions(baseline_emissions, project_emissions, baseline_col = "baseline_emissions_tco2e", project_col = "project_emissions_tco2e", output_col = "emission_reductions_tco2e")</code>
+<code>(renewable_fraction, threshold = 0.9)</code>
 </td>
 <td style="text-align:left;">
-Subtracts project emissions from baseline emissions to obtain
-reductions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/aggregate_monitoring_periods.html">aggregate_monitoring_periods()</a></code>
-</td>
-<td style="text-align:left;">
-<code>aggregate_monitoring_periods(biomass_data, monitoring_cols = c("year", "month"), group_cols = "user_id", consumption_col = "biomass_consumption_tonnes", fraction_col = "non_renewable_fraction", ncv_col = "net_calorific_value", emission_factor_col = "emission_factor", project_energy_col = "project_energy_mj")</code>
-</td>
-<td style="text-align:left;">
-Aggregates monitoring data by entity and reporting
-period.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - PE_{p,y}</annotation></semantics></math>
+Check that the project technology relies on renewable biomass
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/estimate_emission_reductions_ams_ie.html">estimate_emission_reductions_ams_ie()</a></code>
+<code>check_applicability_renewable_technology</code>
 </td>
 <td style="text-align:left;">
-<code>estimate_emission_reductions_ams_ie(biomass_data, group_cols = NULL, ncv = 15, emission_factor, project_energy_col = "project_energy_mj", project_emission_factor = 0, project_emission_factor_col = NULL)</code>
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
 </td>
 <td style="text-align:left;">
-Chains the equation helpers into a tidyverse-friendly
-workflow.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+Check AMS-I.E renewable technology applicability (semantic)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/simulate_ams_ie_dataset.html">simulate_ams_ie_dataset()</a></code>
+<code>calculate_baseline_emissions</code>
 </td>
 <td style="text-align:left;">
-<code>simulate_ams_ie_dataset(n_users = 20, n_periods = 12, start_year = 2023, start_month = 1, mean_biomass_tonnes = 22, sd_biomass_tonnes = 4, emission_factor = 0.00009)</code>
+<code>(energy_data, energy_col = "baseline_energy_mj", emission_factor,
+output_col = "baseline_emissions_tco2e")</code>
 </td>
 <td style="text-align:left;">
-Generates synthetic monitoring data for examples and tests.
+Calculate baseline emissions (Equation
+3)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = E^{BL}_y \times EF^{BL}_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_energy_content</code>
+</td>
+<td style="text-align:left;">
+<code>(non_renewable_biomass, biomass_col =
+"non_renewable_biomass_tonnes", ncv, output_col =
+"baseline_energy_mj")</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline thermal energy content (Equation
+2)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>=</mo><mi>N</mi><mi>R</mi><msub><mi>B</mi><mi>y</mi></msub><mo>×</mo><mi>N</mi><mi>C</mi><msub><mi>V</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">E^{BL}_y = NRB_y \times NCV_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, baseline_col =
+"baseline_emissions_tco2e", project_col = "project_emissions_tco2e",
+output_col = "emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions (Equation
+5)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_non_renewable_biomass</code>
+</td>
+<td style="text-align:left;">
+<code>(biomass_data, consumption_col = "biomass_consumption_tonnes",
+fraction = 1, fraction_col = "non_renewable_fraction", group_cols =
+NULL, output_col = "non_renewable_biomass_tonnes")</code>
+</td>
+<td style="text-align:left;">
+Calculate non-renewable biomass consumption (Equation
+1)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mi>R</mi><msub><mi>B</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>B</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>×</mo><msubsup><mi>f</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>N</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">NRB_y = \sum_i B_{i,y} \times f^{NR}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions</code>
+</td>
+<td style="text-align:left;">
+<code>(project_energy, energy_col = "project_energy_mj",
+project_emission_factor = 0, output_col =
+"project_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate project emissions (Equation
+4)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msubsup><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE_y = \sum_i E^{PR}_{i,y} \times EF^{PR}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods</code>
+</td>
+<td style="text-align:left;">
+<code>(biomass_data, monitoring_cols = c("year", "month"), group_cols =
+"user_id", consumption_col = "biomass_consumption_tonnes", fraction_col
+= "non_renewable_fraction", ncv_col = "net_calorific_value",
+emission_factor_col = "emission_factor", project_energy_col =
+"project_energy_mj", project_emission_factor_col = NULL,
+project_emission_factor = 0)</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring periods for
+AMS-I.E<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - PE_{p,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_ie</code>
+</td>
+<td style="text-align:left;">
+<code>(biomass_data, consumption_col = "biomass_consumption_tonnes",
+fraction_col = "non_renewable_fraction", fraction = 1, ncv, group_cols =
+NULL, emission_factor, project_energy_col = NULL,
+project_emission_factor = 0, validate_applicability = FALSE, project_id
+= NULL, fluree_conn = NULL, concept_triples = NULL)</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions under
+AMS-I.E<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_ie_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_users = 3, n_periods = 4, start_year = 2024, seed =
+NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate an AMS-I.E monitoring dataset
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_ams_ie_technology_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load AMS-I.E technology applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_cdm_concept_triples</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Objects exported from other packages
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_ie</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-I.E
 </td>
 </tr>
 </tbody>

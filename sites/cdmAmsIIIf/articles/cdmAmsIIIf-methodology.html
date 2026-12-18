@@ -79,7 +79,7 @@
                         <h4 data-toc-skip class="author">OpenAI
 Assistant</h4>
             
-            <h4 data-toc-skip class="date">2026-12-17</h4>
+            <h4 data-toc-skip class="date">2026-12-18</h4>
       
 
       <div class="hidden name"><code>cdmAmsIIIf-methodology.Rmd</code></div>
@@ -318,6 +318,187 @@ methodology with tidyverse data structures and composable helpers.</p>
 <p>The helpers and workflow wrapper simplify reproducing AMS-III.F
 calculations with tidy inputs while providing traceable applicability
 evidence.</p>
+</div>
+<div class="section level2">
+<h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
+</h2>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIIf"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
+</tr></thead>
+<tbody>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_composting_practices_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, aeration_method_col = "aeration_method",
+compliant_aeration_methods = c("forced aeration", "turned windrow",
+"in-vessel"), retention_time_col = "retention_days",
+minimum_retention_days = 42, leachate_management_col =
+"leachate_managed", curing_phase_col = "curing_phase", group_cols =
+NULL, output_col = "composting_practices_applicable")</code>
+</td>
+<td style="text-align:left;">
+Check composting system practices for AMS-III.F
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_feedstock_management_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, waste_type_col = "waste_type", eligible_waste =
+c("municipal organics", "agricultural residues", "market waste", "food
+processing waste"), source_segregated_col = "source_segregated",
+contamination_rate_col = "contamination_fraction", maximum_contamination
+= 0.1, group_cols = NULL, output_col = "feedstock_applicable")</code>
+</td>
+<td style="text-align:left;">
+Check feedstock management for AMS-III.F applicability
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_monitoring_framework_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, organic_sampling_col = "organic_samples_per_year",
+temperature_monitoring_col = "temperature_checks_per_week",
+moisture_monitoring_col = "moisture_checks_per_week",
+minimum_organic_samples = 12, minimum_temperature_measurements = 3,
+minimum_moisture_measurements = 2, group_cols = NULL, output_col =
+"monitoring_framework_applicable")</code>
+</td>
+<td style="text-align:left;">
+Check monitoring framework for AMS-III.F
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_methane_emissions_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, waste_quantity_col = "waste_tonnes", doc_fraction_col =
+"doc_fraction", docf_col = "docf_fraction",
+methane_correction_factor_col = "baseline_mcf_fraction",
+methane_fraction = 0.5, oxidation_factor_col = NULL, group_cols = NULL,
+output_col = "baseline_emissions_tco2e", gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline methane emissions for compostable waste
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions = NULL,
+group_cols = NULL)</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions for AMS-III.F
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, compost_transported_col = "compost_transported_tonnes",
+transport_distance_col = "transport_distance_km",
+transport_emission_factor_col = "transport_ef_tco2_per_tkm",
+residual_waste_col = "residual_waste_tonnes",
+residual_waste_emission_factor_col = "residual_waste_ef_tco2_per_tonne",
+displaced_fertiliser_col = "displaced_fertiliser_tonnes",
+displaced_fertiliser_emission_factor_col =
+"fertiliser_ef_tco2_per_tonne", group_cols = NULL, output_col =
+"leakage_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate leakage emissions associated with compost distribution
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, composted_waste_col = "composted_waste_tonnes",
+doc_fraction_col = "doc_fraction", docf_col = "docf_fraction",
+compost_mcf_col = "compost_mcf_fraction", methane_fraction = 0.5,
+compost_oxidation_col = NULL, electricity_consumption_col =
+"electricity_mwh", electricity_emission_factor_col =
+"grid_ef_tco2_per_mwh", fossil_fuel_consumption_col = "diesel_litres",
+fossil_fuel_emission_factor_col = "diesel_ef_tco2_per_litre", group_cols
+= NULL, output_col = "project_emissions_tco2e", gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Calculate project emissions for aerobic composting systems
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(data, group_cols, monitoring_col = "monitoring_period")</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring periods for AMS-III.F
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, leakage_data = NULL, group_cols =
+NULL, baseline_args = list(), project_args = list(), leakage_args =
+list())</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions for AMS-III.F projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iiif_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_sites = 3, n_periods = 4, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate monitoring data for AMS-III.F projects
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iiif</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-III.F
+</td>
+</tr>
+</tbody>
+</table>
 </div>
   </div>
 

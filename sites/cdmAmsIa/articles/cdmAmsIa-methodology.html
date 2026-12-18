@@ -797,37 +797,10 @@ user_2
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_generation()`"</span>,</span>
-<span>    <span class="st">"`calculate_baseline_emissions()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_emissions()`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions()`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods()`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_ia()`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_ia_dataset()`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_generation(generation_data, generation_col = \"generation_kwh\", group_cols = NULL)`"</span>,</span>
-<span>    <span class="st">"`calculate_baseline_emissions(baseline_generation, grid_emission_factor, output_col = \"baseline_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_emissions(baseline_generation, project_emission_factor = 0, output_col = \"project_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions(baseline_emissions, project_emissions, baseline_col = \"baseline_emissions_tco2e\", project_col = \"project_emissions_tco2e\", output_col = \"emission_reductions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`aggregate_monitoring_periods(generation_data, monitoring_cols = c(\"year\", \"month\"), group_cols = \"user_id\")`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_ia(generation_data, grid_emission_factor, project_emission_factor = 0, group_cols = NULL)`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_ia_dataset(n_users = 20, n_periods = 12, start_year = 2023, start_month = 1, mean_generation_kwh = 15000, sd_generation_kwh = 2000, grid_emission_factor = 0.75)`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Summed baseline generation for each group or monitoring period.&lt;br&gt;\\(E^{BL}_y = \\sum_i E_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Baseline emissions using the applicable grid factor.&lt;br&gt;\\(BE_y = E^{BL}_y \\times EF^{grid}\\)"</span>,</span>
-<span>    <span class="st">"Project emissions (typically zero for AMS-I.A).&lt;br&gt;\\(PE_y = E^{BL}_y \\times EF^{PR}\\)"</span>,</span>
-<span>    <span class="st">"Emission reductions for each monitoring period.&lt;br&gt;\\(ER_y = BE_y - PE_y\\)"</span>,</span>
-<span>    <span class="st">"Aggregates monitoring data to reporting periods.&lt;br&gt;\\(ER_{p,y} = BE_{p,y} - PE_{p,y}\\)"</span>,</span>
-<span>    <span class="st">"Meta-calculation composing the core equations.&lt;br&gt;\\(ER_y = BE_y - PE_y\\)"</span>,</span>
-<span>    <span class="st">"DeclareDesign-based simulation with temporal monitoring metadata."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">function_reference</span>, format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIa"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
 <th style="text-align:left;">
@@ -843,85 +816,175 @@ Purpose
 <tbody>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_baseline_generation.html">calculate_baseline_generation()</a></code>
+<code>check_applicability_distributed_generation</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_baseline_generation(generation_data, generation_col = "generation_kwh", group_cols = NULL)</code>
+<code>(fossil_fraction_baseline, minimum_fraction = 0.5)</code>
 </td>
 <td style="text-align:left;">
-Summed baseline generation for each group or monitoring
-period.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E^{BL}_y = \sum_i E_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_baseline_emissions.html">calculate_baseline_emissions()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_baseline_emissions(baseline_generation, grid_emission_factor, output_col = "baseline_emissions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Baseline emissions using the applicable grid
-factor.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msup><mi>F</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">BE_y = E^{BL}_y \times EF^{grid}</annotation></semantics></math>
+Check AMS-I.A distributed generation condition
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_project_emissions.html">calculate_project_emissions()</a></code>
+<code>check_applicability_grid_connection</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_project_emissions(baseline_generation, project_emission_factor = 0, output_col = "project_emissions_tco2e")</code>
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
 </td>
 <td style="text-align:left;">
-Project emissions (typically zero for
-AMS-I.A).<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msup><mi>F</mi><mrow><mi>P</mi><mi>R</mi></mrow></msup></mrow><annotation encoding="application/x-tex">PE_y = E^{BL}_y \times EF^{PR}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_emission_reductions.html">calculate_emission_reductions()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_emission_reductions(baseline_emissions, project_emissions, baseline_col = "baseline_emissions_tco2e", project_col = "project_emissions_tco2e", output_col = "emission_reductions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Emission reductions for each monitoring
-period.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+Check AMS-I.A grid connection applicability (semantic)
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/aggregate_monitoring_periods.html">aggregate_monitoring_periods()</a></code>
+<code>check_applicability_installed_capacity</code>
 </td>
 <td style="text-align:left;">
-<code>aggregate_monitoring_periods(generation_data, monitoring_cols = c("year", "month"), group_cols = "user_id")</code>
+<code>(capacity_kw, renewable_fraction, threshold_kw = 15000)</code>
 </td>
 <td style="text-align:left;">
-Aggregates monitoring data to reporting
-periods.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - PE_{p,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/estimate_emission_reductions_ams_ia.html">estimate_emission_reductions_ams_ia()</a></code>
-</td>
-<td style="text-align:left;">
-<code>estimate_emission_reductions_ams_ia(generation_data, grid_emission_factor, project_emission_factor = 0, group_cols = NULL)</code>
-</td>
-<td style="text-align:left;">
-Meta-calculation composing the core
-equations.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+Check AMS-I.A installed capacity threshold
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/simulate_ams_ia_dataset.html">simulate_ams_ia_dataset()</a></code>
+<code>check_applicability_renewable_technology</code>
 </td>
 <td style="text-align:left;">
-<code>simulate_ams_ia_dataset(n_users = 20, n_periods = 12, start_year = 2023, start_month = 1, mean_generation_kwh = 15000, sd_generation_kwh = 2000, grid_emission_factor = 0.75)</code>
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
 </td>
 <td style="text-align:left;">
-DeclareDesign-based simulation with temporal monitoring metadata.
+Check AMS-I.A renewable technology applicability (semantic)
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_emissions</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_generation, grid_emission_factor, output_col =
+"baseline_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline emissions (Equation
+2)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msup><mi>F</mi><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msup></mrow><annotation encoding="application/x-tex">BE_y = E^{BL}_y \times EF^{grid}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_generation</code>
+</td>
+<td style="text-align:left;">
+<code>(generation_data, generation_col = "generation_kwh", group_cols =
+NULL)</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline electricity generation (Equation
+1)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">E^{BL}_y = \sum_i E_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, baseline_col =
+"baseline_emissions_tco2e", project_col = "project_emissions_tco2e",
+output_col = "emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions (Equation
+4)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_generation, project_emission_factor = 0, output_col =
+"project_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate project emissions (Equation
+3)<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msubsup><mi>E</mi><mi>y</mi><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msup><mi>F</mi><mrow><mi>P</mi><mi>R</mi></mrow></msup></mrow><annotation encoding="application/x-tex">PE_y = E^{BL}_y \times EF^{PR}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods</code>
+</td>
+<td style="text-align:left;">
+<code>(generation_data, monitoring_cols = c("year", "month"), group_cols
+= "user_id", generation_col = "generation_kwh", grid_factor_col =
+"grid_emission_factor", project_col = "project_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Aggregate monitoring results across
+periods<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mrow><mi>p</mi><mo>,</mo><mi>y</mi></mrow></msub></mrow><annotation encoding="application/x-tex">ER_{p,y} = BE_{p,y} - PE_{p,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_ia</code>
+</td>
+<td style="text-align:left;">
+<code>(generation_data, grid_emission_factor, project_emission_factor =
+0, group_cols = NULL, validate_applicability = FALSE, project_id = NULL,
+fluree_conn = NULL, concept_triples = NULL)</code>
+</td>
+<td style="text-align:left;">
+Estimate emission reductions under
+AMS-I.A<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mi>P</mi><msub><mi>E</mi><mi>y</mi></msub></mrow><annotation encoding="application/x-tex">ER_y = BE_y - PE_y</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_ia_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_users = 20, n_periods = 12, start_year = 2023, start_month = 1,
+mean_generation_kwh = 15000, sd_generation_kwh = 2000,
+grid_emission_factor = 0.75)</code>
+</td>
+<td style="text-align:left;">
+Simulate a dataset compliant with AMS-I.A
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_ams_ia_grid_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load AMS-I.A grid connection applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_ams_ia_technology_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load AMS-I.A technology applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_ia</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-I.A
 </td>
 </tr>
 </tbody>

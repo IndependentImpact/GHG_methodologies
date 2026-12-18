@@ -541,59 +541,226 @@ helpers.</p>
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tribble</a></span><span class="op">(</span></span>
-<span>  <span class="op">~</span><span class="va">Function</span>, <span class="op">~</span><span class="va">Signature</span>, <span class="op">~</span><span class="va">Purpose</span>,</span>
-<span>  <span class="st">"check_waste_energy_fraction_acm0012"</span>, <span class="st">"(waste_energy_fraction, threshold = 0.75)"</span>, <span class="st">"Validate waste energy share"</span>,</span>
-<span>  <span class="st">"check_baseline_continuation_acm0012"</span>, <span class="st">"(baseline_operating_hours, project_operating_hours)"</span>, <span class="st">"Confirm baseline continuity"</span>,</span>
-<span>  <span class="st">"check_metering_uncertainty_acm0012"</span>, <span class="st">"(measurement_uncertainty)"</span>, <span class="st">"Ensure metering accuracy"</span>,</span>
-<span>  <span class="st">"simulate_acm0012_dataset"</span>, <span class="st">"(n_periods = 12, observations_per_period = 30, seed = NULL)"</span>, <span class="st">"Generate demonstration monitoring data"</span>,</span>
-<span>  <span class="st">"aggregate_monitoring_periods"</span>, <span class="st">"(monitoring_data)"</span>, <span class="st">"Summarise monitoring periods"</span>,</span>
-<span>  <span class="st">"estimate_emission_reductions_acm0012"</span>, <span class="st">"(monitoring_data)"</span>, <span class="st">"Portfolio totals"</span></span>
-<span><span class="op">)</span></span>
-<span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span><span class="va">reference</span><span class="op">)</span></span></code></pre></div>
-<table style="width:100%;" class="table">
-<colgroup>
-<col width="27%">
-<col width="44%">
-<col width="28%">
-</colgroup>
-<thead><tr class="header">
-<th align="left">Function</th>
-<th align="left">Signature</th>
-<th align="left">Purpose</th>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAcm0012"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<table class="table">
+<thead><tr>
+<th style="text-align:left;">
+Function
+</th>
+<th style="text-align:left;">
+Signature
+</th>
+<th style="text-align:left;">
+Purpose
+</th>
 </tr></thead>
 <tbody>
-<tr class="odd">
-<td align="left">check_waste_energy_fraction_acm0012</td>
-<td align="left">(waste_energy_fraction, threshold = 0.75)</td>
-<td align="left">Validate waste energy share</td>
+<tr>
+<td style="text-align:left;">
+<code>check_applicability_technology_type</code>
+</td>
+<td style="text-align:left;">
+<code>(data, fluree_conn = NULL, concept_triples = NULL, shapes =
+NULL)</code>
+</td>
+<td style="text-align:left;">
+Check ACM0012 technology type applicability (semantic)
+</td>
 </tr>
-<tr class="even">
-<td align="left">check_baseline_continuation_acm0012</td>
-<td align="left">(baseline_operating_hours,
-project_operating_hours)</td>
-<td align="left">Confirm baseline continuity</td>
+<tr>
+<td style="text-align:left;">
+<code>check_baseline_continuation_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_operating_hours, project_operating_hours)</code>
+</td>
+<td style="text-align:left;">
+Check that baseline equipment would continue operating without the
+project
+</td>
 </tr>
-<tr class="odd">
-<td align="left">check_metering_uncertainty_acm0012</td>
-<td align="left">(measurement_uncertainty)</td>
-<td align="left">Ensure metering accuracy</td>
+<tr>
+<td style="text-align:left;">
+<code>check_metering_uncertainty_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(measurement_uncertainty)</code>
+</td>
+<td style="text-align:left;">
+Check that metering uncertainty satisfies ACM0012 requirements
+</td>
 </tr>
-<tr class="even">
-<td align="left">simulate_acm0012_dataset</td>
-<td align="left">(n_periods = 12, observations_per_period = 30, seed =
-NULL)</td>
-<td align="left">Generate demonstration monitoring data</td>
+<tr>
+<td style="text-align:left;">
+<code>check_waste_energy_fraction_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(waste_energy_fraction, threshold = 0.75)</code>
+</td>
+<td style="text-align:left;">
+Applicability helpers for ACM0012
+</td>
 </tr>
-<tr class="odd">
-<td align="left">aggregate_monitoring_periods</td>
-<td align="left">(monitoring_data)</td>
-<td align="left">Summarise monitoring periods</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_auxiliary_fuel_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(auxiliary_fuel_tj, auxiliary_ef_t_per_tj)</code>
+</td>
+<td style="text-align:left;">
+Calculate auxiliary fuel emissions for ACM0012
+</td>
 </tr>
-<tr class="even">
-<td align="left">estimate_emission_reductions_acm0012</td>
-<td align="left">(monitoring_data)</td>
-<td align="left">Portfolio totals</td>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_electricity_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(electricity_export_mwh, baseline_grid_ef_t_per_mwh)</code>
+</td>
+<td style="text-align:left;">
+Equation helpers for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_electricity_emissions, baseline_thermal_emissions,
+flare_gas_displacement_emissions = 0)</code>
+</td>
+<td style="text-align:left;">
+Calculate total baseline emissions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_baseline_thermal_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(thermal_export_gj, baseline_thermal_ef_t_per_gj)</code>
+</td>
+<td style="text-align:left;">
+Calculate baseline thermal energy emissions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions =
+0)</code>
+</td>
+<td style="text-align:left;">
+Calculate emission reductions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_leakage_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(leakage_energy_mwh, leakage_ef_t_per_mwh)</code>
+</td>
+<td style="text-align:left;">
+Calculate leakage emissions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_methane_leakage_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(methane_leakage_nm3, methane_density_t_per_nm3 = 0.000716,
+gwp_ch4 = 28)</code>
+</td>
+<td style="text-align:left;">
+Calculate methane leakage emissions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_electricity_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(electricity_import_mwh, project_grid_ef_t_per_mwh)</code>
+</td>
+<td style="text-align:left;">
+Calculate project electricity emissions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_emissions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(project_electricity_emissions, auxiliary_fuel_emissions,
+methane_leakage_emissions = 0)</code>
+</td>
+<td style="text-align:left;">
+Calculate total project emissions for ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>aggregate_monitoring_periods</code>
+</td>
+<td style="text-align:left;">
+<code>(monitoring_data)</code>
+</td>
+<td style="text-align:left;">
+Meta-functions for ACM0012 monitoring data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>(monitoring_data)</code>
+</td>
+<td style="text-align:left;">
+Estimate total emission reductions under ACM0012
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_acm0012_dataset</code>
+</td>
+<td style="text-align:left;">
+<code>(n_periods = 12, observations_per_period = 30, seed = NULL)</code>
+</td>
+<td style="text-align:left;">
+Simulate ACM0012 monitoring data
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>read_acm0012_technology_shapes</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Load ACM0012 technology applicability shape
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_acm0012</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for ACM0012
+</td>
 </tr>
 </tbody>
 </table>

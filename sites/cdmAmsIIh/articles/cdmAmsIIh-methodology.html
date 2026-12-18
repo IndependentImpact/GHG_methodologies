@@ -748,34 +748,10 @@ facility_03
 <h2 id="function-reference">Function Reference<a class="anchor" aria-label="anchor" href="#function-reference"></a>
 </h2>
 <div class="sourceCode" id="cb11"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">function_reference</span> <span class="op">&lt;-</span> <span class="fu">tibble</span><span class="fu">::</span><span class="fu"><a href="https://tibble.tidyverse.org/reference/tibble.html" class="external-link">tibble</a></span><span class="op">(</span></span>
-<span>  Function <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_decentralized_emissions_iih()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_central_emissions_iih()`"</span>,</span>
-<span>    <span class="st">"`calculate_project_auxiliary_electricity_iih()`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions_iih()`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iih()`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iih_inputs()`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Signature <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"`calculate_baseline_decentralized_emissions_iih(baseline_data, fuel_consumption_col = \"baseline_fuel_use_gj\", emission_factor_col = \"baseline_emission_factor_tco2_per_gj\", useful_output_col = \"baseline_useful_output_gj\", group_cols = NULL, output_col = \"baseline_emissions_tco2e\", specific_energy_col = \"baseline_specific_energy_gj_per_gj\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_central_emissions_iih(project_data, fuel_consumption_col = \"project_fuel_use_gj\", emission_factor_col = \"project_emission_factor_tco2_per_gj\", useful_output_col = \"project_useful_output_gj\", group_cols = NULL, output_col = \"project_central_emissions_tco2e\", specific_energy_col = \"project_specific_energy_gj_per_gj\")`"</span>,</span>
-<span>    <span class="st">"`calculate_project_auxiliary_electricity_iih(project_data, electricity_consumption_col = \"project_auxiliary_electricity_mwh\", emission_factor_col = \"project_electricity_emission_factor_tco2_per_mwh\", group_cols = NULL, output_col = \"project_auxiliary_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`calculate_emission_reductions_iih(baseline_emissions, project_emissions, leakage_emissions = NULL, group_cols = NULL, output_col = \"emission_reductions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`estimate_emission_reductions_ams_iih(baseline_data, project_data, leakage_data = NULL, group_cols = NULL, baseline_fuel_consumption_col = \"baseline_fuel_use_gj\", baseline_emission_factor_col = \"baseline_emission_factor_tco2_per_gj\", baseline_useful_output_col = \"baseline_useful_output_gj\", project_fuel_consumption_col = \"project_fuel_use_gj\", project_emission_factor_col = \"project_emission_factor_tco2_per_gj\", project_useful_output_col = \"project_useful_output_gj\", project_aux_electricity_col = \"project_auxiliary_electricity_mwh\", project_electricity_emission_factor_col = \"project_electricity_emission_factor_tco2_per_mwh\", leakage_col = \"leakage_emissions_tco2e\")`"</span>,</span>
-<span>    <span class="st">"`simulate_ams_iih_inputs(n_facilities = 4, seed = NULL, baseline_fuel_mean = 4200, central_efficiency_gain = 0.35, electricity_intensity = 0.045, leakage_fraction = 0.02)`"</span></span>
-<span>  <span class="op">)</span>,</span>
-<span>  Purpose <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="st">"Summarises decentralized baseline fuel use and emissions, optionally reporting specific energy.&lt;br&gt;\\(BE_y = \\sum_i FC^{BL}_{i,y} \\times EF^{BL}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Quantifies emissions from the centralized utility system implemented by the project.&lt;br&gt;\\(PE^{central}_y = \\sum_i FC^{PR}_{i,y} \\times EF^{PR}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Converts auxiliary electricity consumption into project emissions using grid factors.&lt;br&gt;\\(PE^{aux}_y = \\sum_i EC^{aux}_{i,y} \\times EF^{grid}_{i,y}\\)"</span>,</span>
-<span>    <span class="st">"Combines baseline, project, and leakage emissions to obtain net reductions.&lt;br&gt;\\(ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Meta-function chaining the AMS-II.H equation helpers into a tidy workflow.&lt;br&gt;\\(ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)\\)"</span>,</span>
-<span>    <span class="st">"Generates representative baseline, project, and leakage datasets for demonstrations and tests."</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span></span>
-<span><span class="fu">quiet_kable</span><span class="op">(</span><span class="va">function_reference</span>, format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu">knitr</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/knitr/man/kable.html" class="external-link">kable</a></span><span class="op">(</span></span>
+<span>  <span class="fu">cdmSemantic</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/cdmSemantic/man/cdm_function_reference.html" class="external-link">cdm_function_reference</a></span><span class="op">(</span><span class="st">"cdmAmsIIh"</span><span class="op">)</span>,</span>
+<span>  format <span class="op">=</span> <span class="st">"html"</span>, escape <span class="op">=</span> <span class="cn">FALSE</span></span>
+<span><span class="op">)</span></span></code></pre></div>
 <table class="table">
 <thead><tr>
 <th style="text-align:left;">
@@ -791,77 +767,149 @@ Purpose
 <tbody>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_baseline_decentralized_emissions_iih.html">calculate_baseline_decentralized_emissions_iih()</a></code>
+<code>check_applicability_centralization_scope_iih</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_baseline_decentralized_emissions_iih(baseline_data, fuel_consumption_col = "baseline_fuel_use_gj", emission_factor_col = "baseline_emission_factor_tco2_per_gj", useful_output_col = "baseline_useful_output_gj", group_cols = NULL, output_col = "baseline_emissions_tco2e", specific_energy_col = "baseline_specific_energy_gj_per_gj")</code>
+<code>(baseline_summary, project_summary, utility_col =
+"utility_service", baseline_unit_col = "baseline_unit_count",
+project_unit_col = "project_unit_count")</code>
 </td>
 <td style="text-align:left;">
-Summarises decentralized baseline fuel use and emissions, optionally
-reporting specific
-energy.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = \sum_i FC^{BL}_{i,y} \times EF^{BL}_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_project_central_emissions_iih.html">calculate_project_central_emissions_iih()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_project_central_emissions_iih(project_data, fuel_consumption_col = "project_fuel_use_gj", emission_factor_col = "project_emission_factor_tco2_per_gj", useful_output_col = "project_useful_output_gj", group_cols = NULL, output_col = "project_central_emissions_tco2e", specific_energy_col = "project_specific_energy_gj_per_gj")</code>
-</td>
-<td style="text-align:left;">
-Quantifies emissions from the centralized utility system implemented by
-the
-project.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>c</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>l</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{central}_y = \sum_i FC^{PR}_{i,y} \times EF^{PR}_{i,y}</annotation></semantics></math>
+Check AMS-II.H centralization scope applicability
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/calculate_project_auxiliary_electricity_iih.html">calculate_project_auxiliary_electricity_iih()</a></code>
+<code>check_applicability_efficiency_improvement_iih</code>
 </td>
 <td style="text-align:left;">
-<code>calculate_project_auxiliary_electricity_iih(project_data, electricity_consumption_col = "project_auxiliary_electricity_mwh", emission_factor_col = "project_electricity_emission_factor_tco2_per_mwh", group_cols = NULL, output_col = "project_auxiliary_emissions_tco2e")</code>
+<code>(baseline_data, project_data, group_cols = NULL, baseline_fuel_col
+= "baseline_fuel_use_gj", baseline_output_col =
+"baseline_useful_output_gj", project_fuel_col = "project_fuel_use_gj",
+project_output_col = "project_useful_output_gj", minimum_improvement =
+0.05)</code>
 </td>
 <td style="text-align:left;">
-Converts auxiliary electricity consumption into project emissions using
-grid
-factors.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>E</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{aux}_y = \sum_i EC^{aux}_{i,y} \times EF^{grid}_{i,y}</annotation></semantics></math>
-</td>
-</tr>
-<tr>
-<td style="text-align:left;">
-<code><a href="../reference/calculate_emission_reductions_iih.html">calculate_emission_reductions_iih()</a></code>
-</td>
-<td style="text-align:left;">
-<code>calculate_emission_reductions_iih(baseline_emissions, project_emissions, leakage_emissions = NULL, group_cols = NULL, output_col = "emission_reductions_tco2e")</code>
-</td>
-<td style="text-align:left;">
-Combines baseline, project, and leakage emissions to obtain net
-reductions.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>c</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>l</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)</annotation></semantics></math>
+Check AMS-II.H efficiency improvement
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/estimate_emission_reductions_ams_iih.html">estimate_emission_reductions_ams_iih()</a></code>
+<code>check_applicability_monitoring_iih</code>
 </td>
 <td style="text-align:left;">
-<code>estimate_emission_reductions_ams_iih(baseline_data, project_data, leakage_data = NULL, group_cols = NULL, baseline_fuel_consumption_col = "baseline_fuel_use_gj", baseline_emission_factor_col = "baseline_emission_factor_tco2_per_gj", baseline_useful_output_col = "baseline_useful_output_gj", project_fuel_consumption_col = "project_fuel_use_gj", project_emission_factor_col = "project_emission_factor_tco2_per_gj", project_useful_output_col = "project_useful_output_gj", project_aux_electricity_col = "project_auxiliary_electricity_mwh", project_electricity_emission_factor_col = "project_electricity_emission_factor_tco2_per_mwh", leakage_col = "leakage_emissions_tco2e")</code>
+<code>(monitoring_data, required_cols = c("baseline_fuel_use_gj",
+"baseline_emission_factor_tco2_per_gj", "project_fuel_use_gj",
+"project_emission_factor_tco2_per_gj"))</code>
 </td>
 <td style="text-align:left;">
-Meta-function chaining the AMS-II.H equation helpers into a tidy
-workflow.<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>c</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>l</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)</annotation></semantics></math>
+Check AMS-II.H monitoring completeness
 </td>
 </tr>
 <tr>
 <td style="text-align:left;">
-<code><a href="../reference/simulate_ams_iih_inputs.html">simulate_ams_iih_inputs()</a></code>
+<code>calculate_baseline_decentralized_emissions_iih</code>
 </td>
 <td style="text-align:left;">
-<code>simulate_ams_iih_inputs(n_facilities = 4, seed = NULL, baseline_fuel_mean = 4200, central_efficiency_gain = 0.35, electricity_intensity = 0.045, leakage_fraction = 0.02)</code>
+<code>(baseline_data, fuel_consumption_col = "baseline_fuel_use_gj",
+emission_factor_col = "baseline_emission_factor_tco2_per_gj",
+useful_output_col = "baseline_useful_output_gj", group_cols = NULL,
+output_col = "baseline_emissions_tco2e", specific_energy_col =
+"baseline_specific_energy_gj_per_gj")</code>
 </td>
 <td style="text-align:left;">
-Generates representative baseline, project, and leakage datasets for
-demonstrations and tests.
+Calculate baseline decentralized utility
+emissions<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>B</mi><mi>L</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">BE_y = \sum_i FC^{BL}_{i,y} \times EF^{BL}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_emission_reductions_iih</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_emissions, project_emissions, leakage_emissions = NULL,
+group_cols = NULL, output_col = "emission_reductions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Aggregate emission reductions for
+AMS-II.H<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>c</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>l</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_auxiliary_electricity_iih</code>
+</td>
+<td style="text-align:left;">
+<code>(project_data, electricity_consumption_col =
+"project_auxiliary_electricity_mwh", emission_factor_col =
+"project_electricity_emission_factor_tco2_per_mwh", group_cols = NULL,
+output_col = "project_auxiliary_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Calculate project auxiliary electricity
+emissions<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>E</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>g</mi><mi>r</mi><mi>i</mi><mi>d</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{aux}_y = \sum_i EC^{aux}_{i,y} \times EF^{grid}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>calculate_project_central_emissions_iih</code>
+</td>
+<td style="text-align:left;">
+<code>(project_data, fuel_consumption_col = "project_fuel_use_gj",
+emission_factor_col = "project_emission_factor_tco2_per_gj",
+useful_output_col = "project_useful_output_gj", group_cols = NULL,
+output_col = "project_central_emissions_tco2e", specific_energy_col =
+"project_specific_energy_gj_per_gj")</code>
+</td>
+<td style="text-align:left;">
+Calculate project centralized utility
+emissions<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>c</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>l</mi></mrow></msubsup><mo>=</mo><msub><mo>∑</mo><mi>i</mi></msub><mi>F</mi><msubsup><mi>C</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup><mo>×</mo><mi>E</mi><msubsup><mi>F</mi><mrow><mi>i</mi><mo>,</mo><mi>y</mi></mrow><mrow><mi>P</mi><mi>R</mi></mrow></msubsup></mrow><annotation encoding="application/x-tex">PE^{central}_y = \sum_i FC^{PR}_{i,y} \times EF^{PR}_{i,y}</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>estimate_emission_reductions_ams_iih</code>
+</td>
+<td style="text-align:left;">
+<code>(baseline_data, project_data, leakage_data = NULL, group_cols =
+NULL, baseline_fuel_consumption_col = "baseline_fuel_use_gj",
+baseline_emission_factor_col = "baseline_emission_factor_tco2_per_gj",
+baseline_useful_output_col = "baseline_useful_output_gj",
+project_fuel_consumption_col = "project_fuel_use_gj",
+project_emission_factor_col = "project_emission_factor_tco2_per_gj",
+project_useful_output_col = "project_useful_output_gj",
+project_aux_electricity_col = "project_auxiliary_electricity_mwh",
+project_electricity_emission_factor_col =
+"project_electricity_emission_factor_tco2_per_mwh", leakage_col =
+"leakage_emissions_tco2e")</code>
+</td>
+<td style="text-align:left;">
+Run the AMS-II.H emission reduction
+workflow<br><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi><msub><mi>R</mi><mi>y</mi></msub><mo>=</mo><mi>B</mi><msub><mi>E</mi><mi>y</mi></msub><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>c</mi><mi>e</mi><mi>n</mi><mi>t</mi><mi>r</mi><mi>a</mi><mi>l</mi></mrow></msubsup><mo>+</mo><mi>P</mi><msubsup><mi>E</mi><mi>y</mi><mrow><mi>a</mi><mi>u</mi><mi>x</mi></mrow></msubsup><mo>+</mo><mi>L</mi><msub><mi>E</mi><mi>y</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)</annotation></semantics></math>
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>simulate_ams_iih_inputs</code>
+</td>
+<td style="text-align:left;">
+<code>(n_facilities = 4, seed = NULL, baseline_fuel_mean = 4200,
+central_efficiency_gain = 0.35, electricity_intensity = 0.045,
+leakage_fraction = 0.02)</code>
+</td>
+<td style="text-align:left;">
+Simulate monitoring data for AMS-II.H
+</td>
+</tr>
+<tr>
+<td style="text-align:left;">
+<code>variable_registry_ams_iih</code>
+</td>
+<td style="text-align:left;">
+<code>()</code>
+</td>
+<td style="text-align:left;">
+Variable registry for AMS-II.H
 </td>
 </tr>
 </tbody>
