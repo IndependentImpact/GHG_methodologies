@@ -55,6 +55,8 @@
 #'   group_cols = "facility"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)}
 estimate_emission_reductions_ams_iih <- function(baseline_data,
                                                  project_data,
                                                  leakage_data = NULL,

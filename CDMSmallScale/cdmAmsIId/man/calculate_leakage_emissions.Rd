@@ -29,6 +29,11 @@ or upstream energy market effects. The function accepts a tibble with any
 number of leakage components expressed in tCO2e and sums them by the requested
 grouping columns.
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i LE_{i,y}}
+}
+
 \examples{
 leakage <- tibble::tibble(unit = c("Kiln", "Dryer"),
                           leakage_tco2e = c(12.4, 4.3))

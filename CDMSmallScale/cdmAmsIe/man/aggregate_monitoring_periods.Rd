@@ -27,3 +27,7 @@ aggregate_monitoring_periods(biomass_data, monitoring_cols = c("year", "month"),
 monitoring <- simulate_ams_ie_dataset(n_users = 2, n_periods = 3, seed = 123)
 aggregate_monitoring_periods(monitoring)
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
+}

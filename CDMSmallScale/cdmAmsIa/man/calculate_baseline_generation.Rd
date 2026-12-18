@@ -25,6 +25,11 @@ A tibble containing grouping columns (if supplied) and a column named
 \description{
 Implements Equation (1) of AMS-I.A by summing electricity production delivered to the user.
 }
+\section{Equation}{
+
+\deqn{E^{BL}_y = \sum_i E_{i,y}}
+}
+
 \examples{
 generation <- tibble::tibble(user_id = c("A", "B"), generation_kwh = c(1200, 1500))
 calculate_baseline_generation(generation)

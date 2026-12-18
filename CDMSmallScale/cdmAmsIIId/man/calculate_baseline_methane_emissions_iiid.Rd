@@ -39,3 +39,7 @@ baseline <- tibble(
 )
 calculate_baseline_methane_emissions_iiid(baseline)
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i VS_{i,y} \times B0_{i,y} \times MCF^{BL}_{i,y} \times d_{i,y} \times \rho_{CH4} \times GWP_{CH4}}
+}

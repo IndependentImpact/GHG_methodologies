@@ -57,3 +57,7 @@ project <- tibble::tibble(
 )
 estimate_emission_reductions_ams_iif(baseline, project, group_cols = "facility_id")
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}

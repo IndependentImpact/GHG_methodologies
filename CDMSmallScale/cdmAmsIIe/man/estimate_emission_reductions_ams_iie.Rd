@@ -53,6 +53,11 @@ delegates to \code{\link[=calculate_baseline_building_emissions]{calculate_basel
 \code{\link[=calculate_project_building_emissions]{calculate_project_building_emissions()}}, and \code{\link[=calculate_leakage_emissions]{calculate_leakage_emissions()}}
 before combining the results with \code{\link[=estimate_emission_reductions]{estimate_emission_reductions()}}.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}
+
 \examples{
 baseline <- tibble::tibble(
   building_id = "Office_A",

@@ -25,3 +25,7 @@ structure, the helper simply renames the column to ensure compatibility with
 leakage <- tibble::tibble(facility_id = "rice_mill_1", leakage_emissions_tco2e = 4.2)
 calculate_leakage_emissions_iif(leakage, group_cols = "facility_id")
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i LE_{i,y}}
+}

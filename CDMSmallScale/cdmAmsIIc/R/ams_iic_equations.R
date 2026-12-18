@@ -18,6 +18,8 @@
 #'                            baseline_energy_mwh = c(12, 34, 28))
 #' calculate_baseline_energy_consumption(baseline, group_cols = "site")
 #' @export
+#' @section Equation:
+#' \deqn{E_{BL,y} = \sum_i E_{BL,i,y}}
 calculate_baseline_energy_consumption <- function(baseline_data,
                                                   energy_col = "baseline_energy_mwh",
                                                   group_cols = NULL,
@@ -75,6 +77,8 @@ calculate_baseline_energy_consumption <- function(baseline_data,
 #'                           project_energy_mwh = c(8, 16, 18))
 #' calculate_project_energy_consumption(project, group_cols = "site")
 #' @export
+#' @section Equation:
+#' \deqn{E_{PR,y} = \sum_i E_{PR,i,y}}
 calculate_project_energy_consumption <- function(project_data,
                                                  energy_col = "project_energy_mwh",
                                                  group_cols = NULL,
@@ -136,6 +140,8 @@ calculate_project_energy_consumption <- function(project_data,
 #' project <- tibble::tibble(site = c("A", "B"), project_energy_mwh = c(24, 18))
 #' calculate_energy_savings(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ES_y = E_{BL,y} - E_{PR,y}}
 calculate_energy_savings <- function(baseline_energy,
                                      project_energy,
                                      baseline_col = "baseline_energy_mwh",
@@ -210,6 +216,8 @@ calculate_energy_savings <- function(baseline_energy,
 #' savings <- tibble::tibble(site = c("A", "B"), energy_savings_mwh = c(22, 10))
 #' calculate_emission_reductions(savings, emission_factor = 0.65)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = ES_y \times EF_y}
 calculate_emission_reductions <- function(energy_savings,
                                           savings_col = "energy_savings_mwh",
                                           emission_factor,

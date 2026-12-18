@@ -35,6 +35,11 @@ Multiplies thermal energy demand by the appropriate emission factor to obtain
 baseline or project emissions under AMS-II.G. Emission factors are assumed to
 be constant within the requested grouping structure.
 }
+\section{Equation}{
+
+\deqn{EM_y = \sum_i E_{i,y} \times EF_{i,y}}
+}
+
 \examples{
 energy <- tibble::tibble(
   site_id = c("cookstove-1", "cookstove-2"),

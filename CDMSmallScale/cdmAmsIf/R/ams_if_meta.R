@@ -23,6 +23,8 @@
 #' supply <- tibble::tibble(grid_id = c("A", "B"), electricity_mwh = c(900, 750))
 #' estimate_emission_reductions_ams_if(supply, baseline_emission_factor = 0.72)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 estimate_emission_reductions_ams_if <- function(supply_data,
                                                baseline_emission_factor,
                                                project_emission_factor = 0,
@@ -112,6 +114,8 @@ estimate_emission_reductions_ams_if <- function(supply_data,
 #' data <- simulate_ams_if_dataset(n_grids = 2, n_periods = 3)
 #' aggregate_monitoring_periods(data)
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
 aggregate_monitoring_periods <- function(supply_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "grid_id",

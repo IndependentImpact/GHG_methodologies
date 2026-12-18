@@ -36,6 +36,8 @@
 #'   group_cols = "unit"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = \sum_i \frac{FC^{BL}_{i,y} \times NCV^{BL}_{i,y} \times EF^{BL}_{i,y}}{\eta^{BL}_{i,y}}}
 calculate_baseline_fossil_emissions <- function(baseline_data,
                                                 fuel_col = "baseline_fuel_quantity",
                                                 ncv_col = "baseline_ncv_gj_per_unit",
@@ -112,6 +114,8 @@ calculate_baseline_fossil_emissions <- function(baseline_data,
 #'   group_cols = "unit"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i \frac{FC^{PR}_{i,y} \times NCV^{PR}_{i,y} \times EF^{PR}_{i,y}}{\eta^{PR}_{i,y}} + ELEC_y}
 calculate_project_fossil_emissions <- function(project_data,
                                                fuel_col = "project_fuel_quantity",
                                                ncv_col = "project_ncv_gj_per_unit",
@@ -177,6 +181,8 @@ calculate_project_fossil_emissions <- function(project_data,
 #'                           leakage_tco2e = c(12.4, 4.3))
 #' calculate_leakage_emissions(leakage, group_cols = "unit")
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i LE_{i,y}}
 calculate_leakage_emissions <- function(leakage_data,
                                         leakage_col = "leakage_emissions_tco2e",
                                         group_cols = NULL,
@@ -227,6 +233,8 @@ calculate_leakage_emissions <- function(leakage_data,
 #' leakage <- tibble::tibble(unit = "Kiln", leakage_emissions_tco2e = 5)
 #' estimate_emission_reductions(baseline, project, leakage, group_cols = "unit")
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 estimate_emission_reductions <- function(baseline_emissions,
                                          project_emissions,
                                          leakage_emissions = NULL,

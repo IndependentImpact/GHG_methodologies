@@ -37,6 +37,11 @@ biomass to monitored baseline biomass consumption. Results are aggregated
 across the requested grouping structure to produce total displaced
 non-renewable biomass.
 }
+\section{Equation}{
+
+\deqn{NRB^{BL}_y = \sum_i FC^{BL}_{i,y} \times f^{NR}_{i,y}}
+}
+
 \examples{
 baseline <- tibble::tibble(
   site_id = c("cookstove-1", "cookstove-2"),

@@ -43,6 +43,11 @@ Tibble with baseline thermal output, baseline emissions, project emissions, and 
 Composes the equation-level helpers to compute emission reductions for datasets capturing
 useful thermal energy delivered and baseline emission factors.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}
+
 \examples{
 thermal <- tibble::tibble(facility_id = c("A", "B"), thermal_energy_mwh = c(800, 620))
 estimate_emission_reductions_ams_ic(thermal, baseline_emission_factor = 0.25)

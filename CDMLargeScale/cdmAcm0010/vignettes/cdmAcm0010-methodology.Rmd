@@ -92,25 +92,11 @@ results$total_emission_reductions
 
 # Function Reference
 
-```{r}
-reference <- tibble::tibble(
-  Function = c(
-    "check_applicability_feedstock_mix",
-    "calculate_baseline_emissions_acm0010",
-    "estimate_emission_reductions_acm0010"
-  ),
-  Signature = c(
-    "(feedstock, eligible = 0.7)",
-    "(cod_removed_kg, methane_conversion_factor, methane_fraction = 0.67, gwp_ch4 = 28)",
-    "(data, gwp_ch4 = 28, methane_density = 0.0007168)"
-  ),
-  Purpose = c(
-    "Validate eligible feedstock composition",
-    "Compute baseline emissions from COD removal",
-    "Run the end-to-end ACM0010 estimator"
-  )
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0010"),
+  format = "html", escape = FALSE
 )
-knitr::kable(reference)
 ```
 
 # Workflow Overview

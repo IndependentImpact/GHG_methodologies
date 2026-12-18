@@ -25,6 +25,11 @@ The input tibble with a new column named \code{output_col} containing baseline e
 Implements Equation (2) of AMS-I.A, multiplying baseline electricity generation by
 the applicable grid emission factor.
 }
+\section{Equation}{
+
+\deqn{BE_y = E^{BL}_y \times EF^{grid}}
+}
+
 \examples{
 baseline <- tibble::tibble(baseline_generation_kwh = c(2000, 3000))
 calculate_baseline_emissions(baseline, grid_emission_factor = 0.8)

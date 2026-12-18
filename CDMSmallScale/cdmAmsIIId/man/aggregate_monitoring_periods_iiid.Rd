@@ -32,3 +32,7 @@ monitoring <- tibble::tibble(
 )
 aggregate_monitoring_periods_iiid(monitoring, group_cols = "farm_id")
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = (BE_{p,y} - PE_{p,y}) - LE_{p,y}}
+}

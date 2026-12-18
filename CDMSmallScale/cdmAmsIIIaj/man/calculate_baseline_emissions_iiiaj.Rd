@@ -51,6 +51,11 @@ material tonnage into avoided emissions using virgin material and disposal
 emission factors. Optional residual fractions and operating days can be
 supplied to reflect monitoring data granularity.
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i M^{proc}_{i,y} (EF^{vir}_{i} + f^{res}_{i,y} \times EF^{disp}_{i})}
+}
+
 \examples{
 library(tibble)
 baseline <- tibble(

@@ -42,6 +42,8 @@
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 estimate_emission_reductions_ams_ie <- function(biomass_data,
                                                 consumption_col = "biomass_consumption_tonnes",
                                                 fraction_col = "non_renewable_fraction",
@@ -185,6 +187,8 @@ estimate_emission_reductions_ams_ie <- function(biomass_data,
 #' data <- simulate_ams_ie_dataset(n_users = 2, n_periods = 3)
 #' aggregate_monitoring_periods(data)
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
 aggregate_monitoring_periods <- function(biomass_data,
                                          monitoring_cols = c("year", "month"),
                                          group_cols = "user_id",

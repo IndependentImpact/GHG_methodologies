@@ -56,6 +56,11 @@ technology type and user-sited connection) before proceeding to
 calculations. A connected \link[novaRush:FlureeInstance]{novaRush::FlureeInstance} or a pre-built triples
 data frame must be supplied via \code{project_id}.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}
+
 \examples{
 generation <- tibble::tibble(user_id = c("A", "B"), generation_kwh = c(1200, 1500))
 estimate_emission_reductions_ams_ia(generation, grid_emission_factor = 0.8)

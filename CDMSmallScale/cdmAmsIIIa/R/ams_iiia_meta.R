@@ -51,6 +51,8 @@
 #'   group_cols = "farm_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 estimate_emission_reductions_ams_iiia <- function(baseline_data,
                                                   project_data,
                                                   leakage_data = NULL,

@@ -106,38 +106,11 @@ estimate_emission_reductions_ams_ib(
 
 # Function Reference
 
-```{r reference}
-function_reference <- tibble::tibble(
-  Function = c(
-    "`calculate_baseline_energy_content()`",
-    "`calculate_baseline_emissions()`",
-    "`calculate_project_emissions()`",
-    "`calculate_emission_reductions()`",
-    "`aggregate_monitoring_periods()`",
-    "`estimate_emission_reductions_ams_ib()`",
-    "`simulate_ams_ib_dataset()`"
-  ),
-  Signature = c(
-    "`calculate_baseline_energy_content(fuel_data, consumption_col = \"fuel_consumption\", ncv_col = \"net_calorific_value\", group_cols = NULL)`",
-    "`calculate_baseline_emissions(energy_data, energy_col = \"baseline_energy_mj\", emission_factor, output_col = \"baseline_emissions_tco2e\")`",
-    "`calculate_project_emissions(project_energy, energy_col = \"project_energy_mj\", project_emission_factor = 0, output_col = \"project_emissions_tco2e\")`",
-    "`calculate_emission_reductions(baseline_emissions, project_emissions, baseline_col = \"baseline_emissions_tco2e\", project_col = \"project_emissions_tco2e\", output_col = \"emission_reductions_tco2e\")`",
-    "`aggregate_monitoring_periods(monitoring_data, monitoring_cols = c(\"year\", \"month\"), group_cols = \"machine_id\")`",
-    "`estimate_emission_reductions_ams_ib(fuel_data, consumption_col = \"fuel_consumption\", ncv_col = \"net_calorific_value\", group_cols = NULL, emission_factor, project_energy_col = NULL, project_emission_factor = 0)`",
-    "`simulate_ams_ib_dataset(n_machines = 15, n_periods = 12, start_year = 2023, start_month = 1, mean_service_mj = 48000, sd_service_mj = 6000, emission_factor = 0.00007, project_fossil_share = 0.05)`"
-  ),
-  Purpose = c(
-    "Convert baseline fuel consumption into mechanical energy.<br>\\(E^{BL}_y = \\sum_i FC^{BL}_{i,y} \\times NCV^{BL}_{i,y}\\)",
-    "Calculate baseline emissions using fossil fuel factors.<br>\\(BE_y = E^{BL}_y \\times EF^{BL}_y\\)",
-    "Estimate project emissions from any residual fossil use.<br>\\(PE_y = \\sum_i E^{PR}_{i,y} \\times EF^{PR}_{i,y}\\)",
-    "Compute emission reductions by differencing baselines and project values.<br>\\(ER_y = BE_y - PE_y\\)",
-    "Aggregate monitoring data to reporting periods.<br>\\(ER_{p,y} = BE_{p,y} - PE_{p,y}\\)",
-    "Provide a wrapper returning emission reductions and supporting columns.<br>\\(ER_y = BE_y - PE_y\\)",
-    "Generate representative monitoring data for demonstrations and tests."
-  )
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAmsIb"),
+  format = "html", escape = FALSE
 )
-
-quiet_kable(function_reference, format = "html", escape = FALSE)
 ```
 
 # Workflow Overview

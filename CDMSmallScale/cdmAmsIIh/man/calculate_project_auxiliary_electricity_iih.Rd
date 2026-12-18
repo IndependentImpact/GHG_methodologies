@@ -32,3 +32,7 @@ monitoring <- tibble::tibble(
 )
 calculate_project_auxiliary_electricity_iih(monitoring, group_cols = "facility")
 }
+\section{Equation}{
+
+\deqn{PE^{aux}_y = \sum_i EC^{aux}_{i,y} \times EF^{grid}_{i,y}}
+}

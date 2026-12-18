@@ -33,3 +33,7 @@ monitoring <- tibble::tibble(
 )
 aggregate_monitoring_periods_iif(monitoring, period_col = season, group_cols = "facility_id")
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
+}

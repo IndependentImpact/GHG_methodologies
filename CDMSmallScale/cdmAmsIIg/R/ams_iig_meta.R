@@ -52,6 +52,8 @@
 #'   group_cols = "site_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y - LE_y}
 estimate_emission_reductions_ams_iig <- function(baseline_data,
                                                  project_data,
                                                  leakage_data = NULL,
@@ -201,6 +203,8 @@ estimate_emission_reductions_ams_iig <- function(baseline_data,
 #' data <- simulate_ams_iig_dataset(n_sites = 2, n_periods = 3, seed = 42)
 #' aggregate_monitoring_periods_iig(data)
 #' @export
+#' @section Equation:
+#' \deqn{ER_{p,y} = BE_{p,y} - PE_{p,y} - LE_{p,y}}
 aggregate_monitoring_periods_iig <- function(monitoring_data,
                                              group_cols = "site_id",
                                              period_cols = c("year", "month"),

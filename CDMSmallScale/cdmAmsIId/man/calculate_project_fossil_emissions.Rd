@@ -45,6 +45,11 @@ consumption under project conditions. An optional column for indirect
 electricity emissions can be supplied and will be added to the thermal
 combustion term.
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i \frac{FC^{PR}_{i,y} \times NCV^{PR}_{i,y} \times EF^{PR}_{i,y}}{\eta^{PR}_{i,y}} + ELEC_y}
+}
+
 \examples{
 project <- tibble::tibble(unit = c("Kiln", "Dryer"),
                           project_fuel = c(950, 710),

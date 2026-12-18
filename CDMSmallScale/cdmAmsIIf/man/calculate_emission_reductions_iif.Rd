@@ -35,3 +35,7 @@ project <- tibble::tibble(facility_id = "rice_mill_1", project_emissions_tco2e =
 leakage <- tibble::tibble(facility_id = "rice_mill_1", leakage_emissions_tco2e = 6)
 calculate_emission_reductions_iif(baseline, project, leakage, group_cols = "facility_id")
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}

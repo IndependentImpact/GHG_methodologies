@@ -31,6 +31,8 @@
 #' )
 #' calculate_baseline_methane_emissions_iiid(baseline)
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = \sum_i VS_{i,y} \times B0_{i,y} \times MCF^{BL}_{i,y} \times d_{i,y} \times \rho_{CH4} \times GWP_{CH4}}
 calculate_baseline_methane_emissions_iiid <- function(data,
                                                      volatile_solids_col = "volatile_solids_kg_per_day",
                                                      methane_potential_col = "methane_potential_m3_per_kg_vs",
@@ -98,6 +100,8 @@ calculate_baseline_methane_emissions_iiid <- function(data,
 #' )
 #' calculate_project_methane_emissions_iiid(project)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i \big(VS_{i,y} \times B0_{i,y} \times MCF^{PR}_{i,y} - DEST_{i,y}\big) \times \rho_{CH4} \times GWP_{CH4}}
 calculate_project_methane_emissions_iiid <- function(data,
                                                     volatile_solids_col = "volatile_solids_kg_per_day",
                                                     methane_potential_col = "methane_potential_m3_per_kg_vs",
@@ -167,6 +171,8 @@ calculate_project_methane_emissions_iiid <- function(data,
 #' )
 #' calculate_recovered_methane_iiid(recovery, group_cols = "digester_id")
 #' @export
+#' @section Equation:
+#' \deqn{DEST_y = \sum_i MREC_{i,y} \times DE_{i,y} \times \rho_{CH4} \times GWP_{CH4}}
 calculate_recovered_methane_iiid <- function(data,
                                              methane_recovered_col = "methane_recovered_m3",
                                              destruction_efficiency_col = "destruction_efficiency_fraction",
@@ -225,6 +231,8 @@ calculate_recovered_methane_iiid <- function(data,
 #' )
 #' calculate_leakage_emissions_iiid(leakage)
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i LE_{i,y}}
 calculate_leakage_emissions_iiid <- function(data,
                                              leakage_col = "leakage_emissions_tco2e",
                                              group_cols = NULL,
@@ -277,6 +285,8 @@ calculate_leakage_emissions_iiid <- function(data,
 #'   group_cols = "farm_id"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = (BE_y - PE_y) - LE_y}
 calculate_emission_reductions_iiid <- function(baseline,
                                                project,
                                                recovered,

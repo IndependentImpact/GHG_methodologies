@@ -24,6 +24,11 @@ The input tibble with a column named \code{output_col} containing baseline emiss
 Applies Equation (2) of AMS-I.C by multiplying baseline thermal output by the
 baseline emission factor representing displaced fossil fuel heat production.
 }
+\section{Equation}{
+
+\deqn{BE_y = Q^{BL}_y \times EF^{BL}}
+}
+
 \examples{
 output <- tibble::tibble(baseline_thermal_output_mwh = c(500, 620))
 calculate_baseline_emissions(output, baseline_emission_factor = 0.25)

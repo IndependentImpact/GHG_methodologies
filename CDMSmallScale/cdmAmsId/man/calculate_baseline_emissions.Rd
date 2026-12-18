@@ -14,3 +14,7 @@
 supply <- tibble::tibble(baseline_electricity_mwh = c(400, 520))
 calculate_baseline_emissions(supply, baseline_emission_factor = 0.72)
 }
+\section{Equation}{
+
+\deqn{BE_y = E^{BL}_y \times EF^{BL}}
+}

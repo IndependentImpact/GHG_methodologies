@@ -24,6 +24,11 @@ A tibble with a column named \code{output_col} containing project emissions in t
 AMS-I.A assumes negligible project emissions for renewable energy systems. The function retains
 flexibility by allowing a non-zero factor when auxiliary fossil fuel use is reported.
 }
+\section{Equation}{
+
+\deqn{PE_y = E^{BL}_y \times EF^{PR}}
+}
+
 \examples{
 baseline <- tibble::tibble(baseline_generation_kwh = c(2000, 3000))
 calculate_project_emissions(baseline)

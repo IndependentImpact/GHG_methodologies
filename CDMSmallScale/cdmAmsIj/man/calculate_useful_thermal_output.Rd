@@ -14,3 +14,7 @@
 thermal <- tibble::tibble(site_id = c("A", "B"), useful_heat_mwh = c(420, 380))
 calculate_useful_thermal_output(thermal)
 }
+\section{Equation}{
+
+\deqn{Q^{useful}_y = \sum_i Q_{i,y}}
+}

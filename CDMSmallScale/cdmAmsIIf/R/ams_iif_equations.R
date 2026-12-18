@@ -33,6 +33,8 @@
 #' )
 #' calculate_baseline_agricultural_emissions(baseline, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = \sum_i Fuel^{BL}_{i,y} \times EF^{fuel,BL}_{i,y} + \sum_i E^{el,BL}_{i,y} \times EF^{el,BL}_{i,y}}
 calculate_baseline_agricultural_emissions <- function(baseline_data,
                                                       fuel_energy_col = "baseline_fuel_energy_gj",
                                                       fuel_emission_factor_col = "baseline_fuel_emission_factor_tco2_per_gj",
@@ -131,6 +133,8 @@ calculate_baseline_agricultural_emissions <- function(baseline_data,
 #' )
 #' calculate_project_agricultural_emissions(project, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i Fuel^{PR}_{i,y} \times EF^{fuel,PR}_{i,y} + \sum_i E^{el,PR}_{i,y} \times EF^{el,PR}_{i,y}}
 calculate_project_agricultural_emissions <- function(project_data,
                                                      fuel_energy_col = "project_fuel_energy_gj",
                                                      fuel_emission_factor_col = "project_fuel_emission_factor_tco2_per_gj",
@@ -168,6 +172,8 @@ calculate_project_agricultural_emissions <- function(project_data,
 #' leakage <- tibble::tibble(facility_id = "rice_mill_1", leakage_emissions_tco2e = 4.2)
 #' calculate_leakage_emissions_iif(leakage, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{LE_y = \sum_i LE_{i,y}}
 calculate_leakage_emissions_iif <- function(leakage_data,
                                             leakage_col = "leakage_emissions_tco2e",
                                             group_cols = NULL,
@@ -223,6 +229,8 @@ calculate_leakage_emissions_iif <- function(leakage_data,
 #' leakage <- tibble::tibble(facility_id = "rice_mill_1", leakage_emissions_tco2e = 6)
 #' calculate_emission_reductions_iif(baseline, project, leakage, group_cols = "facility_id")
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - (PE_y + LE_y)}
 calculate_emission_reductions_iif <- function(baseline_emissions,
                                               project_emissions,
                                               leakage_emissions = NULL,

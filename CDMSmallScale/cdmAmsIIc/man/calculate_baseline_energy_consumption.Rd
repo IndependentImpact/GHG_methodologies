@@ -31,6 +31,11 @@ consumption for the equipment or process being retrofitted. The function
 accepts tidy input data and returns grouped totals expressed in megawatt-hours
 (MWh).
 }
+\section{Equation}{
+
+\deqn{E_{BL,y} = \sum_i E_{BL,i,y}}
+}
+
 \examples{
 baseline <- tibble::tibble(site = c("A", "A", "B"),
                            appliance = c("Lighting", "HVAC", "Lighting"),

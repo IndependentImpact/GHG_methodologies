@@ -31,6 +31,11 @@ Combines baseline, project, and leakage emissions to obtain net emission
 reductions in accordance with Equation (7) of AMS-II.G. When leakage
 information is absent it is treated as zero.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y - LE_y}
+}
+
 \examples{
 baseline <- tibble::tibble(site_id = "cookstove-1", baseline_emissions_tco2e = 12.5)
 project <- tibble::tibble(site_id = "cookstove-1", project_emissions_tco2e = 4.2)

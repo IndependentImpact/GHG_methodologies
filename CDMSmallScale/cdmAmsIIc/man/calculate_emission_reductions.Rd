@@ -27,6 +27,11 @@ A tibble with emission reductions in tCO2e.
 Implements Equation (4) of AMS-II.C by multiplying energy savings by the
 relevant emission factor for the displaced energy carrier.
 }
+\section{Equation}{
+
+\deqn{ER_y = ES_y \times EF_y}
+}
+
 \examples{
 savings <- tibble::tibble(site = c("A", "B"), energy_savings_mwh = c(22, 10))
 calculate_emission_reductions(savings, emission_factor = 0.65)

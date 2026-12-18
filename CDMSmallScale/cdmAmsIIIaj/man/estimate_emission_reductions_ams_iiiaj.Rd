@@ -40,6 +40,11 @@ Wrapper around the equation-level helpers that orchestrates baseline,
 project, and leakage calculations before returning net emission reductions.
 Additional arguments for the underlying helpers can be provided via lists.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE_y + LE_y)}
+}
+
 \examples{
 monitoring <- simulate_ams_iiiaj_dataset(n_facilities = 2, n_periods = 2, seed = 123)
 estimate_emission_reductions_ams_iiiaj(

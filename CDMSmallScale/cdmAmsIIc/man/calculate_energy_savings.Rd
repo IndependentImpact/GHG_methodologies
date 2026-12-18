@@ -34,6 +34,11 @@ Implements Equation (3) of AMS-II.C by subtracting project energy consumption
 from baseline consumption. The function joins baseline and project data on the
 specified grouping columns.
 }
+\section{Equation}{
+
+\deqn{ES_y = E_{BL,y} - E_{PR,y}}
+}
+
 \examples{
 baseline <- tibble::tibble(site = c("A", "B"), baseline_energy_mwh = c(46, 28))
 project <- tibble::tibble(site = c("A", "B"), project_energy_mwh = c(24, 18))

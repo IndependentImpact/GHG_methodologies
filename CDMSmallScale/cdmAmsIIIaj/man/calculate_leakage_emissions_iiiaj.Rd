@@ -57,6 +57,11 @@ project, and potential market effects where recycled materials displace other
 recycling facilities. Positive values increase leakage while negative market
 adjustments can reduce it.
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i (M^{col}_{i,y} \times D_{i,y} \times EF^{trans}_{i} + R_{i,y} \times EF^{disp}_{i} + M^{out}_{i,y} \times f^{market}_{i,y} \times EF^{market}_{i})}
+}
+
 \examples{
 leakage <- tibble::tibble(
   facility_id = c("F1", "F2"),

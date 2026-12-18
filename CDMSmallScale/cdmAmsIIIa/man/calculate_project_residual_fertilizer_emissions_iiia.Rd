@@ -37,6 +37,11 @@ Some AMS-III.A projects partially replace synthetic fertilizers rather than
 fully displacing them. This helper mirrors the baseline calculation but
 applies to the remaining synthetic nitrogen applied during the project.
 }
+\section{Equation}{
+
+\deqn{PE^{fert}_y = \sum_i N^{proj}_{i,y} \times (EF^{prod}_{i,y} + EF^{field}_{i,y})}
+}
+
 \examples{
 project <- tibble::tibble(
   farm_id = c("A", "B"),

@@ -99,14 +99,10 @@ knitr::kable(totals)
 ## Function Reference
 
 ```{r function-reference}
-reference <- tibble::tribble(
-  ~Function, ~Signature, ~Purpose,
-  "check_applicability_mine_type", "(mine_type, requires_drainage, allowed_types)", "Validate coal mine classification and drainage availability.",
-  "calculate_baseline_emissions_acm0008", "(recovered_volume_m3, methane_fraction, methane_density_t_per_m3, gwp_ch4)", "Translate Equation 2 for baseline emissions.",
-  "estimate_emission_reductions_acm0008", "(monitoring_data)", "Summarise monitoring data into total emission reductions."
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0008"),
+  format = "html", escape = FALSE
 )
-
-knitr::kable(reference)
 ```
 
 ## Workflow Overview

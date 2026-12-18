@@ -14,3 +14,7 @@
 supply <- tibble::tibble(grid_id = c("A", "B"), electricity_mwh = c(900, 750))
 calculate_baseline_electricity_supply(supply)
 }
+\section{Equation}{
+
+\deqn{E^{BL}_y = \sum_i E_{i,y}}
+}

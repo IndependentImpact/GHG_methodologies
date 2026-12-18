@@ -29,3 +29,7 @@ recovered <- tibble::tibble(farm_id = "A", recovered_methane_tco2e = 60)
 leakage <- tibble::tibble(farm_id = "A", leakage_emissions_tco2e = 5)
 calculate_emission_reductions_iiid(baseline, project, recovered, leakage, group_cols = "farm_id")
 }
+\section{Equation}{
+
+\deqn{ER_y = (BE_y - PE_y) - LE_y}
+}

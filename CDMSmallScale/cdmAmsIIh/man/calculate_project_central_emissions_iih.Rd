@@ -37,3 +37,7 @@ project <- tibble::tibble(
 )
 calculate_project_central_emissions_iih(project, group_cols = "line")
 }
+\section{Equation}{
+
+\deqn{PE^{central}_y = \sum_i FC^{PR}_{i,y} \times EF^{PR}_{i,y}}
+}

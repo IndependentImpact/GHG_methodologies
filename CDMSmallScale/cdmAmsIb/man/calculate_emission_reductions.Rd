@@ -31,6 +31,11 @@ A tibble containing emission reductions in tCO2e.
 \description{
 Implements Equation (4) of AMS-I.B by subtracting project emissions from baseline emissions.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - PE_y}
+}
+
 \examples{
 baseline <- tibble::tibble(system_id = c("pump-1", "pump-2"), baseline_emissions_tco2e = c(120, 150))
 project <- tibble::tibble(system_id = c("pump-1", "pump-2"), project_emissions_tco2e = c(5, 10))

@@ -29,6 +29,11 @@ Aggregates leakage emissions associated with biomass production or transport.
 When leakage data are absent the helper returns zeros matching the grouping
 structure so that downstream calculations remain robust.
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i LE_{i,y}}
+}
+
 \examples{
 leakage <- tibble::tibble(
   site_id = c("cookstove-1", "cookstove-2"),

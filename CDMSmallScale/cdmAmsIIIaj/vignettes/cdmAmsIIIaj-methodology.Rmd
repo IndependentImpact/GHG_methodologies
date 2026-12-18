@@ -116,46 +116,11 @@ reductions
 
 # Function Reference
 
-```{r reference}
-tibble::tibble(
-  Function = c(
-    "calculate_baseline_emissions_iiiaj",
-    "calculate_project_emissions_iiiaj",
-    "calculate_leakage_emissions_iiiaj",
-    "calculate_emission_reductions_iiiaj",
-    "aggregate_monitoring_periods_iiiaj",
-    "estimate_emission_reductions_ams_iiiaj",
-    "check_applicability_material_quality_iiiaj",
-    "check_applicability_collection_network_iiiaj",
-    "check_applicability_monitoring_plan_iiiaj",
-    "simulate_ams_iiiaj_dataset"
-  ),
-  Signature = c(
-    "(data, material_processed_col, ...)",
-    "(data, electricity_consumption_col, ...)",
-    "(data, collected_material_col, ...)",
-    "(baseline, project, leakage, ...)",
-    "(data, group_cols, sum_cols = NULL)",
-    "(baseline_data, project_data, leakage_data, ...)",
-    "(data, material_type_col, ...)",
-    "(data, segregation_rate_col, ...)",
-    "(data, throughput_monitoring_col, ...)",
-    "(n_facilities = 3, n_periods = 4, seed = NULL)"
-  ),
-  Purpose = c(
-    "Implements baseline equation (1) for avoided virgin and disposal emissions.<br>\\(BE_y = \\sum_i M^{proc}_{i,y} (EF^{vir}_{i} + f^{res}_{i,y} \\times EF^{disp}_{i})\\)",
-    "Implements project equation (2) for energy and auxiliary material emissions.<br>\\(PE_y = \\sum_i (E^{el}_{i,y} \\times EF^{el}_{i} + F^{th}_{i,y} \\times EF^{th}_{i} + S_{i,y} \\times EF^{supp}_{i})\\)",
-    "Implements leakage equation (3) covering logistics and market effects.<br>\\(LE_y = \\sum_i (M^{col}_{i,y} \\times D_{i,y} \\times EF^{trans}_{i} + R_{i,y} \\times EF^{disp}_{i} + M^{out}_{i,y} \\times f^{market}_{i,y} \\times EF^{market}_{i})\\)",
-    "Combines equations to deliver net emission reductions.<br>\\(ER_y = BE_y - (PE_y + LE_y)\\)",
-    "Aggregates monitoring data across reporting periods.<br>\\(ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})\\)",
-    "Runs the full AMS-III.AJ estimation workflow.<br>\\(ER_y = BE_y - (PE_y + LE_y)\\)",
-    "Tests recycled material quality applicability conditions.",
-    "Evaluates collection network applicability conditions.",
-    "Verifies monitoring plan applicability conditions.",
-    "Generates simulated datasets for analysis and testing."
-  )
-) %>%
-  quiet_kable(escape = FALSE)
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAmsIIIaj"),
+  format = "html", escape = FALSE
+)
 ```
 
 # Workflow Overview

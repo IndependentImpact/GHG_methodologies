@@ -28,6 +28,11 @@ Equation (3) of AMS-II.E accounts for leakage linked to upstream fuel supply,
 equipment disposal, or other market effects. The helper sums leakage
 components grouped by the requested identifiers.
 }
+\section{Equation}{
+
+\deqn{LE_y = \sum_i LE_{i,y}}
+}
+
 \examples{
 leakage <- tibble::tibble(building_id = c("Office_A", "Office_B"),
                           leakage_emissions_tco2e = c(2.1, 1.5))

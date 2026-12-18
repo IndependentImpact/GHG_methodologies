@@ -28,6 +28,11 @@ Computes project emissions for AMS-I.B where auxiliary fossil fuel use may be
 present (e.g. back-up diesel engines). The default assumes zero emissions when
 renewable energy fully drives the mechanical system.
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i E^{PR}_{i,y} \times EF^{PR}_{i,y}}
+}
+
 \examples{
 project_energy <- tibble::tibble(project_energy_mj = c(1000, 1200))
 calculate_project_emissions(project_energy, energy_col = "project_energy_mj", project_emission_factor = 0)

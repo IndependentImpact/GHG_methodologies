@@ -44,3 +44,7 @@ project <- tibble::tibble(
 )
 calculate_project_methane_emissions_iiid(project)
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i \big(VS_{i,y} \times B0_{i,y} \times MCF^{PR}_{i,y} - DEST_{i,y}\big) \times \rho_{CH4} \times GWP_{CH4}}
+}

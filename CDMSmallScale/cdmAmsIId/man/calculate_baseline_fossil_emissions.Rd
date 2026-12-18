@@ -47,6 +47,11 @@ emission factor, and adjusted by the efficiency of the baseline equipment.
 The function accepts tidy input data and returns grouped totals in tonnes of
 CO2e.
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i \frac{FC^{BL}_{i,y} \times NCV^{BL}_{i,y} \times EF^{BL}_{i,y}}{\eta^{BL}_{i,y}}}
+}
+
 \examples{
 baseline <- tibble::tibble(unit = c("Kiln", "Dryer"),
                            baseline_fuel = c(1200, 900),

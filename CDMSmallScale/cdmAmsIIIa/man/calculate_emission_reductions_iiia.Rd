@@ -33,6 +33,11 @@ net emission reductions.
 This helper combines baseline emissions, project emissions, and leakage to
 estimate net emission reductions in line with AMS-III.A.
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE^{fert}_y + PE^{inoc}_y + LE_y)}
+}
+
 \examples{
 baseline <- tibble::tibble(baseline_emissions_tco2e = 5)
 project <- tibble::tibble(project_fertilizer_emissions_tco2e = 0.5,

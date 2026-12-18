@@ -44,3 +44,7 @@ baseline <- tibble::tibble(
 )
 calculate_baseline_agricultural_emissions(baseline, group_cols = "facility_id")
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i Fuel^{BL}_{i,y} \times EF^{fuel,BL}_{i,y} + \sum_i E^{el,BL}_{i,y} \times EF^{el,BL}_{i,y}}
+}

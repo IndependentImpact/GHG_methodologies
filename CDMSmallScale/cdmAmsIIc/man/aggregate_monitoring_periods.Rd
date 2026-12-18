@@ -38,6 +38,11 @@ project energy, energy savings, and emission reductions.
 Summarises baseline and project energy measurements across monitoring periods
 and applies emission factors to derive period-level emission reductions.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = (\sum_i E_{BL,i,p,y} - \sum_i E_{PR,i,p,y}) \times EF_{p,y}}
+}
+
 \examples{
 data <- simulate_ams_iic_dataset(n_sites = 3, n_periods = 4)
 aggregate_monitoring_periods(

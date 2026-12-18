@@ -83,16 +83,11 @@ estimate_emission_reductions_acm0001(simulated)
 
 ## Function Reference
 
-```{r}
-reference <- tibble::tribble(
-  ~Function, ~Signature, ~Purpose,
-  "check_applicability_landfill_management", "(landfill_management, has_leachate_control)", "Landfill management eligibility",
-  "check_applicability_gas_collection", "(collection_system_installed, expected_capture_efficiency, minimum_efficiency)", "Gas collection readiness",
-  "simulate_acm0001_dataset", "(n_periods = 12, seed = NULL)", "Generate demonstration monitoring data",
-  "aggregate_monitoring_periods", "(monitoring_data)", "Summarise monitoring periods",
-  "estimate_emission_reductions_acm0001", "(monitoring_data)", "Portfolio totals"
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0001"),
+  format = "html", escape = FALSE
 )
-knitr::kable(reference)
 ```
 
 ## Workflow Overview

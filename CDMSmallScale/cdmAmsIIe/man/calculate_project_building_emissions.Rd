@@ -42,6 +42,11 @@ fuel use and electricity demand after energy efficiency or fuel switching
 measures are implemented. Inputs mirror
 \code{\link[=calculate_baseline_building_emissions]{calculate_baseline_building_emissions()}} to streamline workflows.
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i Q^{th,PR}_{i,y} \times EF^{th,PR}_{i,y} + \sum_i E^{el,PR}_{i,y} \times EF^{el,PR}_{i,y}}
+}
+
 \examples{
 project <- tibble::tibble(
   building_id = c("Office_A", "Office_B"),

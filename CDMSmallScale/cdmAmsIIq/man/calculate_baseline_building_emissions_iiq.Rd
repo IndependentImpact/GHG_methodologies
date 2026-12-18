@@ -31,3 +31,7 @@ baseline <- tibble::tibble(
 )
 calculate_baseline_building_emissions_iiq(baseline, group_cols = "building_id")
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i EC^{BL}_{i,y} \times EF^{BL}_{i,y}}
+}

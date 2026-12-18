@@ -37,3 +37,7 @@ baseline <- tibble::tibble(
 )
 calculate_baseline_decentralized_emissions_iih(baseline, group_cols = "line")
 }
+\section{Equation}{
+
+\deqn{BE_y = \sum_i FC^{BL}_{i,y} \times EF^{BL}_{i,y}}
+}

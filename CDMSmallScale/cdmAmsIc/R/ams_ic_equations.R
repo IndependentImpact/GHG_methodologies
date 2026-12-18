@@ -11,6 +11,8 @@
 #' thermal <- tibble::tibble(facility_id = c("A", "B"), thermal_energy_mwh = c(800, 620))
 #' calculate_baseline_thermal_output(thermal)
 #' @export
+#' @section Equation:
+#' \deqn{Q^{BL}_y = \sum_i Q_{i,y}}
 calculate_baseline_thermal_output <- function(thermal_data,
                                               energy_col = "thermal_energy_mwh",
                                               group_cols = NULL) {
@@ -52,6 +54,8 @@ calculate_baseline_thermal_output <- function(thermal_data,
 #' calculate_baseline_emissions(output, baseline_emission_factor = 0.25)
 #' @seealso [calculate_emission_reductions()]
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = Q^{BL}_y \times EF^{BL}}
 calculate_baseline_emissions <- function(baseline_output,
                                          baseline_emission_factor,
                                          output_col = "baseline_emissions_tco2e") {
@@ -90,6 +94,8 @@ calculate_baseline_emissions <- function(baseline_output,
 #' output <- tibble::tibble(baseline_thermal_output_mwh = c(500, 620))
 #' calculate_project_emissions(output, project_emission_factor = 0.02)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = Q^{BL}_y \times EF^{PR}}
 calculate_project_emissions <- function(baseline_output,
                                         project_emission_factor = 0,
                                         output_col = "project_emissions_tco2e") {
@@ -122,6 +128,8 @@ calculate_project_emissions <- function(baseline_output,
 #' project <- tibble::tibble(facility_id = c("A", "B"), project_emissions_tco2e = c(5, 6))
 #' calculate_emission_reductions(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 calculate_emission_reductions <- function(baseline_emissions,
                                           project_emissions,
                                           baseline_col = "baseline_emissions_tco2e",

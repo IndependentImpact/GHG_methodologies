@@ -34,6 +34,11 @@ Building monitoring data are often recorded monthly or quarterly. This helper
 aggregates tidy monitoring records to the reporting period (typically annual)
 while summing numeric columns such as energy consumption and service proxies.
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - (PE_{p,y} + LE_{p,y})}
+}
+
 \examples{
 monitoring <- tibble::tibble(
   building_id = rep("Office_A", 3),

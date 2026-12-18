@@ -111,36 +111,9 @@ estimate_emission_reductions_ams_ic(
 
 # Function Reference
 
-```{r reference}
-function_reference <- tibble::tibble(
-  Function = c(
-    "`calculate_baseline_thermal_output()`",
-    "`calculate_baseline_emissions()`",
-    "`calculate_project_emissions()`",
-    "`calculate_emission_reductions()`",
-    "`aggregate_monitoring_periods()`",
-    "`estimate_emission_reductions_ams_ic()`",
-    "`simulate_ams_ic_dataset()`"
-  ),
-  Signature = c(
-    "`calculate_baseline_thermal_output(thermal_data, energy_col = \"thermal_energy_mwh\", group_cols = NULL)`",
-    "`calculate_baseline_emissions(baseline_output, baseline_emission_factor, output_col = \"baseline_emissions_tco2e\")`",
-    "`calculate_project_emissions(baseline_output, project_emission_factor = 0, output_col = \"project_emissions_tco2e\")`",
-    "`calculate_emission_reductions(baseline_emissions, project_emissions, baseline_col = \"baseline_emissions_tco2e\", project_col = \"project_emissions_tco2e\", output_col = \"emission_reductions_tco2e\")`",
-    "`aggregate_monitoring_periods(thermal_data, monitoring_cols = c(\"year\", \"month\"), group_cols = \"facility_id\")`",
-    "`estimate_emission_reductions_ams_ic(thermal_data, baseline_emission_factor, project_emission_factor = 0, group_cols = NULL)`",
-    "`simulate_ams_ic_dataset(n_facilities = 10, n_periods = 12, start_year = 2023, start_month = 1, mean_thermal_mwh = 12000, sd_thermal_mwh = 1800, baseline_emission_factor = 0.27, project_emission_factor = 0.01)`"
-  ),
-  Purpose = c(
-    "Summed baseline thermal output for each group or monitoring period.<br>\\(Q^{BL}_y = \\sum_i Q_{i,y}\\)",
-    "Baseline emissions using the displaced fossil heat factor.<br>\\(BE_y = Q^{BL}_y \\times EF^{BL}\\)",
-    "Project emissions representing auxiliary fossil energy use.<br>\\(PE_y = Q^{BL}_y \\times EF^{PR}\\)",
-    "Emission reductions for each monitoring period.<br>\\(ER_y = BE_y - PE_y\\)",
-    "Aggregates monitoring data to reporting periods.<br>\\(ER_{p,y} = BE_{p,y} - PE_{p,y}\\)",
-    "Meta-calculation composing the core equations.<br>\\(ER_y = BE_y - PE_y\\)",
-    "Simulation with monitoring metadata for testing and demos."
-  )
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAmsIc"),
+  format = "html", escape = FALSE
 )
-
-quiet_kable(function_reference, format = "html", escape = FALSE)
 ```

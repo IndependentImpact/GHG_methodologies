@@ -30,3 +30,7 @@ project <- tibble::tibble(line = c("A", "B"), project_emissions_tco2e = c(6.4, 5
 leakage <- tibble::tibble(line = c("A", "B"), leakage_emissions_tco2e = c(0.2, 0.1))
 calculate_emission_reductions_iih(baseline, project, leakage, group_cols = "line")
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)}
+}

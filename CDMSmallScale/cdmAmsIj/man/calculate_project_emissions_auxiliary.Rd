@@ -25,3 +25,7 @@ solar water heating system.}
 auxiliary <- tibble::tibble(site_id = c("A", "B"), auxiliary_energy_mwh = c(50, 80))
 calculate_project_emissions_auxiliary(auxiliary, emission_factor = 0.18)
 }
+\section{Equation}{
+
+\deqn{PE_y = \sum_i AUX_{i,y} \times EF^{aux}_{i,y}}
+}

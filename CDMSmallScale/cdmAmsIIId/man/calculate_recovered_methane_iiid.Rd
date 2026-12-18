@@ -32,3 +32,7 @@ recovery <- tibble::tibble(
 )
 calculate_recovered_methane_iiid(recovery, group_cols = "digester_id")
 }
+\section{Equation}{
+
+\deqn{DEST_y = \sum_i MREC_{i,y} \times DE_{i,y} \times \rho_{CH4} \times GWP_{CH4}}
+}

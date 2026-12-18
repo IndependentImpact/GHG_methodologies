@@ -61,3 +61,7 @@ estimate_emission_reductions_ams_iih(
   group_cols = "facility"
 )
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE^{central}_y + PE^{aux}_y + LE_y)}
+}

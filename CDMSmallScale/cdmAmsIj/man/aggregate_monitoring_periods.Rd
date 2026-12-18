@@ -33,3 +33,7 @@ aggregate_monitoring_periods(
   group_cols = "site_id"
 )
 }
+\section{Equation}{
+
+\deqn{ER_{p,y} = BE_{p,y} - PE_{p,y}}
+}

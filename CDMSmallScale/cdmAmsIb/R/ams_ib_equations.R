@@ -16,6 +16,8 @@
 #'                        net_calorific_value = c(43, 43, 42))
 #' calculate_baseline_energy_content(data)
 #' @export
+#' @section Equation:
+#' \deqn{E^{BL}_y = \sum_i FC^{BL}_{i,y} \times NCV^{BL}_{i,y}}
 calculate_baseline_energy_content <- function(fuel_data,
                                               consumption_col = "fuel_consumption",
                                               ncv_col = "net_calorific_value",
@@ -88,6 +90,8 @@ calculate_baseline_energy_content <- function(fuel_data,
 #' baseline_energy <- tibble::tibble(baseline_energy_mj = c(10000, 12000))
 #' calculate_baseline_emissions(baseline_energy, emission_factor = 0.00007)
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = E^{BL}_y \times EF^{BL}_y}
 calculate_baseline_emissions <- function(energy_data,
                                          energy_col = "baseline_energy_mj",
                                          emission_factor,
@@ -147,6 +151,8 @@ calculate_baseline_emissions <- function(energy_data,
 #' project_energy <- tibble::tibble(project_energy_mj = c(1000, 1200))
 #' calculate_project_emissions(project_energy, energy_col = "project_energy_mj", project_emission_factor = 0)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i E^{PR}_{i,y} \times EF^{PR}_{i,y}}
 calculate_project_emissions <- function(project_energy,
                                         energy_col = "project_energy_mj",
                                         project_emission_factor = 0,
@@ -208,6 +214,8 @@ calculate_project_emissions <- function(project_energy,
 #' project <- tibble::tibble(system_id = c("pump-1", "pump-2"), project_emissions_tco2e = c(5, 10))
 #' calculate_emission_reductions(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 calculate_emission_reductions <- function(baseline_emissions,
                                           project_emissions,
                                           baseline_col = "baseline_emissions_tco2e",

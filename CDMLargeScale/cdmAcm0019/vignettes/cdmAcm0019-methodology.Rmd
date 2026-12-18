@@ -93,45 +93,11 @@ estimate_emission_reductions_acm0019(monitoring)
 
 ## Function Reference
 
-```{r reference}
-tibble::tibble(
-  Function = c(
-    "check_applicability_monitoring_coverage",
-    "check_applicability_catalyst_configuration",
-    "check_applicability_operating_regime",
-    "simulate_acm0019_dataset",
-    "calculate_baseline_emissions_acm0019",
-    "calculate_project_emissions_acm0019",
-    "calculate_leakage_emissions_acm0019",
-    "calculate_net_emission_reductions_acm0019",
-    "aggregate_monitoring_periods_acm0019",
-    "estimate_emission_reductions_acm0019"
-  ),
-  Signature = c(
-    "(data_capture_rate, minimum_coverage = 0.9)",
-    "(catalyst_configuration, allowed_configurations = c(\"secondary\", \"tertiary\"))",
-    "(plant_regime, has_continuous_monitoring)",
-    "(periods = 6, observations_per_period = 30, seed = NULL)",
-    "(production_tonnes, baseline_ef_kg_per_tonne, gwp_n2o = 265)",
-    "(production_tonnes, project_ef_kg_per_tonne, gwp_n2o = 265)",
-    "(electricity_mwh = 0, grid_ef_t_per_mwh = 0, steam_tonnes = 0, steam_ef_t_per_tonne = 0)",
-    "(baseline_emissions_tco2e, project_emissions_tco2e, leakage_emissions_tco2e = 0)",
-    "(monitoring_data)",
-    "(monitoring_data)"
-  ),
-  Purpose = c(
-    "Verify sufficient monitoring coverage",
-    "Confirm catalyst configuration eligibility",
-    "Ensure regime has continuous monitoring",
-    "Generate representative monitoring data",
-    "Compute baseline emissions",
-    "Compute project emissions",
-    "Quantify auxiliary leakage",
-    "Calculate net reductions",
-    "Aggregate monitoring periods",
-    "Summarise total reductions"
-  )
-) |> knitr::kable()
+```{r function-reference}
+knitr::kable(
+  cdmSemantic::cdm_function_reference("cdmAcm0019"),
+  format = "html", escape = FALSE
+)
 ```
 
 ## Workflow Overview

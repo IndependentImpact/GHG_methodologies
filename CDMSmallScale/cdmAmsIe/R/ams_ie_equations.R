@@ -29,6 +29,8 @@
 #'   fraction_col = "non_renewable_fraction"
 #' )
 #' @export
+#' @section Equation:
+#' \deqn{NRB_y = \sum_i B_{i,y} \times f^{NR}_{i,y}}
 calculate_non_renewable_biomass <- function(biomass_data,
                                             consumption_col = "biomass_consumption_tonnes",
                                             fraction = 1,
@@ -110,6 +112,8 @@ calculate_non_renewable_biomass <- function(biomass_data,
 #' biomass <- tibble::tibble(non_renewable_biomass_tonnes = c(10, 12))
 #' calculate_baseline_energy_content(biomass, ncv = 15)
 #' @export
+#' @section Equation:
+#' \deqn{E^{BL}_y = NRB_y \times NCV_y}
 calculate_baseline_energy_content <- function(non_renewable_biomass,
                                               biomass_col = "non_renewable_biomass_tonnes",
                                               ncv,
@@ -165,6 +169,8 @@ calculate_baseline_energy_content <- function(non_renewable_biomass,
 #' energy <- tibble::tibble(baseline_energy_mj = c(150000, 180000))
 #' calculate_baseline_emissions(energy, emission_factor = 0.0001)
 #' @export
+#' @section Equation:
+#' \deqn{BE_y = E^{BL}_y \times EF^{BL}_y}
 calculate_baseline_emissions <- function(energy_data,
                                          energy_col = "baseline_energy_mj",
                                          emission_factor,
@@ -223,6 +229,8 @@ calculate_baseline_emissions <- function(energy_data,
 #' project <- tibble::tibble(project_energy_mj = c(1000, 2000))
 #' calculate_project_emissions(project, project_emission_factor = 0.0001)
 #' @export
+#' @section Equation:
+#' \deqn{PE_y = \sum_i E^{PR}_{i,y} \times EF^{PR}_{i,y}}
 calculate_project_emissions <- function(project_energy,
                                         energy_col = "project_energy_mj",
                                         project_emission_factor = 0,
@@ -286,6 +294,8 @@ calculate_project_emissions <- function(project_energy,
 #' project <- tibble::tibble(project_emissions_tco2e = c(5, 6))
 #' calculate_emission_reductions(baseline, project)
 #' @export
+#' @section Equation:
+#' \deqn{ER_y = BE_y - PE_y}
 calculate_emission_reductions <- function(baseline_emissions,
                                           project_emissions,
                                           baseline_col = "baseline_emissions_tco2e",

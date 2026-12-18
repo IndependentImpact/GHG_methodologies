@@ -24,3 +24,7 @@ project <- tibble::tibble(building_id = "A", project_emissions_tco2e = 6)
 leakage <- tibble::tibble(building_id = "A", leakage_emissions_tco2e = 0.2)
 calculate_emission_reductions_iiq(baseline, project, leakage, group_cols = "building_id")
 }
+\section{Equation}{
+
+\deqn{ER_y = BE_y - (PE^{grid}_y + PE^{onsite}_y + LE_y)}
+}
