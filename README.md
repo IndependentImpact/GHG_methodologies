@@ -251,3 +251,15 @@ The script iterates over each `cdmAcm` package and invokes `testthat::test_local
 package code is loaded before the `tests/testthat` suite runs. The command exits with a
 non-zero status if any package fails, making it suitable for continuous integration
 pipelines.
+
+## Licence
+
+(c) Nova Institute NPC. This repository and every R package in it are licensed under the
+[Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International licence](https://creativecommons.org/licenses/by-nc-nd/4.0/)
+(CC BY-NC-ND 4.0); the full text is in `LICENSE`. You may copy and share the material unchanged, with attribution,
+for non-commercial purposes. Commercial use and the sharing of modified versions need a separate licence from
+Nova Institute NPC.
+
+The licence changed on 18 December 2026. Everything published in this repository before that change, including
+release `v0.2.0`, remains available under the terms it was published under (Apache-2.0 for the repository, MIT in
+the packages' `DESCRIPTION` files).

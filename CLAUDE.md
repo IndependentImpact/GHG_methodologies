@@ -72,6 +72,7 @@ gh workflow run pkgdown-matrix --ref main
 - The vignette's Function Reference and Workflow Overview are generated from the package (`cdmSemantic::cdm_function_reference()`, `cdmSemantic::cdm_workflow_static()`), never written by hand. The workflow graph is read from the estimator's code, so the estimator must reach every equation function and name each intermediate result (`cdmSemantic::cdm_workflow_lint()` reports gaps).
 - Package names: lowercase, no hyphens, `cdm` prefix, camelCase (e.g. `cdmAmsIa`, `cdmAcm0002`).
 - Default author email for `DESCRIPTION`: `independentimpact.org` domain.
+- Licence: CC BY-NC-ND 4.0, (c) Nova Institute NPC. Every `DESCRIPTION` has `License: CC BY-NC-ND 4.0` and `Copyright: Nova Institute NPC`; the text is in the root `LICENSE` only. Versions published before 18 December 2026 (up to `v0.2.0`) stay under Apache-2.0/MIT.
 
 ## Key cross-cutting files
 

@@ -6,7 +6,8 @@ Description: Provides tidyverse-aligned tooling to implement the Clean Developme
     small-scale methodology AMS-II.F "Energy efficiency and fuel switching measures for agricultural facilities".
     Functions translate numbered equations, applicability conditions, and calculation workflows
     into reproducible R code and include simulation utilities for demonstration and testing purposes.
-License: MIT + file LICENSE
+License: CC BY-NC-ND 4.0
+Copyright: Nova Institute NPC
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.1.0)

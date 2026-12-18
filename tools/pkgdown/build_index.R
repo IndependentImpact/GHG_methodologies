@@ -128,6 +128,7 @@ build_index_html <- function(root, pkg_dirs, now = Sys.time()) {
       format(now, "%Y-%m-%d %H:%M:%S %Z")
     ),
     sections,
+    "    <p class=\"meta\">&copy; Nova Institute NPC. Licensed under <a href=\"https://creativecommons.org/licenses/by-nc-nd/4.0/\">CC BY-NC-ND 4.0</a>.</p>",
     "  </main>",
     "</body>",
     "</html>"

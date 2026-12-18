@@ -6,7 +6,8 @@ Description: Provides tidyverse-aligned tooling to implement the Clean Developme
     small-scale methodology AMS-III.G "Landfill methane recovery". Functions translate key
     equations, applicability conditions, simulation utilities, and calculation workflows into
     reproducible R code.
-License: MIT + file LICENSE
+License: CC BY-NC-ND 4.0
+Copyright: Nova Institute NPC
 Encoding: UTF-8
 LazyData: true
 Depends: R (>= 4.1.0)
