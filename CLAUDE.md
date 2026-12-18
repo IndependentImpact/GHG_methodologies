@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this repo is
 
-A collection of R packages that implement UNFCCC CDM (Clean Development Mechanism) GHG methodologies. Paris Agreement Article 6.4 packages follow the same template but live in the private `ii-pacm-calculation` repository, not here. Each methodology is its own installable R package. All packages follow a strict shared template documented in `PACKAGE_DEVELOPMENT_TEMPLATE.md`.
+A collection of R packages that implement UNFCCC CDM (Clean Development Mechanism) GHG methodologies. Packages for the Paris Agreement Crediting Mechanism (Article 6.4) methodologies and tools are to be built here too, on the same template (decided 18 December 2026; none exists yet, the first planned are `a64Amt007` and `a64Amm003`). The standard they serve is in the private `ii-pacm-standard` repository. Each methodology is its own installable R package. All packages follow a strict shared template documented in `PACKAGE_DEVELOPMENT_TEMPLATE.md`.
 
 ## Package layout
 
