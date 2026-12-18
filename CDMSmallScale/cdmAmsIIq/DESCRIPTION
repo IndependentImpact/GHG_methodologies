@@ -24,7 +24,8 @@ Suggests: testthat (>= 3.0.0),
     DT,
     novaRush,
     knitr,
-    rmarkdown
+    rmarkdown,
+    visNetwork
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Roxygen: list(markdown = TRUE)

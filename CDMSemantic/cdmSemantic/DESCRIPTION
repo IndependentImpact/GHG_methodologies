@@ -21,8 +21,15 @@ Imports:
     tools,
     utils
 Suggests:
+    DT,
+    knitr,
     rdflib,
+    rmarkdown,
     novaRush,
-    testthat (>= 3.0.0)
+    pkgload,
+    testthat (>= 3.0.0),
+    visNetwork,
+    withr
+VignetteBuilder: knitr
 Config/testthat/edition: 3
 Config/roxygen2/version: 8.1.0

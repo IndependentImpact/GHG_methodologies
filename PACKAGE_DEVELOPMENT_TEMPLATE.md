@@ -43,7 +43,9 @@ This repository hosts a collection of R packages implementing CDM methodologies.
 ## 7. Vignettes
 - Create a vignette (`vignettes/<package>-methodology.Rmd`) that mirrors the AMS-I.A example. The structure must include, in
   order:
-  1. **Introduction** — narrative description of the methodology and its data requirements.
+  1. **Introduction** — narrative description of the methodology and its data requirements. It ends with an overview
+     graph: a hidden chunk (`workflow-orientation`, copy it from an existing vignette) that runs the estimator on simulated
+     data inside `cdmSemantic::cdm_workflow_trace()` and draws the result with `cdmSemantic::cdm_workflow_widget()`.
   2. **Applicability Checks** — runnable examples for each applicability helper.
   3. **Simulated Dataset** — generation of the package's simulated data with `knitr::kable()` output.
   4. **Equation Walkthrough** — sequential execution of the equation-level helpers.
@@ -53,7 +55,14 @@ This repository hosts a collection of R packages implementing CDM methodologies.
      `knitr::kable(format = "html", escape = FALSE)`. It lists every exported function with its signature and, as its
      purpose, the title of its help page. Never write this table out by hand. To show a function's equation in the table,
      put it in the function's Roxygen block as `@section Equation:` followed by `\deqn{...}`.
-  8. **Workflow Overview** — a tabular summary of the end-to-end steps.
+  8. **Workflow Overview** — the graph drawn by
+     `cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_static("<package>"))`: the functions the estimator
+     calls and the data that flows between them. It is read from the package's code, so never write the steps out by
+     hand. Write the estimator so that the graph is complete: every equation function is reached from it and every
+     intermediate result is given a name. `cdmSemantic::cdm_workflow_lint("<package>")` lists what the graph cannot
+     follow. Clicking a node opens a viewer; give the widget the arguments the estimator is called with (`data`) and a
+     recorded run (`run`) so that the viewer shows the simulated tables, the argument values and what each function
+     produced. Copy the `workflow-overview` chunk from an existing vignette. Add `visNetwork` to `Suggests`.
 - Never let a vignette print a tibble or data frame as raw console output. The setup chunk registers a `knit_print` method
   (copy it from an existing vignette) that renders every data frame a chunk returns: a short one (10 rows or fewer, typically
   a result) as a plain `knitr::kable()` table, a long one as an interactive `DT::datatable()` with a search box and a rows-per-page selector. A chunk therefore only has to
@@ -69,8 +78,6 @@ This repository hosts a collection of R packages implementing CDM methodologies.
   and runs the estimator on it, with a matching `tests/testthat/test_fluree_roundtrip.R`. Copy both from an existing
   package. Their Fluree steps run only when `CDM_FLUREE_URL` is set (`tools/fluree_demo.sh start`); add `novaRush` to
   `Suggests`.
-- Optional diagrams (e.g. Mermaid flowcharts) can be included in the workflow section but should not replace the required
-  subsections.
 
 ## 8. Workflow Checklist
 1. Generate the package skeleton with `usethis::create_package()`.

@@ -43,6 +43,23 @@ methodology covers on-site renewable electricity systems that displace fossil el
 consumption by the end user. The core steps involve calculating baseline generation, estimating
 emissions using a grid factor, and confirming negligible project emissions.
 
+The graph below is an overview of what this vignette walks through. It was
+recorded by `cdmSemantic::cdm_workflow_trace()` while the estimator ran on
+simulated data: boxes are the data sets and results, ellipses the package
+functions that were called, and plain text a parameter. Click a node to see the
+data it held or the function's purpose; drag to move and scroll to zoom.
+
+```{r workflow-orientation, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIa)
+  simulated <- suppressWarnings(simulate_ams_ia_dataset())
+  cdmSemantic::cdm_workflow_widget(cdmSemantic::cdm_workflow_trace(
+    estimate_emission_reductions_ams_ia(simulated, grid_emission_factor = 0.75, group_cols = "user_id"),
+    "cdmAmsIa"
+  ))
+})
+```
+
 # Applicability Checks
 
 ```{r applicability}
@@ -109,25 +126,27 @@ knitr::kable(
 
 # Workflow Overview
 
-```{r workflow-overview, echo = FALSE}
-workflow_steps <- tibble::tibble(
-  Step = c(
-    "Input generation data",
-    "calculate_baseline_generation",
-    "calculate_baseline_emissions",
-    "calculate_project_emissions",
-    "calculate_emission_reductions",
-    "estimate_emission_reductions_ams_ia"
-  ),
-  Purpose = c(
-    "Collect user-level generation and monitoring metadata.",
-    "Aggregate electricity delivered to each user or period.",
-    "Apply the grid emission factor to baseline generation.",
-    "Account for any residual project emissions (often zero).",
-    "Compute emission reductions by differencing baselines and project values.",
-    "Provide a single wrapper returning reductions and supporting columns."
-  )
-)
+The graph below is read from the package's code by
+`cdmSemantic::cdm_workflow_static()`, starting at the estimator. Boxes are data,
+ellipses are functions and plain text is a parameter. An arrow into a function
+is one of its arguments; an arrow out of it is its result. Click a node to see
+what it holds: for an argument the simulated data or the values the estimator
+was called with here, for a result what the function produced, and for a
+function its purpose and signature. Drag to move and scroll to zoom.
 
-quiet_kable(workflow_steps, format = "html", escape = FALSE)
+```{r workflow-overview, echo = FALSE, message = FALSE, warning = FALSE, eval = requireNamespace("visNetwork", quietly = TRUE)}
+local({
+  library(cdmAmsIa)
+  simulated <- suppressWarnings(simulate_ams_ia_dataset())
+  arguments <- list(
+    generation_data = simulated,
+    grid_emission_factor = 0.75,
+    group_cols = "user_id"
+  )
+  cdmSemantic::cdm_workflow_widget(
+    cdmSemantic::cdm_workflow_static("cdmAmsIa"),
+    data = arguments,
+    run = cdmSemantic::cdm_workflow_trace(do.call(estimate_emission_reductions_ams_ia, arguments), "cdmAmsIa")
+  )
+})
 ```
